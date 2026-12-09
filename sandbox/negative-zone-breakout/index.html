@@ -20,7 +20,14 @@ h2{margin:0 0 4px;color:var(--navy)}.sub{margin:0 0 14px;color:#4A5568}
 .mat{min-height:150px;border:3px dashed #C9D3DF;border-radius:14px;padding:12px;display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start;margin:12px 0}
 .ctr{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:24px;cursor:pointer;user-select:none;transition:transform .15s}
 .ctr.p{background:var(--gold);color:var(--navy)}.ctr.n{background:#fff;color:var(--coral);border:3px solid var(--coral)}
-.ctr.pair{outline:3px solid var(--teal);outline-offset:2px}.ctr:hover{transform:scale(1.08)}
+.ctr:hover{transform:scale(1.08)}
+.mrow{display:flex;align-items:center;gap:10px;min-height:58px;padding:6px 0;border-bottom:2px dashed #E1E7EE}.mrow:last-child{border-bottom:0}
+.mrow .lbl{width:96px;flex:none;font-weight:800;font-size:13px;color:#5B6778;text-transform:uppercase;letter-spacing:.06em}
+.mrow .cs{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.zp{display:flex;gap:3px;padding:4px;border:2px solid var(--teal);border-radius:30px;min-height:44px;min-width:44px}
+.nlbtn{font-size:17px}
+#nl{cursor:crosshair}
+.btn:disabled{opacity:.45;cursor:not-allowed}
 .val{font-size:18px}.fb{font-weight:800;margin-top:10px;min-height:24px}.ok{color:#0B7A4B}.no{color:var(--coral)}
 .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;margin:0 .14em}
 .fr .nu{border-bottom:2px solid currentColor;padding:0 .2em}.fr .de{padding:0 .2em}
@@ -45,25 +52,25 @@ svg text{font-family:inherit}
 </div>
 
 <section class="card" id="lab">
- <h2>Counter Lab</h2><p class="sub">Build the expression with counters. Tap a counter to remove it. Zero pairs glow when a positive and a negative cancel.</p>
+ <h2>Counter Lab</h2><p class="sub">Build the first number, then add or take away counters for the second. Positives, negatives and zero pairs each have their own row. Tap a counter to take it away.</p>
  <div class="task" id="labTask"></div>
  <div class="row">
   <button class="btn alt" onclick="addC('p')">+ positive</button><button class="btn alt" onclick="addC('n')">+ negative</button>
-  <button class="btn alt" onclick="addC('p');addC('n')">+ zero pair</button><button class="btn alt" onclick="clearMat()">Clear</button>
+  <button class="btn alt" onclick="addZ()">+ zero pair</button><button class="btn alt" onclick="clearMat()">Clear</button>
  </div>
- <div class="mat" id="mat"></div>
- <div class="row"><span class="val">Value on the mat: <b id="matVal">0</b></span></div>
+ <div class="mat" id="mat" style="display:block"></div>
  <div class="row" style="margin-top:10px"><label>My answer <input id="labAns" style="width:90px;font-size:18px;padding:6px;border:2px solid #C9D3DF;border-radius:8px" inputmode="numeric"></label>
   <button class="btn" onclick="checkLab()">Check</button><button class="btn alt" onclick="newLab()">New challenge</button></div>
  <div class="fb" id="labFb"></div>
 </section>
 
 <section class="card" id="line" style="display:none">
- <h2>Number Line Run</h2><p class="sub">Predict where you land, then watch the jumps. Adding a negative and subtracting a positive both move left.</p>
+ <h2>Number Line Run</h2><p class="sub">Tap the number line to mark where you start. Then decide which way to move and jump one unit at a time.</p>
  <div class="task" id="lineTask"></div>
  <svg id="nl" viewBox="0 0 900 150" width="100%"></svg>
- <div class="row"><label>I land on <input id="lineAns" style="width:90px;font-size:18px;padding:6px;border:2px solid #C9D3DF;border-radius:8px" inputmode="numeric"></label>
-  <button class="btn" onclick="checkLine()">Run it</button><button class="btn alt" onclick="newLine()">New run</button></div>
+ <div class="row" id="lineStep" style="font-weight:700;color:var(--navy);margin:4px 0 8px"></div>
+ <div class="row"><button class="btn alt nlbtn" id="bL" onclick="hop(-1)">← Jump left</button><button class="btn alt nlbtn" id="bR" onclick="hop(1)">Jump right →</button>
+  <button class="btn alt" onclick="undoHop()">Undo</button><button class="btn" id="bDone" onclick="checkLine()">I landed</button><button class="btn alt" onclick="newLine()">New run</button></div>
  <div class="fb" id="lineFb"></div>
 </section>
 
@@ -95,30 +102,47 @@ function win(){ cleared=Math.min(GOAL,cleared+1); $("bar").style.width=(100*clea
 document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.remove("on"));t.classList.add("on");
  ["lab","line","forge","sort"].forEach(s=>$(s).style.display=s===t.dataset.t?"block":"none")});
 
-// ---- Counter Lab
-let mat=[], lab={};
-function renderMat(){ const p=mat.filter(c=>c==='p').length, n=mat.length-p, pairs=Math.min(p,n); let pp=pairs, np=pairs;
- $("mat").innerHTML=mat.map((c,i)=>{let pair=false; if(c==='p'&&pp>0){pp--;pair=true} else if(c==='n'&&np>0){np--;pair=true}
-  return '<div class="ctr '+c+(pair?' pair':'')+'" onclick="rm('+i+')">'+(c==='p'?'+':'−')+'</div>'}).join("");
- $("matVal").textContent=neg(p-n); }
-function addC(c){ if(mat.length<40){mat.push(c);renderMat()} } function rm(i){ mat.splice(i,1);renderMat() } function clearMat(){ mat=[];renderMat() }
+// ---- Counter Lab: separate rows for positives, negatives and zero pairs
+let cP=0, cN=0, cZ=[], lab={};
+function ctr(c,on){return '<div class="ctr '+c+'" onclick="'+on+'">'+(c==='p'?'+':'−')+'</div>'}
+function renderMat(){
+ const pos=Array.from({length:cP},(_,i)=>ctr('p','rmP()')).join(''), ng=Array.from({length:cN},(_,i)=>ctr('n','rmN()')).join('');
+ const zp=cZ.map((z,i)=>'<div class="zp">'+(z.p?ctr('p','rmZ('+i+',\'p\')'):'')+(z.n?ctr('n','rmZ('+i+',\'n\')'):'')+'</div>').join('');
+ $("mat").innerHTML='<div class="mrow"><span class="lbl">Positives</span><div class="cs">'+pos+'</div></div><div class="mrow"><span class="lbl">Negatives</span><div class="cs">'+ng+'</div></div><div class="mrow"><span class="lbl">Zero pairs</span><div class="cs">'+zp+'</div></div>'; }
+function addC(c){ if(cP+cN+2*cZ.length>=40) return; if(c==='p')cP++; else cN++; renderMat() }
+function addZ(){ if(cP+cN+2*cZ.length>=40) return; cZ.push({p:true,n:true}); renderMat() }
+function rmP(){ cP=Math.max(0,cP-1); renderMat() } function rmN(){ cN=Math.max(0,cN-1); renderMat() }
+function rmZ(i,c){ cZ[i][c]=false; if(!cZ[i].p&&!cZ[i].n) cZ.splice(i,1); renderMat() }
+function clearMat(){ cP=0;cN=0;cZ=[];renderMat() }
 function newLab(){ const a=R(-8,8)||3, b=R(-8,8)||-4, op=Math.random()<.5?'+':'−';
  lab={a,b,op,ans: op==='+'?a+b:a-b}; $("labTask").innerHTML=neg(a)+' '+op+' '+par(b)+' = ?'; $("labAns").value=""; $("labFb").textContent=""; clearMat(); }
 function checkLab(){ const v=parseInt(($("labAns").value||"").replace("−","-")); const ok=v===lab.ans;
  $("labFb").innerHTML=ok?'<span class="ok">Correct! '+lab.ans+'</span>':'<span class="no">Not yet. '+(lab.op==='−'&&lab.b<0?'To take away '+neg(lab.b)+', add zero pairs first so there are negatives to remove.':'Build it on the mat and read the value.')+'</span>'; if(ok){win();setTimeout(newLab,1100)} }
 
-// ---- Number Line Run
-let L={};
-function drawLine(path){ let s='<line x1="30" y1="95" x2="870" y2="95" stroke="#13213C" stroke-width="3"/>';
- for(let v=-12;v<=12;v++){const x=450+v*35; s+='<line x1="'+x+'" y1="'+(v%5===0?82:87)+'" x2="'+x+'" y2="'+(v%5===0?108:103)+'" stroke="#13213C" stroke-width="2"/>'+(v%2===0?'<text x="'+x+'" y="132" text-anchor="middle" font-size="16" fill="#13213C">'+neg(v)+'</text>':'')}
- if(path){ let [a,b]=path; s+='<circle cx="'+(450+a*35)+'" cy="95" r="8" fill="#14A89C"/>'; const x1=450+a*35,x2=450+b*35; const mid=(x1+x2)/2;
-  s+='<path d="M'+x1+' 88 Q'+mid+' '+(20)+' '+x2+' 88" fill="none" stroke="'+(b<a?'#E8574F':'#F2B233')+'" stroke-width="4" marker-end="url(#ar)"/><circle cx="'+x2+'" cy="95" r="9" fill="#13213C"/>';}
- $("nl").innerHTML='<defs><marker id="ar" markerWidth="10" markerHeight="10" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#13213C"/></marker></defs>'+s; }
+// ---- Number Line Run: mark the start, then jump one unit at a time
+let L={}, pos=null, hops=[];
+const X=v=>450+v*35;
+function drawLine(){ let s='<rect x="0" y="40" width="900" height="110" fill="transparent"/><line x1="30" y1="95" x2="870" y2="95" stroke="#13213C" stroke-width="3"/>';
+ for(let v=-12;v<=12;v++){const x=X(v); s+='<line x1="'+x+'" y1="'+(v%5===0?82:87)+'" x2="'+x+'" y2="'+(v%5===0?108:103)+'" stroke="#13213C" stroke-width="2"/>'+(v%2===0?'<text x="'+x+'" y="132" text-anchor="middle" font-size="16" fill="#13213C">'+neg(v)+'</text>':'')}
+ if(L.start!==undefined){ let cur=L.start; s+='<circle cx="'+X(cur)+'" cy="95" r="9" fill="#14A89C"/><text x="'+X(cur)+'" y="70" text-anchor="middle" font-size="13" font-weight="700" fill="#0E7A70">start</text>';
+  hops.forEach((d,k)=>{ const a=X(cur), b=X(cur+d), m=(a+b)/2; s+='<path d="M'+a+' 88 Q'+m+' '+(58-((k%2)*6))+' '+b+' 88" fill="none" stroke="'+(d<0?'#E8574F':'#F2B233')+'" stroke-width="3.5" marker-end="url(#ar)"/>'; cur+=d; });
+  if(hops.length) s+='<circle cx="'+X(cur)+'" cy="95" r="8" fill="#13213C"/>'; }
+ $("nl").innerHTML='<defs><marker id="ar" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="9" refY="5" orient="auto"><path d="M0,0 L0,10 L10,5 z" fill="#13213C"/></marker></defs>'+s; }
+function stepMsg(){ const n=hops.length, dir=n?(hops[0]<0?'left':'right'):'';
+ $("lineStep").textContent = L.start===undefined ? 'Step 1: tap the number line where you start.' : (n ? n+' jump'+(n>1?'s':'')+' '+dir+'. Keep going, or tap "I landed."' : 'Step 2: which way do you move for '+L.op+' '+par(L.b)+'? Jump one unit at a time.');
+ ["bL","bR","bDone"].forEach(id=>$(id).disabled = L.start===undefined); }
+$("nl").addEventListener('click', e=>{ if(L.start!==undefined) return; const r=$("nl").getBoundingClientRect(); const x=(e.clientX-r.left)*900/r.width; const v=Math.round((x-450)/35);
+ if(v<-12||v>12) return; if(v!==L.a){ $("lineFb").innerHTML='<span class="no">You start at the first number in the expression. Find '+neg(L.a)+'.</span>'; return; }
+ L.start=v; $("lineFb").textContent=''; drawLine(); stepMsg(); });
+function hop(d){ if(L.start===undefined) return; if(hops.length && hops[hops.length-1]!==d){ $("lineFb").innerHTML='<span class="no">Keep moving the same way. Tap Undo to change direction.</span>'; return; } if(hops.length>=12) return; hops.push(d); $("lineFb").textContent=''; drawLine(); stepMsg(); }
+function undoHop(){ hops.pop(); $("lineFb").textContent=''; drawLine(); stepMsg(); }
 function newLine(){ const a=R(-7,7), b=R(-6,6)||-3, op=Math.random()<.5?'+':'−'; let ans=op==='+'?a+b:a-b; if(Math.abs(ans)>12) return newLine();
- L={a,b,op,ans}; $("lineTask").innerHTML='Start at '+neg(a)+'. Run: '+neg(a)+' '+op+' '+par(b); $("lineAns").value=""; $("lineFb").textContent=""; drawLine(); }
-function checkLine(){ const v=parseInt(($("lineAns").value||"").replace("−","-")); drawLine([L.a,L.ans]); const ok=v===L.ans;
- const dir=L.ans<L.a?'left':'right';
- $("lineFb").innerHTML=ok?'<span class="ok">You landed on '+neg(L.ans)+'.</span>':'<span class="no">The run ends at '+neg(L.ans)+'. The jump goes '+dir+' because '+(L.op==='+'?(L.b<0?'adding a negative moves left':'adding a positive moves right'):(L.b<0?'subtracting a negative moves right':'subtracting a positive moves left'))+'.</span>'; if(ok){win();setTimeout(newLine,1400)} }
+ L={a,b,op,ans}; hops=[]; $("lineTask").innerHTML='Run: '+neg(a)+' '+op+' '+par(b); $("lineFb").textContent=""; drawLine(); stepMsg(); }
+function checkLine(){ if(L.start===undefined) return; const end=L.start+hops.reduce((x,y)=>x+y,0); const ok=end===L.ans;
+ const want=L.ans<L.a?'left':'right', got=hops.length?(hops[0]<0?'left':'right'):'nowhere';
+ const rule=(L.op==='+'?(L.b<0?'adding a negative moves left':'adding a positive moves right'):(L.b<0?'subtracting a negative moves right':'subtracting a positive moves left'));
+ if(ok){ $("lineFb").innerHTML='<span class="ok">You landed on '+neg(end)+'. '+rule.charAt(0).toUpperCase()+rule.slice(1)+'.</span>'; win(); setTimeout(newLine,1500); return; }
+ $("lineFb").innerHTML='<span class="no">'+(got!==want ? 'Check your direction: '+rule+'. Undo and try again.' : 'Right direction. Count your jumps: how many units does '+par(L.b)+' tell you to move?')+'</span>'; }
 
 // ---- Reciprocal Forge
 let P={}; const g=(a,b)=>b?g(b,a%b):a;
