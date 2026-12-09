@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>All About That Base… and Height · Interactive · Tier 1</title>
+<link rel="icon" href="../../icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,800&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#1A9C8F;--teal-d:#0E7A70;--tl:#E3F3F1;--ink:#1B2433;--mute:#5B6778;--line:#D5DEE8;--navy:#13213C;--gold:#F2B233;--coral:#E8574F;--bg:#F5F8FA}
+*{box-sizing:border-box}body{margin:0;font-family:'DM Sans',Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#fff;border-bottom:4px solid var(--teal);padding:12px 22px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.lnum{background:var(--teal);color:#fff;font-family:'Archivo Black';font-size:30px;width:54px;height:54px;border-radius:10px;display:grid;place-items:center}
+header h1{margin:0;font-size:22px;color:var(--navy)}header p{margin:0;color:var(--mute);font-size:13px}
+.src{margin-left:auto;font-size:12px;color:var(--mute);text-align:right}
+nav{display:flex;gap:6px;padding:12px 22px 0;flex-wrap:wrap}
+nav button{all:unset;cursor:pointer;padding:10px 16px;border-radius:10px 10px 0 0;background:#E6ECF2;font-weight:800;color:var(--mute);font-size:14px}
+nav button[aria-selected=true]{background:#fff;color:var(--teal-d);box-shadow:0 -3px 0 var(--teal) inset}
+nav button:focus-visible{outline:2px solid var(--teal)}
+main{padding:0 22px 26px}
+.panel{background:#fff;border:1.5px solid var(--line);border-radius:0 14px 14px 14px;padding:16px 18px}
+.acthead{display:flex;align-items:stretch;margin-bottom:12px}
+.acthead .n{background:var(--navy);color:#fff;padding:6px 10px;font-size:10px;font-weight:800;letter-spacing:.1em;text-align:center;line-height:1.1}
+.acthead .n b{display:block;font-family:'Archivo Black';font-size:24px;letter-spacing:0;font-weight:400}
+.acthead .t{background:var(--teal);color:#fff;font-weight:800;font-size:19px;padding:8px 16px;display:flex;align-items:center;border-radius:0 10px 10px 0;letter-spacing:.02em}
+.grid{display:grid;grid-template-columns:1fr 330px;gap:16px}@media(max-width:980px){.grid{grid-template-columns:1fr}}
+.rules{background:var(--tl);border-radius:12px;padding:10px 14px;font-size:14.5px;line-height:1.45}
+.rules ol{margin:4px 0 0 18px;padding:0}.rules li{margin:3px 0}
+.stage{position:relative;background:linear-gradient(#FBFDFE,#F2F6F9);border:1.5px solid var(--line);border-radius:14px;overflow:hidden;margin-top:12px}
+.stage svg{display:block;width:100%;height:auto}
+.prob{font-family:'Archivo Black';font-size:30px;color:var(--navy)}
+.ctrls{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+.btn{all:unset;cursor:pointer;background:var(--teal);color:#fff;font-weight:800;padding:10px 14px;border-radius:10px;font-size:14.5px;box-shadow:0 3px 0 var(--teal-d)}
+.btn.alt{background:#fff;color:var(--ink);border:2px solid var(--line);box-shadow:none;padding:8px 12px}
+.btn.gold{background:var(--gold);color:var(--navy);box-shadow:0 3px 0 #C58B00}
+.btn:disabled,.btn[disabled]{opacity:.4;cursor:not-allowed}
+.btn:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+.msg{min-height:26px;margin-top:10px;font-weight:700;font-size:15px}.ok{color:#0B7A4B}.no{color:#B42318}.hint{color:var(--mute)}
+table.q{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}
+table.q th{background:var(--tl);color:var(--teal-d);font-size:12px;padding:7px 6px;border:1.5px solid #BFE0DC}
+table.q td{border:1.5px solid var(--line);padding:7px 6px;text-align:center;height:38px}
+table.q td:first-child{font-weight:800;font-size:16px;cursor:pointer}
+table.q tr.cur td{background:#FFF8E5}
+table.q tr:hover td:first-child{color:var(--teal-d)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{all:unset;cursor:pointer;border:2px solid var(--line);border-radius:10px;padding:6px 10px;font-weight:800;font-size:14.5px;background:#fff}
+.chip.cur{border-color:var(--teal);background:var(--tl)}.chip.done{border-color:#9ED7B4;background:#F1FAF4}
+.chip:focus-visible{outline:2px solid var(--teal)}
+.side h3{margin:12px 0 4px;font-size:13px;letter-spacing:.08em;color:var(--mute)}
+.mode{display:inline-flex;border:2px solid var(--line);border-radius:10px;overflow:hidden}
+.mode button{all:unset;cursor:pointer;padding:6px 10px;font-weight:800;font-size:13px;color:var(--mute)}
+.mode button[aria-pressed=true]{background:var(--navy);color:#fff}
+.wex{border:2px solid var(--teal);border-radius:4px;padding:0;margin-top:4px}
+.wex .lab{display:inline-block;background:var(--teal);color:#fff;font-weight:800;font-size:12px;letter-spacing:.06em;padding:3px 10px}
+.wex .body{padding:10px 14px}
+.cap{font-size:15px;line-height:1.45;min-height:44px}
+input.ans{width:80px;font-size:20px;padding:6px 8px;border:2px solid var(--line);border-radius:8px;font-family:inherit;font-weight:700}
+.foot{margin-top:14px;font-size:12px;color:var(--mute)}
+#walker{transition:transform .5s linear}
+.leg{transform-origin:50% 4px}
+.walking .legA{animation:swingA .5s linear infinite}.walking .legB{animation:swingB .5s linear infinite}
+.walking .armA{animation:swingB .5s linear infinite}.walking .armB{animation:swingA .5s linear infinite}
+@keyframes swingA{0%,100%{transform:rotate(16deg)}50%{transform:rotate(-16deg)}}
+@keyframes swingB{0%,100%{transform:rotate(-16deg)}50%{transform:rotate(16deg)}}
+@media (prefers-reduced-motion:reduce){#walker{transition:none}.walking .legA,.walking .legB,.walking .armA,.walking .armB{animation:none}}
+
+.ok{color:#0B7A4B}.no{color:#B42318}.hint{color:var(--mute)}.chip.done{border-color:#9ED7B4;background:#F1FAF4}header p{margin:0;color:var(--mute);font-size:13px}
+
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-size:.78em;line-height:1;margin:0 2px}
+.fr span:first-child{border-bottom:2.5px solid currentColor;padding:0 3px 1px}.fr span:last-child{padding-top:1px}
+.q{border-top:1px solid #EEF2F6;padding:8px 0;font-size:14.5px;line-height:1.45}.q b.n{color:var(--teal-d);margin-right:4px}
+.q .row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:6px}
+.opt{border:2px solid var(--line);background:#fff;border-radius:9px;padding:5px 10px;font:700 14px 'DM Sans';cursor:pointer;color:var(--ink)}
+.opt.right{border-color:#9ED7B4;background:#F1FAF4;color:#0B7A4B}.opt.wrong{border-color:#F3B4AE;background:#FFF6F5}
+.formula{font-family:'Archivo Black';font-size:26px;color:var(--navy);text-align:center;margin:8px 0}
+.tbl{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}.tbl td,.tbl th{border:1px solid #E3E8EF;padding:5px 7px;text-align:center}.tbl th{background:var(--tl);color:var(--teal-d)}
+</style></head><body>
+<header><div class="lnum">3</div><div><h1>All About That Base… and Height</h1><p>Interactive whole-group lesson · Activities 3.1 and 3.2</p></div>
+<div class="src">Adapted from Carnegie Learning, Grade 6 Accelerated<br>Module 1 · Topic 3 · Lesson 3 · Beat the Simulator Mission 3A</div></header>
+<nav role="tablist"><button role="tab" aria-selected="true" data-p="a1">Activity 3.1 · Area of a Parallelogram</button><button role="tab" aria-selected="false" data-p="a2">Activity 3.2 · Area of a Triangle</button></nav>
+<main>
+<section class="panel" id="a1">
+ <div class="acthead"><div class="n">ACTIVITY<b>3.1</b></div><div class="t">Investigating the Area of a Parallelogram</div></div>
+ <div class="rules">A <b>parallelogram</b> is a four-sided figure with two pairs of parallel sides and opposite sides that are equal in length. In a parallelogram, you can label any of the four sides as the <b>base</b>. The <b>height</b>, represented by a line segment, is the perpendicular distance from a base to its opposite side.</div>
+ <div class="grid" style="margin-top:10px">
+  <div>
+   <div class="stage"><svg id="psvg" viewBox="0 0 900 340" aria-label="Parallelogram on a grid"></svg></div>
+   <div class="ctrls"><button class="btn" id="pH">1 · Draw the height</button><button class="btn" id="pCut" disabled>2 · Cut along the height</button><button class="btn" id="pSlide" disabled>3 · Slide the piece</button><button class="btn alt" id="pLab">Label base and height</button><button class="btn alt" id="pReset">Start over</button></div>
+   <div class="msg" id="pMsg" aria-live="polite">Cut your parallelogram into pieces so that you can reassemble it to form a rectangle.</div>
+  </div>
+  <div class="side"><h3>PARALLELOGRAM</h3><div class="chips" id="pChips"></div>
+   <div class="q"><b class="n">3.</b>How does the height of the parallelogram relate to the height of the rectangle? The base?
+    <div class="row" data-q="p3"><button class="opt" data-ok="1">They are the same</button><button class="opt">The rectangle's are longer</button><button class="opt">The parallelogram's are longer</button></div></div>
+   <div class="q"><b class="n">4.</b>Area of the parallelogram: <input class="ans" id="pA" inputmode="numeric" style="width:64px"> square units <button class="btn alt" id="pAc">Check</button><div class="hint" id="pAm"></div></div>
+   <div class="q"><b class="n">5–6.</b>Write the formula for the area of a parallelogram.
+    <div class="row" data-q="p6"><button class="opt">A = b + h</button><button class="opt" data-ok="1">A = bh</button><button class="opt">A = 2b + 2h</button></div></div>
+   <p class="foot">Ask: If two parallelograms have different bases and heights, could they have equal areas? How is the area affected if you double the height?</p>
+  </div>
+ </div>
+</section>
+
+<section class="panel" id="a2" hidden>
+ <div class="acthead"><div class="n">ACTIVITY<b>3.2</b></div><div class="t">Investigating the Area of a Triangle</div></div>
+ <div class="rules">Trace each triangle, then rotate the copy to create a parallelogram composed of two identical triangles. Then compose a second parallelogram using a different side of the triangle.</div>
+ <div class="grid" style="margin-top:10px">
+  <div>
+   <div class="stage"><svg id="tsvg" viewBox="0 0 900 360" aria-label="Triangle on a grid"></svg></div>
+   <div class="ctrls"><button class="btn" id="tTrace">Trace a copy</button><span style="font-weight:800" id="rotLab">Rotate 180° about the middle of side:</span><span id="rotBtns"></span><button class="btn alt" id="tLab">Label base and height</button><button class="btn alt" id="tReset">Start over</button></div>
+   <div class="msg" id="tMsg" aria-live="polite"></div>
+  </div>
+  <div class="side"><h3>TRIANGLE</h3><div class="chips" id="tChips"></div>
+   <table class="tbl"><tr><th></th><th>Parallelogram area</th><th>Triangle area</th></tr><tbody id="tRows"></tbody></table>
+   <div class="q"><b class="n">4.</b>How does the area of each triangle relate to the area of the parallelogram?
+    <div class="row" data-q="t4"><button class="opt">It is the same</button><button class="opt" data-ok="1">It is half</button><button class="opt">It is double</button></div></div>
+   <div class="q"><b class="n">5.</b>Write a formula for the area of a triangle.
+    <div class="row" data-q="t5"><button class="opt">A = bh</button><button class="opt" data-ok="1">A = <span class="fr"><span>1</span><span>2</span></span>bh</button><button class="opt">A = 2bh</button></div></div>
+  </div>
+ </div>
+ <div class="acthead" style="margin-top:18px"><div class="n">WORKED<b>EX</b></div><div class="t">Any side of a triangle can be the base</div></div>
+ <div class="grid" style="margin-top:10px">
+  <div><div class="stage"><svg id="wsvg" viewBox="0 0 900 330" aria-label="Triangle ABC with a chosen base"></svg></div>
+   <div class="ctrls"><span style="font-weight:800">Choose the base:</span><button class="btn alt" data-b="0">AB</button><button class="btn alt" data-b="1">BC</button><button class="btn alt" data-b="2">CA</button></div></div>
+  <div class="side"><h3>SAME TRIANGLE, DIFFERENT BASE</h3><div class="formula" id="wF"></div>
+   <p class="foot">The height of a triangle is the perpendicular distance from a vertex to the line containing the base. When the base changes, the height changes, but the area stays the same.</p></div>
+ </div>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id); const sv=(n,a,p)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',n);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-selected',x===b));['a1','a2'].forEach(id=>$(id).hidden=id!==b.dataset.p)});
+const anim=(ms,f,done)=>{const t0=performance.now();const st=t=>{const k=Math.min(1,(t-t0)/ms),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;f(e);k<1?requestAnimationFrame(st):done&&done()};requestAnimationFrame(st)};
+function grid(s,u,ox,oy,cols,rows){ for(let i=0;i<=cols;i++) sv('line',{x1:ox+i*u,y1:oy,x2:ox+i*u,y2:oy+rows*u,stroke:'#DCE3EC','stroke-width':1},s); for(let j=0;j<=rows;j++) sv('line',{x1:ox,y1:oy+j*u,x2:ox+cols*u,y2:oy+j*u,stroke:'#DCE3EC','stroke-width':1},s); }
+const pts=a=>a.map(p=>p.join(',')).join(' ');
+function label(s,x,y,t,col,anchor){ const e=sv('text',{x,y,'text-anchor':anchor||'middle','font-size':17,'font-weight':800,fill:col||'#13213C','paint-order':'stroke',stroke:'#fff','stroke-width':4},s); e.textContent=t; return e; }
+function rightMark(s,x,y,dx,dy){ sv('path',{d:`M${x+dx*12},${y} L${x+dx*12},${y+dy*12} L${x},${y+dy*12}`,fill:'none',stroke:'#B42318','stroke-width':2},s); }
+// generic option questions
+document.querySelectorAll('[data-q]').forEach(r=>r.querySelectorAll('.opt').forEach(o=>o.onclick=()=>{ r.querySelectorAll('.opt').forEach(x=>x.classList.remove('right','wrong')); o.classList.add(o.dataset.ok?'right':'wrong'); }));
+
+// ---------- 3.1 parallelogram ----------
+const PS=[{b:6,h:4,s:2},{b:5,h:3,s:1},{b:7,h:3,s:3},{b:4,h:5,s:2}]; let P, pState;
+function loadP(i,ch){ P=PS[i]; pState={h:false,cut:false,slid:0,lab:false}; $('pCut').disabled=true;$('pSlide').disabled=true;$('pH').disabled=false; $('pA').value='';$('pAm').textContent='';
+ document.querySelectorAll('#pChips .chip').forEach(x=>x.classList.toggle('cur',x===ch)); $('pMsg').textContent='Cut your parallelogram into pieces so that you can reassemble it to form a rectangle.'; drawP(); }
+function drawP(){ const s=$('psvg'); s.innerHTML=''; const u=40, cols=Math.floor(880/u), rows=8, ox=10, oy=10; grid(s,u,ox,oy,cols,rows);
+ const {b,h,s:sl}=P, X0=ox+3*u, Y0=oy+(rows-1)*u; const g=(x,y)=>[X0+x*u,Y0-y*u];
+ const BL=g(0,0),BR=g(b,0),TR=g(b+sl,h),TL=g(sl,h),F=g(sl,0);
+ const d=pState.slid*b*u;
+ if(!pState.cut) sv('polygon',{points:pts([BL,BR,TR,TL]),fill:'#CDEBE7',stroke:'#13213C','stroke-width':2.5},s);
+ else { sv('polygon',{points:pts([F,BR,TR,TL]),fill:'#CDEBE7',stroke:'#13213C','stroke-width':2.5},s);
+  sv('polygon',{points:pts([BL,F,TL].map(p=>[p[0]+d,p[1]])),fill:'#FFE7A8',stroke:'#13213C','stroke-width':2.5},s); }
+ if(pState.h){ sv('line',{x1:TL[0],y1:TL[1],x2:F[0],y2:F[1],stroke:'#B42318','stroke-width':3,'stroke-dasharray':pState.cut?'':'7 5'},s); rightMark(s,F[0],F[1],1,-1); }
+ if(pState.lab){ const right=pState.slid===1, L=right?F:BL, R=right?g(b+sl,0):BR;
+  sv('line',{x1:L[0],y1:L[1]+18,x2:R[0],y2:R[1]+18,stroke:'#0F766E','stroke-width':2,'marker-start':'url(#ar)','marker-end':'url(#ar)'},s);
+  label(s,(L[0]+R[0])/2,L[1]+42,`base = ${b} units`,'#0F766E');
+  label(s,(right?g(b+sl,0)[0]:F[0])+10,(TL[1]+F[1])/2+6,`height = ${h} units`,'#B42318','start'); }
+ const df=sv('defs',{},s), m=sv('marker',{id:'ar',viewBox:'0 0 10 10',refX:5,refY:5,markerWidth:7,markerHeight:7,orient:'auto-start-reverse'},df); sv('path',{d:'M0,1 L9,5 L0,9z',fill:'#0F766E'},m);
+ label(s,ox+cols*u-6,oy+22,pState.slid===1?'Rectangle':'Parallelogram','#13213C','end');
+}
+$('pH').onclick=()=>{ pState.h=true; $('pH').disabled=true; $('pCut').disabled=false; drawP(); $('pMsg').innerHTML='The height is perpendicular to the base. The right angle symbol shows the lines are perpendicular.'; };
+$('pCut').onclick=()=>{ pState.cut=true; $('pCut').disabled=true; $('pSlide').disabled=false; drawP(); $('pMsg').innerHTML='Two pieces: a right triangle and a trapezoid. Where can the triangle go to make a rectangle?'; };
+$('pSlide').onclick=()=>{ $('pSlide').disabled=true; anim(1200,e=>{pState.slid=e;drawP()},()=>{ $('pMsg').innerHTML=`<span class="ok">A rectangle! Nothing was added or removed, so the parallelogram and the rectangle have the same area. Compare their bases and heights.</span>`; }); };
+$('pLab').onclick=()=>{ pState.lab=!pState.lab; drawP(); };
+$('pReset').onclick=()=>loadP(PS.indexOf(P),document.querySelector('#pChips .cur'));
+$('pAc').onclick=()=>{ const v=+$('pA').value; $('pAm').innerHTML= v===P.b*P.h?`<span class="ok">Yes: ${P.b} × ${P.h} = ${P.b*P.h} square units, the same as the rectangle.</span>`:'<span class="no">Count the unit squares in the rectangle, or multiply its base by its height.</span>'; if(v===P.b*P.h) document.querySelector('#pChips .cur').classList.add('done'); };
+PS.forEach((p,i)=>{ const c=document.createElement('button'); c.className='chip'; c.textContent=`Parallelogram ${String.fromCharCode(65+i)}`; c.onclick=()=>loadP(i,c); $('pChips').appendChild(c); });
+loadP(0,$('pChips').children[0]);
+
+// ---------- 3.2 triangles ----------
+const TS=[{n:'Triangle 1',v:[[0,0],[4,0],[2,3]],b:4,h:3},{n:'Triangle 2',v:[[0,4],[0,0],[5,0]],b:5,h:4},{n:'Triangle 3',v:[[0,0],[2,0],[4,5]],b:2,h:5}];
+const SIDES=['AB','BC','CA']; let T, tS;
+function loadT(i,ch){ T=TS[i]; tS={copy:false,ang:0,side:null,lab:false,used:new Set(T.used||[])}; document.querySelectorAll('#tChips .chip').forEach(x=>x.classList.toggle('cur',x===ch));
+ $('tMsg').textContent='Trace a copy of the triangle on patty paper.'; rotBtns(); drawT(); }
+function rotBtns(){ $('rotBtns').innerHTML=SIDES.map((n,i)=>`<button class="btn alt" data-s="${i}" ${tS.copy?'':'disabled'} style="margin-left:6px">${n}</button>`).join('');
+ document.querySelectorAll('#rotBtns [data-s]').forEach(b=>b.onclick=()=>rotate(+b.dataset.s)); }
+function geo(){ const P=[...T.v]; for(let i=0;i<3;i++){ const a=T.v[i], b=T.v[(i+1)%3], c=T.v[(i+2)%3]; P.push([a[0]+b[0]-c[0],a[1]+b[1]-c[1]]); }
+ const xs=P.map(p=>p[0]), ys=P.map(p=>p[1]), x0=Math.min(...xs), x1=Math.max(...xs), y0=Math.min(...ys), y1=Math.max(...ys);
+ const u=Math.min(40, 340/(y1-y0+2)), ox=10, oy=10, cols=Math.floor(880/u), rows=Math.floor(340/u);
+ const X0=ox+Math.round((cols-(x1-x0))/2-x0)*u, Y0=oy+Math.round((rows-(y1-y0))/2+y1)*u; const g=([x,y])=>[X0+x*u,Y0-y*u]; return {u,ox,oy,g,cols,rows}; }
+function drawT(){ const s=$('tsvg'); s.innerHTML=''; const {u,ox,oy,g,cols,rows}=geo(); grid(s,u,ox,oy,cols,rows);
+ const V=T.v.map(g);
+ if(tS.copy && tS.side!==null){ const [i,j]=[tS.side,(tS.side+1)%3], M=[(V[i][0]+V[j][0])/2,(V[i][1]+V[j][1])/2];
+  sv('polygon',{points:pts(V),fill:'rgba(255,214,102,.55)',stroke:'#B7791F','stroke-width':2.5,'stroke-dasharray':'7 5',transform:`rotate(${tS.ang} ${M[0]} ${M[1]})`},s);
+  sv('circle',{cx:M[0],cy:M[1],r:5,fill:'#B42318'},s); }
+ else if(tS.copy) sv('polygon',{points:pts(V.map(p=>[p[0]+14,p[1]-10])),fill:'rgba(255,214,102,.55)',stroke:'#B7791F','stroke-width':2.5,'stroke-dasharray':'7 5'},s);
+ sv('polygon',{points:pts(V),fill:'#CDEBE7',stroke:'#13213C','stroke-width':2.5},s);
+ V.forEach((p,k)=>{ const c=[(V[0][0]+V[1][0]+V[2][0])/3,(V[0][1]+V[1][1]+V[2][1])/3], dx=p[0]-c[0], dy=p[1]-c[1], L=Math.hypot(dx,dy)||1; label(s,p[0]+dx/L*18,p[1]+dy/L*18+6,'ABC'[k]); });
+ if(tS.lab){ // base is AB (horizontal for 1 and 3, BC for 2): use T.bIdx
+  const bi=T===TS[1]?1:0, P1=V[bi], P2=V[(bi+1)%3], apex=V[(bi+2)%3], foot=[apex[0],P1[1]];
+  sv('line',{x1:apex[0],y1:apex[1],x2:foot[0],y2:foot[1],stroke:'#B42318','stroke-width':3,'stroke-dasharray':'7 5'},s);
+  if(foot[0]<Math.min(P1[0],P2[0])||foot[0]>Math.max(P1[0],P2[0])) sv('line',{x1:Math.max(P1[0],P2[0]),y1:P1[1],x2:foot[0],y2:foot[1],stroke:'#5B6778','stroke-width':1.5,'stroke-dasharray':'3 4'},s);
+  rightMark(s,foot[0],foot[1],foot[0]<Math.max(P1[0],P2[0])-5?1:-1,-1);
+  label(s,(P1[0]+P2[0])/2,P1[1]+36,`base = ${T.b}`,'#0F766E'); label(s,apex[0]+10,apex[1]+0.68*(foot[1]-apex[1]),`height = ${T.h}`,'#B42318','start'); }
+}
+function rotate(side){ if(!tS.copy) return; tS.side=side; tS.ang=0; anim(1300,e=>{tS.ang=180*e;drawT()},()=>{ tS.used.add(side); T.used=[...tS.used];
+ $('tMsg').innerHTML=`<span class="ok">A parallelogram made of two identical triangles${tS.used.size>1?`, using ${tS.used.size} different sides`:''}. What is its area?</span>${tS.used.size<2?' <span class="hint">Question 2: now rotate about a different side.</span>':''}`; rowsT(); }); }
+function rowsT(){ $('tRows').innerHTML=TS.map((t,i)=>`<tr><td style="text-align:left;font-weight:700">${t.n}</td><td><input class="ans" data-pa="${i}" style="width:52px" value="${t.pa??''}"></td><td><input class="ans" data-ta="${i}" style="width:52px" value="${t.ta??''}"></td></tr>`).join('');
+ document.querySelectorAll('[data-pa],[data-ta]').forEach(inp=>inp.onchange=()=>{ const i=+(inp.dataset.pa??inp.dataset.ta), t=TS[i], want=inp.dataset.pa!==undefined?t.b*t.h:t.b*t.h/2, v=+inp.value;
+  if(inp.dataset.pa!==undefined) t.pa=inp.value; else t.ta=inp.value; inp.style.borderColor=v===want?'#0B7A4B':'#B42318'; inp.style.background=v===want?'#F1FAF4':'#FFF6F5'; });
+ document.querySelectorAll('[data-pa],[data-ta]').forEach(inp=>{ if(inp.value!=='') inp.onchange(); }); }
+$('tTrace').onclick=()=>{ tS.copy=true; tS.side=null; rotBtns(); drawT(); $('tMsg').innerHTML='Now rotate the copy 180° about the middle of one side of the triangle.'; };
+$('tLab').onclick=()=>{ tS.lab=!tS.lab; drawT(); };
+$('tReset').onclick=()=>{ T.used=[]; loadT(TS.indexOf(T),document.querySelector('#tChips .cur')); };
+TS.forEach((t,i)=>{ const c=document.createElement('button'); c.className='chip'; c.textContent=t.n; c.onclick=()=>loadT(i,c); $('tChips').appendChild(c); });
+loadT(0,$('tChips').children[0]); rowsT();
+
+// ---------- worked example: any side can be the base ----------
+const W=[[2,0],[9,0],[4,4]]; // A, B, C in grid units (area 14)
+function drawW(bi){ const s=$('wsvg'); s.innerHTML=''; const u=34, ox=10, oy=10; grid(s,u,ox,oy,26,9); const X0=ox+7*u, Y0=oy+8*u, g=([x,y])=>[X0+x*u,Y0-y*u];
+ const V=W.map(g), i=bi, j=(bi+1)%3, k=(bi+2)%3, P1=V[i], P2=V[j], Q=V[k];
+ const dx=P2[0]-P1[0], dy=P2[1]-P1[1], t=((Q[0]-P1[0])*dx+(Q[1]-P1[1])*dy)/(dx*dx+dy*dy), F=[P1[0]+t*dx,P1[1]+t*dy];
+ if(t<0||t>1){ const E=t<0?P1:P2; sv('line',{x1:E[0],y1:E[1],x2:F[0],y2:F[1],stroke:'#5B6778','stroke-width':1.5,'stroke-dasharray':'3 4'},s); }
+ sv('polygon',{points:pts(V),fill:'#CDEBE7',stroke:'#13213C','stroke-width':2.5},s);
+ sv('line',{x1:P1[0],y1:P1[1],x2:P2[0],y2:P2[1],stroke:'#0F766E','stroke-width':6,'stroke-linecap':'round'},s);
+ sv('line',{x1:Q[0],y1:Q[1],x2:F[0],y2:F[1],stroke:'#B42318','stroke-width':3,'stroke-dasharray':'7 5'},s);
+ const ux=dx/Math.hypot(dx,dy), uy=dy/Math.hypot(dx,dy), nx=(Q[0]-F[0])/Math.hypot(Q[0]-F[0],Q[1]-F[1]), ny=(Q[1]-F[1])/Math.hypot(Q[0]-F[0],Q[1]-F[1]), sg=t>1?-1:1, r=12;
+ sv('path',{d:`M${F[0]+sg*ux*r},${F[1]+sg*uy*r} L${F[0]+sg*ux*r+nx*r},${F[1]+sg*uy*r+ny*r} L${F[0]+nx*r},${F[1]+ny*r}`,fill:'none',stroke:'#B42318','stroke-width':2},s);
+ const c=[(V[0][0]+V[1][0]+V[2][0])/3,(V[0][1]+V[1][1]+V[2][1])/3];
+ V.forEach((p,q)=>{ const ddx=p[0]-c[0], ddy=p[1]-c[1], L=Math.hypot(ddx,ddy); label(s,p[0]+ddx/L*20,p[1]+ddy/L*20+6,'ABC'[q]); });
+ label(s,(P1[0]+P2[0])/2-nx*26,(P1[1]+P2[1])/2-ny*26+6,'base','#0F766E'); label(s,(Q[0]+F[0])/2+ux*40,(Q[1]+F[1])/2+uy*40,'height','#B42318');
+ const b=Math.hypot(W[j][0]-W[i][0],W[j][1]-W[i][1]), h=28/b;
+ $('wF').innerHTML=`<div style="font-size:15px;color:var(--mute);font-family:'DM Sans';font-weight:700">base ${'ABC'[i]}${'ABC'[j]} ≈ ${b.toFixed(1)} · height ≈ ${h.toFixed(1)}</div>A = <span class="fr"><span>1</span><span>2</span></span>bh = 14<div style="font-size:14px;color:var(--mute);font-family:'DM Sans'">square units</div>`;
+ document.querySelectorAll('[data-b]').forEach(x=>x.classList.toggle('gold',+x.dataset.b===bi)); }
+document.querySelectorAll('[data-b]').forEach(x=>x.onclick=()=>drawW(+x.dataset.b)); drawW(0);
+</script></body></html>

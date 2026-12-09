@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>First Among Equals · Interactive · Tier 1</title>
+<link rel="icon" href="../../icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,800&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#1A9C8F;--teal-d:#0E7A70;--tl:#E3F3F1;--ink:#1B2433;--mute:#5B6778;--line:#D5DEE8;--navy:#13213C;--gold:#F2B233;--coral:#E8574F;--bg:#F5F8FA}
+*{box-sizing:border-box}body{margin:0;font-family:'DM Sans',Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#fff;border-bottom:4px solid var(--teal);padding:12px 22px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.lnum{background:var(--teal);color:#fff;font-family:'Archivo Black';font-size:30px;width:54px;height:54px;border-radius:10px;display:grid;place-items:center}
+header h1{margin:0;font-size:22px;color:var(--navy)}header p{margin:0;color:var(--mute);font-size:13px}
+.src{margin-left:auto;font-size:12px;color:var(--mute);text-align:right}
+nav{display:flex;gap:6px;padding:12px 22px 0;flex-wrap:wrap}
+nav button{all:unset;cursor:pointer;padding:10px 16px;border-radius:10px 10px 0 0;background:#E6ECF2;font-weight:800;color:var(--mute);font-size:14px}
+nav button[aria-selected=true]{background:#fff;color:var(--teal-d);box-shadow:0 -3px 0 var(--teal) inset}
+nav button:focus-visible{outline:2px solid var(--teal)}
+main{padding:0 22px 26px}
+.panel{background:#fff;border:1.5px solid var(--line);border-radius:0 14px 14px 14px;padding:16px 18px}
+.acthead{display:flex;align-items:stretch;margin-bottom:12px}
+.acthead .n{background:var(--navy);color:#fff;padding:6px 10px;font-size:10px;font-weight:800;letter-spacing:.1em;text-align:center;line-height:1.1}
+.acthead .n b{display:block;font-family:'Archivo Black';font-size:24px;letter-spacing:0;font-weight:400}
+.acthead .t{background:var(--teal);color:#fff;font-weight:800;font-size:19px;padding:8px 16px;display:flex;align-items:center;border-radius:0 10px 10px 0;letter-spacing:.02em}
+.grid{display:grid;grid-template-columns:1fr 330px;gap:16px}@media(max-width:980px){.grid{grid-template-columns:1fr}}
+.rules{background:var(--tl);border-radius:12px;padding:10px 14px;font-size:14.5px;line-height:1.45}
+.rules ol{margin:4px 0 0 18px;padding:0}.rules li{margin:3px 0}
+.stage{position:relative;background:linear-gradient(#FBFDFE,#F2F6F9);border:1.5px solid var(--line);border-radius:14px;overflow:hidden;margin-top:12px}
+.stage svg{display:block;width:100%;height:auto}
+.prob{font-family:'Archivo Black';font-size:30px;color:var(--navy)}
+.ctrls{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+.btn{all:unset;cursor:pointer;background:var(--teal);color:#fff;font-weight:800;padding:10px 14px;border-radius:10px;font-size:14.5px;box-shadow:0 3px 0 var(--teal-d)}
+.btn.alt{background:#fff;color:var(--ink);border:2px solid var(--line);box-shadow:none;padding:8px 12px}
+.btn.gold{background:var(--gold);color:var(--navy);box-shadow:0 3px 0 #C58B00}
+.btn:disabled,.btn[disabled]{opacity:.4;cursor:not-allowed}
+.btn:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+.msg{min-height:26px;margin-top:10px;font-weight:700;font-size:15px}.ok{color:#0B7A4B}.no{color:#B42318}.hint{color:var(--mute)}
+table.q{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}
+table.q th{background:var(--tl);color:var(--teal-d);font-size:12px;padding:7px 6px;border:1.5px solid #BFE0DC}
+table.q td{border:1.5px solid var(--line);padding:7px 6px;text-align:center;height:38px}
+table.q td:first-child{font-weight:800;font-size:16px;cursor:pointer}
+table.q tr.cur td{background:#FFF8E5}
+table.q tr:hover td:first-child{color:var(--teal-d)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{all:unset;cursor:pointer;border:2px solid var(--line);border-radius:10px;padding:6px 10px;font-weight:800;font-size:14.5px;background:#fff}
+.chip.cur{border-color:var(--teal);background:var(--tl)}.chip.done{border-color:#9ED7B4;background:#F1FAF4}
+.chip:focus-visible{outline:2px solid var(--teal)}
+.side h3{margin:12px 0 4px;font-size:13px;letter-spacing:.08em;color:var(--mute)}
+.mode{display:inline-flex;border:2px solid var(--line);border-radius:10px;overflow:hidden}
+.mode button{all:unset;cursor:pointer;padding:6px 10px;font-weight:800;font-size:13px;color:var(--mute)}
+.mode button[aria-pressed=true]{background:var(--navy);color:#fff}
+.wex{border:2px solid var(--teal);border-radius:4px;padding:0;margin-top:4px}
+.wex .lab{display:inline-block;background:var(--teal);color:#fff;font-weight:800;font-size:12px;letter-spacing:.06em;padding:3px 10px}
+.wex .body{padding:10px 14px}
+.cap{font-size:15px;line-height:1.45;min-height:44px}
+input.ans{width:80px;font-size:20px;padding:6px 8px;border:2px solid var(--line);border-radius:8px;font-family:inherit;font-weight:700}
+.foot{margin-top:14px;font-size:12px;color:var(--mute)}
+#walker{transition:transform .5s linear}
+.leg{transform-origin:50% 4px}
+.walking .legA{animation:swingA .5s linear infinite}.walking .legB{animation:swingB .5s linear infinite}
+.walking .armA{animation:swingB .5s linear infinite}.walking .armB{animation:swingA .5s linear infinite}
+@keyframes swingA{0%,100%{transform:rotate(16deg)}50%{transform:rotate(-16deg)}}
+@keyframes swingB{0%,100%{transform:rotate(-16deg)}50%{transform:rotate(16deg)}}
+@media (prefers-reduced-motion:reduce){#walker{transition:none}.walking .legA,.walking .legB,.walking .armA,.walking .armB{animation:none}}
+
+.ok{color:#0B7A4B}.no{color:#B42318}.hint{color:var(--mute)}.chip.done{border-color:#9ED7B4;background:#F1FAF4}header p{margin:0;color:var(--mute);font-size:13px}
+
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}@media(max-width:900px){.cards3{grid-template-columns:1fr}}
+.sw{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;font-size:14.5px;line-height:1.45}
+.sw h4{margin:0 0 4px;font-size:15px;color:var(--navy)}.sw .eq{font-family:'Archivo Black';font-size:17px;color:var(--navy);margin:6px 0;letter-spacing:.01em}
+.sw.err{border-color:#F3B4AE;background:#FFF6F5}.sw.good{border-color:#9ED7B4;background:#F4FBF7}
+.vote{display:flex;gap:6px;margin-top:8px}
+.eqbig{font-family:'Archivo Black';font-size:30px;color:var(--navy);text-align:center;margin:8px 0;letter-spacing:.01em}
+.eqbig .m{color:var(--teal-d)}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-size:.75em;line-height:1;margin:0 2px}
+.fr span:first-child{border-bottom:2.5px solid currentColor;padding:0 3px 1px}.fr span:last-child{padding-top:1px}
+.list{font-size:15px;line-height:1.5}.list div{display:flex;gap:8px;align-items:center;border-bottom:1px solid #EEF2F6;padding:4px 0}
+.tag{font-size:11px;font-weight:800;border-radius:6px;padding:2px 6px;background:var(--tl);color:var(--teal-d);white-space:nowrap}
+.prop{border:1.5px solid #BFE0DC;border-radius:10px;overflow:hidden;font-size:14px;margin-top:8px}
+.prop div{display:grid;grid-template-columns:1.3fr 1fr;border-top:1px solid #DDEDEA}.prop div:first-child{border-top:0;background:var(--tl);font-weight:800;color:var(--teal-d)}
+.prop span{padding:6px 9px}
+.cnt{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.cnt span{font-size:12.5px;font-weight:800;border-radius:8px;padding:3px 8px;border:2px solid var(--line)}
+.cnt span.met{border-color:#9ED7B4;background:#F1FAF4;color:#0B7A4B}
+</style></head><body>
+<header><div class="lnum">1</div><div><h1>First Among Equals · Reasoning with Equal Expressions</h1><p>Interactive whole-group lesson · Activities 1.1 and 1.3</p></div>
+<div class="src">Adapted from Carnegie Learning, Grade 6 Accelerated<br>Module 4 · Topic 3 · Lesson 1 · Beat the Simulator Mission 2A</div></header>
+<nav role="tablist"><button role="tab" aria-selected="true" data-p="a1">Activity 1.1 · Make Both Sides Match</button><button role="tab" aria-selected="false" data-p="a3">Activity 1.3 · Properties of Equality</button></nav>
+<main>
+<section class="panel" id="a1">
+ <div class="acthead"><div class="n">ACTIVITY<b>1.1</b></div><div class="t">Using Substitution to Understand Equality</div></div>
+ <div class="rules">An <b>equation</b> is a statement of equality between two expressions. One way to determine an unknown number is to rewrite the expressions on both sides of the equals sign until they match. <b>Reflexive Property of Equality:</b> when both sides look exactly the same, their values are equal.</div>
+ <div class="eqbig" style="margin-top:12px">8 + 4 = ☐ + 5</div>
+ <div class="cards3">
+  <div class="sw" id="swR"><h4>Rylee</h4>The equals sign tells me to perform the operation on the left.<div class="eq">8 + 4 = 12 + 5</div><div class="eq">12 + 5 = 17</div>The unknown number is 17.</div>
+  <div class="sw" id="swC"><h4>Clover</h4>I can take 1 from 8 and give it to the 4 and keep the value of the expression the same.<div class="eq">(8 − 1) + (4 + 1) = ☐ + 5</div><div class="eq">7 + 5 = ☐ + 5</div>The unknown number is 7.</div>
+  <div class="sw" id="swF"><h4>Fiona</h4>I can rewrite both expressions.<div class="eq">8 + 4 = ☐ + 1 + 4</div><div class="eq">7 + 1 + 4 = ☐ + 1 + 4</div>The unknown number is 7.</div>
+ </div>
+ <div class="ctrls"><span style="font-weight:800">Whose reasoning has an error?</span><button class="btn alt" data-v="R">Rylee</button><button class="btn alt" data-v="C">Clover</button><button class="btn alt" data-v="F">Fiona</button></div>
+ <div class="msg" id="voteMsg" aria-live="polite"></div>
+ <div class="grid" style="margin-top:6px">
+  <div>
+   <h3 style="margin:10px 0 2px;color:var(--navy)">Rewrite until both sides match</h3>
+   <p class="hint" style="margin:0">Move value from one addend to the other, like Clover. The total never changes.</p>
+   <div class="stage"><svg id="bsvg" viewBox="0 0 900 250" aria-label="Bar model of both sides"></svg></div>
+   <div class="eqbig" id="rw"></div>
+   <div class="ctrls" id="mv"></div>
+   <div class="ctrls"><label style="font-weight:800">☐ = <input class="ans" id="boxAns" inputmode="numeric"></label><button class="btn" id="boxCheck">Check</button></div>
+   <div class="msg" id="bMsg" aria-live="polite"></div>
+  </div>
+  <div class="side"><h3>QUESTIONS 1, 4 AND 5</h3><div class="chips" id="bq"></div>
+   <p class="foot">Students should reason with number sense and properties, not inverse operations. Ask: “How can you check that your answer is correct?” (substitute it back in).</p></div>
+ </div>
+</section>
+
+<section class="panel" id="a3" hidden>
+ <div class="acthead"><div class="n">ACTIVITY<b>1.3</b></div><div class="t">Using Properties of Equality</div></div>
+ <div class="grid">
+  <div>
+   <div class="prop"><div><span>Properties of Equality</span><span>For all numbers a, b and c</span></div>
+    <div><span>Addition Property of Equality</span><span>If a = b, then a + c = b + c.</span></div>
+    <div><span>Subtraction Property of Equality</span><span>If a = b, then a − c = b − c.</span></div>
+    <div><span>Multiplication Property of Equality</span><span>If a = b, then a · c = b · c.</span></div>
+    <div><span>Division Property of Equality</span><span>If a = b and c ≠ 0, then a ÷ c = b ÷ c.</span></div></div>
+   <div class="stage"><svg id="ssvg" viewBox="0 0 900 260" aria-label="Balance scale"></svg></div>
+   <div class="eqbig" id="eqNow"></div>
+   <div class="ctrls"><label style="font-weight:800">c = <input class="ans" id="cVal" value="2" inputmode="decimal" style="width:70px"></label>
+    <button class="btn" data-op="+">+ c to both sides</button><button class="btn" data-op="-">− c from both sides</button><button class="btn" data-op="*">× c on both sides</button><button class="btn" data-op="/">÷ c on both sides</button>
+    <button class="btn alt" id="oneSide">+ c to the left side only</button><button class="btn alt" id="resetEq">Back to the start</button></div>
+   <div class="msg" id="sMsg" aria-live="polite"></div>
+  </div>
+  <div class="side"><h3>START WITH</h3><div class="chips" id="starts"></div>
+   <h3>EQUATIONS WITH THE SAME SOLUTION</h3><div class="cnt" id="cnt"></div><div class="list" id="made"></div>
+   <div class="ctrls"><button class="btn gold" id="subCheck">Check by substitution (Question 5)</button></div>
+   <p class="foot">Simplify numeric expressions as you go: x + 1 = 1 + 1 becomes x + 1 = 2.</p></div>
+ </div>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id); const sv=(n,a)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',n);for(const k in a)e.setAttribute(k,a[k]);return e};
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-selected',x===b));['a1','a3'].forEach(id=>$(id).hidden=id!==b.dataset.p)});
+// ---------- 1.1 vote ----------
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{ const v=b.dataset.v;
+ $('swR').className='sw err'; $('swC').className='sw good'; $('swF').className='sw good';
+ $('voteMsg').innerHTML= v==='R' ? '<span class="ok">Yes. Rylee treated the equals sign as “do the operation,” so she added 8 + 4 and then kept going. The equals sign means both sides have the same value: ☐ + 5 must equal 12.</span>'
+  : `<span class="no">Look again. ${v==='C'?'Clover':'Fiona'} kept both sides equal. Who used the equals sign as “do the operation” instead of “same value”?</span>`; });
+// ---------- 1.1 rewrite tool ----------
+const BQ=[[8,4,5],[31,67,12],[85,45,60],[9,23,14]]; let B=null;
+function loadB(a,b,c,chip){ B={a0:a,b0:b,a,b,c,chip}; $('boxAns').value=''; $('bMsg').textContent=''; document.querySelectorAll('#bq .chip').forEach(x=>x.classList.toggle('cur',x===chip)); drawB(); }
+function drawB(){ const {a,b,c,a0,b0}=B, tot=a+b, W=760, sc=W/tot, x0=70, s=$('bsvg'); s.innerHTML='';
+ const bar=(x,y,w,col,txt,dash)=>{ s.appendChild(sv('rect',{x,y,width:Math.max(w,2),height:54,rx:8,fill:col,stroke:'#1B2433','stroke-width':1.8,'stroke-dasharray':dash||''}));
+  const t=sv('text',{x:x+w/2,y:y+35,'text-anchor':'middle','font-size':w<40?14:22,'font-weight':800,fill:'#1B2433'}); t.textContent=txt; s.appendChild(t); };
+ const lab=(y,txt)=>{const t=sv('text',{x:x0-12,y:y+35,'text-anchor':'end','font-size':15,'font-weight':700,fill:'#5B6778'}); t.textContent=txt; s.appendChild(t);};
+ const match=b===c||a===c;
+ lab(40,'Left'); bar(x0,40,a*sc,match&&a===c?'#D7F5E0':'#E3F3F1',String(a)); bar(x0+a*sc,40,b*sc,match&&b===c?'#D7F5E0':'#FFF5DC',String(b));
+ lab(150,'Right'); bar(x0,150,(tot-c)*sc,'#fff','☐','8 6'); bar(x0+(tot-c)*sc,150,c*sc,match?'#D7F5E0':'#FFF5DC',String(c));
+ const t=sv('text',{x:x0+W/2,y:130,'text-anchor':'middle','font-size':14,fill:'#5B6778'}); t.textContent=`Both sides have the same value: ${tot}`; s.appendChild(t);
+ const d=a-a0; $('rw').innerHTML = d===0 ? `${a} + ${b} = ☐ + ${c}` : `(${a0} ${d<0?'−':'+'} ${Math.abs(d)}) + (${b0} ${d<0?'+':'−'} ${Math.abs(d)}) = ☐ + ${c}<br><span class="m">${a} + ${b} = ☐ + ${c}</span>`;
+ const steps=[1,10].filter(st=>Math.max(a0,b0)>=st*3||st===1);
+ $('mv').innerHTML=steps.map(st=>`<button class="btn alt" data-m="${-st}" ${a-st<1?'disabled':''}>← Move ${st} to the first addend</button>`).join('')+steps.map(st=>`<button class="btn alt" data-m="${st}" ${b-st<1?'disabled':''}>Move ${st} to the second addend →</button>`).join('');
+ // data-m>0 means take from first, give to second? keep intuitive: arrow direction shows destination
+ document.querySelectorAll('#mv [data-m]').forEach(x=>x.onclick=()=>{ const m=+x.dataset.m; if(m<0){B.a+=-m;B.b-=-m}else{B.a-=m;B.b+=m} drawB();
+  if(B.b===B.c) $('bMsg').innerHTML='<span class="ok">Now the second addends match. By the Reflexive Property, the first addends must match too. What is ☐?</span>'; else $('bMsg').textContent=''; });
+ document.querySelectorAll('#mv [data-m]').forEach(x=>{ const m=+x.dataset.m; if(m<0) x.disabled=B.b-(-m)<1; else x.disabled=B.a-m<1; });
+}
+$('boxCheck').onclick=()=>{ const v=parseInt($('boxAns').value), ans=B.a0+B.b0-B.c;
+ if(v===ans){ $('bMsg').innerHTML=`<span class="ok">☐ = ${ans}. Check by substituting: ${B.a0} + ${B.b0} = ${B.a0+B.b0} and ${ans} + ${B.c} = ${B.a0+B.b0}. Both sides match.</span>`; if(B.chip){B.chip.classList.add('done');B.chip.textContent=`${B.a0} + ${B.b0} = ${ans} + ${B.c}`;} }
+ else $('bMsg').innerHTML='<span class="no">Substitute it back in: do both sides have the same value? Rewrite until the second addends match.</span>'; };
+BQ.forEach(([a,b,c],i)=>{ const ch=document.createElement('button'); ch.className='chip'; ch.textContent=`${['1','4','5a','5b'][i]}. ${a} + ${b} = ☐ + ${c}`; ch.onclick=()=>loadB(a,b,c,ch); $('bq').appendChild(ch); });
+loadB(8,4,5,$('bq').children[0]);
+
+// ---------- 1.3 balance with exact fractions ----------
+const g=(a,b)=>b?g(b,a%b):Math.abs(a); const Fr=(n,d=1)=>{ if(d<0){n=-n;d=-d} const k=g(n,d)||1; return {n:n/k,d:d/k}; };
+const add=(x,y)=>Fr(x.n*y.d+y.n*x.d,x.d*y.d), mul=(x,y)=>Fr(x.n*y.n,x.d*y.d), dv=(x,y)=>Fr(x.n*y.d,x.d*y.n), neg=x=>Fr(-x.n,x.d);
+const fh=x=>x.d===1?(x.n<0?'−'+(-x.n):String(x.n)):`${x.n<0?'−':''}<span class="fr"><span>${Math.abs(x.n)}</span><span>${x.d}</span></span>`;
+const STARTS=[{k:Fr(1),m:Fr(0),r:Fr(15),rtxt:'15',sol:15,q:'1'},{k:Fr(1),m:Fr(5),r:Fr(10),rtxt:'1 + 9',sol:5,q:'2'},{k:Fr(1),m:Fr(0),r:Fr(5),rtxt:'5',sol:5,q:'3'},{k:Fr(1,2),m:Fr(0),r:Fr(10),rtxt:'10',sol:20,q:'4'}];
+let E=null, made=[], tilt=0;
+function lhs(e){ const k=e.k, m=e.m; let s = (k.n===1&&k.d===1)?'x':(k.n===-1&&k.d===1?'−x':fh(k)+'x'); if(m.n!==0) s+= (m.n<0?' − ':' + ')+fh(m.n<0?neg(m):m); return s; }
+function eqh(e,rt){ return `${lhs(e)} = ${rt||fh(e.r)}`; }
+function loadS(i,chip){ const s=STARTS[i]; E={...s}; made=[]; tilt=0; $('sMsg').textContent=''; document.querySelectorAll('#starts .chip').forEach(x=>x.classList.toggle('cur',x===chip)); render(); }
+function render(){ $('eqNow').innerHTML = eqh(E,E.rtxt&&made.length===0?E.rtxt:null); drawScale();
+ $('made').innerHTML=made.map(m=>`<div><span class="tag">${m.p}</span><span>${m.h}</span></div>`).join('')||'<div class="hint">Use a property to write a new equation.</div>';
+ const need=['Addition','Subtraction','Multiplication','Division'].filter(p=>({'1':['Addition','Subtraction'],'2':['Addition','Subtraction'],'3':['Multiplication','Division'],'4':['Multiplication','Division']})[E.q].includes(p));
+ $('cnt').innerHTML=need.map(p=>{const n=made.filter(m=>m.p===p).length;return `<span class="${n>=3?'met':''}">${p}: ${n}/3</span>`}).join(''); }
+function drawScale(extra){ const s=$('ssvg'); s.innerHTML=''; const cx=450, a=tilt*8;
+ s.appendChild(sv('polygon',{points:`${cx-40},250 ${cx+40},250 ${cx},150`,fill:'#13213C'}));
+ const g1=sv('g',{transform:`rotate(${a} ${cx} 150)`}); s.appendChild(g1);
+ g1.appendChild(sv('rect',{x:cx-330,y:144,width:660,height:12,rx:6,fill:'#5B6778'}));
+ [[-260,lhs(E)+(extra?` + ${extra}`:'')],[260,fh(E.r)]].forEach(([dx,txt],i)=>{ const x=cx+dx; g1.appendChild(sv('line',{x1:x,y1:150,x2:x,y2:96,stroke:'#5B6778','stroke-width':3}));
+  g1.appendChild(sv('rect',{x:x-110,y:40,width:220,height:58,rx:12,fill:i?'#FFF5DC':'#E3F3F1',stroke:'#1B2433','stroke-width':1.8}));
+  const fo=sv('foreignObject',{x:x-110,y:40,width:220,height:58}); fo.innerHTML=`<div xmlns="http://www.w3.org/1999/xhtml" style="height:58px;display:flex;align-items:center;justify-content:center;font-family:'Archivo Black';font-size:22px;color:#13213C">${txt}</div>`; g1.appendChild(fo); }); }
+function apply(op){ const c=Fr(...toFr($('cVal').value)); if(c===null) return; tilt=0;
+ if(op==='/'&&c.n===0){ $('sMsg').innerHTML='<span class="no">Division by 0 is undefined, so the Division Property of Equality only works when c ≠ 0.</span>'; return; }
+ if(op==='*'&&c.n===0){ $('sMsg').innerHTML='<span class="no">Multiplying both sides by 0 gives 0 = 0, which is true for every x. Choose a c that is not 0.</span>'; return; }
+ if(op==='+'){E.m=add(E.m,c);E.r=add(E.r,c)} if(op==='-'){E.m=add(E.m,neg(c));E.r=add(E.r,neg(c))}
+ if(op==='*'){E.k=mul(E.k,c);E.m=mul(E.m,c);E.r=mul(E.r,c)} if(op==='/'){E.k=dv(E.k,c);E.m=dv(E.m,c);E.r=dv(E.r,c)}
+ const p={'+':'Addition','-':'Subtraction','*':'Multiplication','/':'Division'}[op]; made.push({p,h:eqh(E),e:{...E}});
+ $('sMsg').innerHTML=`<span class="ok">${p} Property of Equality: still balanced. Same solution, x = ${E.sol}.</span>`; render(); }
+function toFr(v){ v=String(v).trim().replace('−','-'); if(/^-?\d+\/\d+$/.test(v)){const [n,d]=v.split('/').map(Number); return d?[n,d]:[0,1];} const x=parseFloat(v); if(isNaN(x)) return [0,1]; const d=10**((v.split('.')[1]||'').length); return [Math.round(x*d),d]; }
+document.querySelectorAll('[data-op]').forEach(b=>b.onclick=()=>apply(b.dataset.op));
+$('oneSide').onclick=()=>{ tilt=-1; drawScale(fh(Fr(...toFr($('cVal').value)))); $('sMsg').innerHTML='<span class="no">Adding to only one side tips the balance: the two sides are no longer equal. Whatever you do to one side, do to the other.</span>'; setTimeout(()=>{tilt=0;drawScale()},2200); };
+$('resetEq').onclick=()=>{ const i=STARTS.findIndex(s=>s.q===E.q); loadS(i,document.querySelectorAll('#starts .chip')[i]); };
+$('subCheck').onclick=()=>{ if(!made.length){ $('sMsg').innerHTML='<span class="hint">Write a few equations first.</span>'; return; } const x=Fr(E.sol);
+ $('made').innerHTML=made.map(m=>{ const L=add(mul(m.e.k,x),m.e.m); const ok=L.n===m.e.r.n&&L.d===m.e.r.d; return `<div><span class="tag">${m.p}</span><span>${m.h} → x = ${E.sol}: ${fh(L)} = ${fh(m.e.r)} ${ok?'✓':'✗'}</span></div>`; }).join('');
+ $('sMsg').innerHTML=`<span class="ok">Substitute ${E.sol} for x and simplify both sides. Every equation is true, so they all have the same solution.</span>`; };
+STARTS.forEach((s,i)=>{ const ch=document.createElement('button'); ch.className='chip'; ch.innerHTML=`Q${s.q}. ${lhs(s)} = ${s.rtxt}`; ch.onclick=()=>loadS(i,ch); $('starts').appendChild(ch); });
+loadS(0,$('starts').children[0]);
+</script></body></html>
