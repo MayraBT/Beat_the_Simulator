@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What's the Difference? · Interactive · Tier 1</title>
+<link rel="icon" href="../../icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,800&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#1A9C8F;--teal-d:#0E7A70;--tl:#E3F3F1;--ink:#1B2433;--mute:#5B6778;--line:#D5DEE8;--navy:#13213C;--gold:#F2B233;--coral:#E8574F;--bg:#F5F8FA}
+*{box-sizing:border-box}body{margin:0;font-family:'DM Sans',Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#fff;border-bottom:4px solid var(--teal);padding:12px 22px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.lnum{background:var(--teal);color:#fff;font-family:'Archivo Black';font-size:30px;width:54px;height:54px;border-radius:10px;display:grid;place-items:center}
+header h1{margin:0;font-size:22px;color:var(--navy)}header p{margin:0;color:var(--mute);font-size:13px}
+.src{margin-left:auto;font-size:12px;color:var(--mute);text-align:right}
+nav{display:flex;gap:6px;padding:12px 22px 0;flex-wrap:wrap}
+nav button{all:unset;cursor:pointer;padding:10px 16px;border-radius:10px 10px 0 0;background:#E6ECF2;font-weight:800;color:var(--mute);font-size:14px}
+nav button[aria-selected=true]{background:#fff;color:var(--teal-d);box-shadow:0 -3px 0 var(--teal) inset}
+nav button:focus-visible{outline:2px solid var(--teal)}
+main{padding:0 22px 26px}
+.panel{background:#fff;border:1.5px solid var(--line);border-radius:0 14px 14px 14px;padding:16px 18px}
+.acthead{display:flex;align-items:stretch;margin-bottom:12px}
+.acthead .n{background:var(--navy);color:#fff;padding:6px 10px;font-size:10px;font-weight:800;letter-spacing:.1em;text-align:center;line-height:1.1}
+.acthead .n b{display:block;font-family:'Archivo Black';font-size:24px;letter-spacing:0;font-weight:400}
+.acthead .t{background:var(--teal);color:#fff;font-weight:800;font-size:19px;padding:8px 16px;display:flex;align-items:center;border-radius:0 10px 10px 0;letter-spacing:.02em}
+.grid{display:grid;grid-template-columns:1fr 330px;gap:16px}@media(max-width:980px){.grid{grid-template-columns:1fr}}
+.rules{background:var(--tl);border-radius:12px;padding:10px 14px;font-size:14.5px;line-height:1.45}
+.rules ol{margin:4px 0 0 18px;padding:0}.rules li{margin:3px 0}
+.stage{position:relative;background:linear-gradient(#FBFDFE,#F2F6F9);border:1.5px solid var(--line);border-radius:14px;overflow:hidden;margin-top:12px}
+.stage svg{display:block;width:100%;height:auto}
+.prob{font-family:'Archivo Black';font-size:30px;color:var(--navy)}
+.ctrls{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+.btn{all:unset;cursor:pointer;background:var(--teal);color:#fff;font-weight:800;padding:10px 14px;border-radius:10px;font-size:14.5px;box-shadow:0 3px 0 var(--teal-d)}
+.btn.alt{background:#fff;color:var(--ink);border:2px solid var(--line);box-shadow:none;padding:8px 12px}
+.btn.gold{background:var(--gold);color:var(--navy);box-shadow:0 3px 0 #C58B00}
+.btn:disabled,.btn[disabled]{opacity:.4;cursor:not-allowed}
+.btn:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+.msg{min-height:26px;margin-top:10px;font-weight:700;font-size:15px}.ok{color:#0B7A4B}.no{color:#B42318}.hint{color:var(--mute)}
+table.q{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}
+table.q th{background:var(--tl);color:var(--teal-d);font-size:12px;padding:7px 6px;border:1.5px solid #BFE0DC}
+table.q td{border:1.5px solid var(--line);padding:7px 6px;text-align:center;height:38px}
+table.q td:first-child{font-weight:800;font-size:16px;cursor:pointer}
+table.q tr.cur td{background:#FFF8E5}
+table.q tr:hover td:first-child{color:var(--teal-d)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{all:unset;cursor:pointer;border:2px solid var(--line);border-radius:10px;padding:6px 10px;font-weight:800;font-size:14.5px;background:#fff}
+.chip.cur{border-color:var(--teal);background:var(--tl)}.chip.done{border-color:#9ED7B4;background:#F1FAF4}
+.chip:focus-visible{outline:2px solid var(--teal)}
+.side h3{margin:12px 0 4px;font-size:13px;letter-spacing:.08em;color:var(--mute)}
+.mode{display:inline-flex;border:2px solid var(--line);border-radius:10px;overflow:hidden}
+.mode button{all:unset;cursor:pointer;padding:6px 10px;font-weight:800;font-size:13px;color:var(--mute)}
+.mode button[aria-pressed=true]{background:var(--navy);color:#fff}
+.wex{border:2px solid var(--teal);border-radius:4px;padding:0;margin-top:4px}
+.wex .lab{display:inline-block;background:var(--teal);color:#fff;font-weight:800;font-size:12px;letter-spacing:.06em;padding:3px 10px}
+.wex .body{padding:10px 14px}
+.cap{font-size:15px;line-height:1.45;min-height:44px}
+input.ans{width:80px;font-size:20px;padding:6px 8px;border:2px solid var(--line);border-radius:8px;font-family:inherit;font-weight:700}
+.foot{margin-top:14px;font-size:12px;color:var(--mute)}
+#walker{transition:transform .5s linear}
+.leg{transform-origin:50% 4px}
+.walking .legA{animation:swingA .5s linear infinite}.walking .legB{animation:swingB .5s linear infinite}
+.walking .armA{animation:swingB .5s linear infinite}.walking .armB{animation:swingA .5s linear infinite}
+@keyframes swingA{0%,100%{transform:rotate(16deg)}50%{transform:rotate(-16deg)}}
+@keyframes swingB{0%,100%{transform:rotate(-16deg)}50%{transform:rotate(16deg)}}
+@media (prefers-reduced-motion:reduce){#walker{transition:none}.walking .legA,.walking .legB,.walking .armA,.walking .armB{animation:none}}
+</style></head><body>
+<header><div class="lnum">4</div><div><h1>What’s the Difference? · Subtracting Integers</h1><p>Interactive whole-group lesson · Activities 4.1 and 4.2</p></div>
+<div class="src">Adapted from Carnegie Learning, Grade 6 Accelerated<br>Module 3 · Topic 2 · Lesson 4 · Beat the Simulator Mission 1A</div></header>
+<nav role="tablist"><button role="tab" aria-selected="true" data-p="a1">Activity 4.1 · Walk the Line</button><button role="tab" aria-selected="false" data-p="a2">Activity 4.2 · Two-Color Counters</button></nav>
+<main>
+<!-- ================= ACTIVITY 4.1 ================= -->
+<section class="panel" id="a1">
+ <div class="acthead"><div class="n">ACTIVITY<b>4.1</b></div><div class="t">Subtracting Integers on a Number Line</div></div>
+ <div class="grid">
+  <div>
+   <div class="rules"><b>Walk the number line for a subtraction sentence:</b><ol>
+    <li>Start at zero and walk to the value of the first term.</li>
+    <li>To show subtraction, turn to face down the number line, toward the lesser negative numbers.</li>
+    <li>Walk <b>forward</b> if subtracting a positive number, or walk <b>backward</b> if subtracting a negative number.</li></ol></div>
+   <div style="display:flex;align-items:center;gap:12px;margin-top:12px;flex-wrap:wrap"><span class="prob" id="wProb">1 − 3</span>
+    <span class="mode" role="group" aria-label="Who drives"><button aria-pressed="true" id="mStudent">Class drives</button><button aria-pressed="false" id="mDemo">Teacher demo</button></span></div>
+   <div class="stage"><svg id="wsvg" viewBox="0 0 1000 315" aria-label="Number line with a walker"></svg></div>
+   <div class="ctrls" id="wCtrls">
+    <button class="btn" id="bStart">1 · Walk to the first number</button>
+    <button class="btn" id="bTurn" disabled>2 · Turn to face the negative numbers</button>
+    <button class="btn alt" id="bFwd" disabled>3 · Step forward</button>
+    <button class="btn alt" id="bBack" disabled>3 · Step backward</button>
+    <button class="btn gold" id="bLand" disabled>Final location</button>
+    <button class="btn alt" id="bReset">Start over</button>
+   </div>
+   <div class="msg" id="wMsg" aria-live="polite"></div>
+  </div>
+  <div class="side">
+   <h3>QUESTION 1 · COMPLETE THE TABLE</h3>
+   <table class="q" id="q1"><tr><th>Problem</th><th>Where you start</th><th>Direction you face</th><th>Walk backward or forward</th><th>Final location</th></tr></table>
+   <h3>QUESTION 4 · COMPLETE EACH NUMBER SENTENCE</h3>
+   <div class="chips" id="q4"></div>
+   <h3>MAKE UP YOUR OWN</h3>
+   <div style="display:flex;gap:6px;align-items:center"><input class="ans" id="ownA" value="5" aria-label="first number" style="width:60px"> − <input class="ans" id="ownB" value="-2" aria-label="second number" style="width:60px"><button class="btn alt" id="ownGo">Walk it</button></div>
+   <p class="foot">Class drives: students tell the walker each move. Teacher demo: the walker plays the whole problem.</p>
+  </div>
+ </div>
+</section>
+
+<!-- ================= ACTIVITY 4.2 ================= -->
+<section class="panel" id="a2" hidden>
+ <div class="acthead"><div class="n">ACTIVITY<b>4.2</b></div><div class="t">Subtracting Integers with Two-Color Counters</div></div>
+ <div class="grid">
+  <div>
+   <div class="wex"><span class="lab">WORKED EXAMPLE</span><div class="body">
+    <div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap"><span style="color:var(--teal-d);font-weight:800" id="cEx">Example 3:</span><span class="prob" id="cProb" style="font-size:26px">7 − (−5)</span></div>
+    <div class="cap" id="cCap"></div>
+    <div class="stage" style="margin-top:8px;background:#fff"><svg id="csvg" viewBox="0 0 900 360" aria-label="Two-color counter model"></svg></div>
+    <div class="ctrls" id="cCtrls"></div>
+    <div class="msg" id="cMsg" aria-live="polite"></div>
+   </div></div>
+  </div>
+  <div class="side">
+   <div class="rules" style="font-size:14px"><span style="display:inline-flex;gap:6px;align-items:center"><svg width="26" height="26"><circle cx="13" cy="13" r="11" fill="#fff" stroke="#1B2433" stroke-width="1.6"/><text x="13" y="18" text-anchor="middle" font-size="15" font-weight="700">+</text></svg> + <svg width="26" height="26"><circle cx="13" cy="13" r="11" fill="#C9CED6" stroke="#1B2433" stroke-width="1.6"/><text x="13" y="18" text-anchor="middle" font-size="15" font-weight="700">−</text></svg> = 0</span>
+    <div style="margin-top:4px">Together, a positive and a negative counter form a <b>zero pair</b>. You can add as many zero pairs as you need without changing the value.</div></div>
+   <h3>WORKED EXAMPLES</h3><div class="chips" id="cEx1"></div>
+   <h3>QUESTION 4 · YOUR TURN</h3><div class="chips" id="cEx2"></div>
+   <p class="foot">Worked examples play step by step. In Your Turn, the class decides how many zero pairs to insert and what to take away.</p>
+  </div>
+ </div>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id); const sv=(n,a)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',n);for(const k in a)e.setAttribute(k,a[k]);return e};
+const f=v=>v<0?'−'+(-v):String(v), p=v=>v<0?'('+f(v)+')':f(v);
+// ---------- tabs ----------
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-selected',x===b));
+ ['a1','a2'].forEach(id=>$(id).hidden=id!==b.dataset.p)});
+
+// =============== ACTIVITY 4.1: walker ===============
+const LO=-10, HI=10, X=v=>60+(v-LO)*44, BASE=215;
+const Q1=[[1,3],[0,-4],[-3,5],[-1,-4]], Q4=[[-4,-3],[-4,-4],[-4,3],[-4,4],[4,-3],[4,4],[4,3],[4,-4]];
+let W={a:1,b:3,pos:0,face:1,stage:0,steps:0,dir:0,row:null,chip:null}, demo=false, busy=false;
+function walkerSVG(){ // original line-art walker in the textbook style
+ return `<g id="walker"><g id="wflip"><g id="wbody">
+  <g class="leg legA"><path d="M-6 52 L-9 84" stroke="#9AA3AE" stroke-width="9" stroke-linecap="round"/><path d="M-15 86 L-2 86" stroke="#2B2F36" stroke-width="7" stroke-linecap="round"/></g>
+  <g class="leg legB"><path d="M5 52 L8 84" stroke="#B6BEC8" stroke-width="9" stroke-linecap="round"/><path d="M1 86 L14 86" stroke="#2B2F36" stroke-width="7" stroke-linecap="round"/></g>
+  <g class="armB" style="transform-origin:0 18px"><path d="M-2 18 L-8 44" stroke="#C9CED6" stroke-width="6" stroke-linecap="round"/></g>
+  <rect x="-12" y="12" width="24" height="42" rx="8" fill="#D9DDE3" stroke="#6B7480" stroke-width="1.5"/>
+  <rect x="-1" y="20" width="7" height="6" rx="1" fill="none" stroke="#6B7480" stroke-width="1.2"/>
+  <g class="armA" style="transform-origin:0 18px"><path d="M2 18 L8 44" stroke="#C9CED6" stroke-width="6" stroke-linecap="round"/><circle cx="8.5" cy="46" r="3.2" fill="#E9C9A8"/></g>
+  <circle cx="0" cy="0" r="11" fill="#EED3B5" stroke="#6B7480" stroke-width="1.3"/>
+  <path d="M-11 -2 Q-10 -14 2 -12 Q11 -11 11 -3 L7 -5 Q0 -9 -6 -6 Z" fill="#4A4F57"/>
+  <circle cx="5.5" cy="-1" r="1.4" fill="#2B2F36"/><path d="M11 2 l3 1" stroke="#6B7480" stroke-width="1.2"/>
+ </g></g></g>`; }
+function drawW(){
+ const s=$('wsvg'); s.innerHTML='';
+ s.appendChild(sv('line',{x1:30,y1:BASE+10,x2:970,y2:BASE+10,stroke:'#1B2433','stroke-width':3,'marker-start':'url(#la)','marker-end':'url(#ra)'}));
+ s.insertAdjacentHTML('afterbegin','<defs><marker id="ra" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#1B2433"/></marker><marker id="la" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="2" refY="7" orient="auto"><path d="M14,0 L0,7 L14,14 z" fill="#1B2433"/></marker></defs>');
+ for(let v=LO;v<=HI;v++){ s.appendChild(sv('line',{x1:X(v),y1:BASE+(v%5?4:0),x2:X(v),y2:BASE+(v%5?16:20),stroke:'#1B2433','stroke-width':v===0?3:2}));
+  const t=sv('text',{x:X(v),y:BASE+42,'text-anchor':'middle','font-size':16,fill:v===0?'#0E7A70':'#1B2433','font-weight':v===0?800:500}); t.textContent=f(v); s.appendChild(t); }
+ const tr=sv('g',{id:'trail'}); s.appendChild(tr);
+ s.insertAdjacentHTML('beforeend',walkerSVG()); placeWalker(); }
+function placeWalker(){ const w=$('walker'); if(!w) return; w.style.transform=`translate(${X(W.pos)}px,${BASE-118}px) scale(1.35)`; $('wflip').setAttribute('transform',`scale(${W.face},1)`); }
+function trail(){ const g=$('trail'); g.innerHTML=''; // phase 1: 0 to first term; phase 2: the subtraction walk
+ const seg=(a,b,y,col,txt)=>{ if(a===b) return; g.appendChild(sv('path',{d:`M${X(a)} ${y} L${X(b)} ${y}`,stroke:col,'stroke-width':5,'stroke-linecap':'round',fill:'none','marker-end':'url(#ra)'}));
+  const t=sv('text',{x:(X(a)+X(b))/2,y:y>BASE?y+22:y-10,'text-anchor':'middle','font-size':15,'font-weight':800,fill:col}); t.textContent=txt; g.appendChild(t); };
+ const p1end = W.stage>=1 ? W.a : W.pos; seg(0,p1end,BASE+62,'#13213C', W.stage>=1? 'start at '+f(W.a) : '');
+ if(W.stage>=2&&W.steps) seg(W.a,W.pos,BASE-150,W.dir>0?'#C58B00':'#E8574F',(W.dir>0?'forward ':'backward ')+W.steps); }
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+async function move(units,dir){ // dir: +1 forward, -1 backward (relative to facing)
+ const w=$('walker'); w.classList.add('walking'); for(let i=0;i<units;i++){ const from=W.pos; W.pos+=W.face*dir; placeWalker(); trail(); await sleep(520);} w.classList.remove('walking'); }
+function setBtns(){ $('bStart').disabled=W.stage!==0||busy; $('bTurn').disabled=W.stage!==1||busy; $('bFwd').disabled=$('bBack').disabled=W.stage!==2||busy; $('bLand').disabled=W.stage!==2||W.steps===0||busy; }
+function msg(t,c){ $('wMsg').innerHTML=t?`<span class="${c||'hint'}">${t}</span>`:''; }
+function load(a,b,ref){ W={a,b,pos:0,face:1,stage:0,steps:0,dir:0,ref}; $('wProb').textContent=`${f(a)} − ${p(b)}`; drawW(); msg('Step 1: start at zero. Walk to the first number, '+f(a)+'.'); setBtns();
+ document.querySelectorAll('#q1 tr,.chip').forEach(x=>x.classList.remove('cur')); if(ref) ref.classList.add('cur'); if(demo) runDemo(); }
+async function stepStart(){ busy=true; setBtns(); const a=W.a; if(a!==0){ W.face=a>0?1:-1; placeWalker(); await sleep(250); await move(Math.abs(a),1); }
+ W.stage=1; trail(); fill(0,f(a)); busy=false; setBtns(); msg('Step 2: we are subtracting. Turn to face down the number line, toward the negative numbers.'); }
+async function stepTurn(){ busy=true; W.face=-1; placeWalker(); await sleep(400); fill(1,'down'); W.stage=2; busy=false; setBtns();
+ msg(`Step 3: we subtract ${p(W.b)}. Is that a positive or a negative number? Step forward or backward, one unit at a time.`); }
+async function step(dir){ if(W.steps>0&&dir!==W.dir){ msg('Keep walking the same way, or start over to change direction.','no'); return; }
+ if(W.steps>=12) return; busy=true; setBtns(); W.dir=dir; W.steps++; await move(1,dir); busy=false; setBtns();
+ msg(`${W.steps} step${W.steps>1?'s':''} ${dir>0?'forward':'backward'}. Keep going, or check the final location.`); }
+function land(){ const want=W.b>0?1:-1, need=Math.abs(W.b), end=W.a-W.b;
+ if(W.dir!==want){ msg(`Check the rule: walk ${want>0?'forward':'backward'} when subtracting a ${want>0?'positive':'negative'} number. Start over and try again.`,'no'); return; }
+ if(W.steps!==need){ msg(`Right direction. How many units does ${p(W.b)} tell you to walk? You walked ${W.steps}.`,'no'); return; }
+ fill(2,want>0?'forward':'backward'); fill(3,f(end)); W.stage=3; setBtns(); msg(`${f(W.a)} − ${p(W.b)} = ${f(end)}. The walker ended at ${f(end)}.`,'ok');
+ if(W.ref&&W.ref.classList.contains('chip')){ W.ref.classList.add('done'); W.ref.textContent=`${f(W.a)} − ${p(W.b)} = ${f(end)}`; } }
+function fill(col,val){ if(!W.ref||W.ref.tagName!=='TR') return; W.ref.children[col+1].textContent=val; }
+async function runDemo(){ await sleep(400); await stepStart(); await sleep(500); await stepTurn(); await sleep(500); const d=W.b>0?1:-1; for(let i=0;i<Math.abs(W.b);i++) await step(d); await sleep(300); land(); }
+$('bStart').onclick=stepStart; $('bTurn').onclick=stepTurn; $('bFwd').onclick=()=>step(1); $('bBack').onclick=()=>step(-1); $('bLand').onclick=land;
+$('bReset').onclick=()=>{ const r=W.ref; if(r&&r.tagName==='TR') [1,2,3,4].forEach(i=>r.children[i].textContent=''); load(W.a,W.b,r); };
+$('mStudent').onclick=()=>{demo=false;$('mStudent').setAttribute('aria-pressed',true);$('mDemo').setAttribute('aria-pressed',false)};
+$('mDemo').onclick=()=>{demo=true;$('mDemo').setAttribute('aria-pressed',true);$('mStudent').setAttribute('aria-pressed',false); if(W.stage===0) runDemo()};
+Q1.forEach(([a,b])=>{ const tr=document.createElement('tr'); tr.innerHTML=`<td tabindex="0">${f(a)} − ${p(b)}</td><td></td><td></td><td></td><td></td>`; tr.children[0].onclick=()=>load(a,b,tr); tr.children[0].onkeydown=e=>{if(e.key==='Enter')load(a,b,tr)}; $('q1').appendChild(tr); });
+Q4.forEach(([a,b],i)=>{ const c=document.createElement('button'); c.className='chip'; c.textContent=`${'abcdefgh'[i]}. ${f(a)} − ${p(b)} = ?`; c.onclick=()=>load(a,b,c); $('q4').appendChild(c); });
+$('ownGo').onclick=()=>{ const a=parseInt($('ownA').value.replace('−','-')), b=parseInt($('ownB').value.replace('−','-')); if(isNaN(a)||isNaN(b)||Math.abs(a)>10||Math.abs(a-b)>10||b===0){ msg('Pick numbers so the walk stays between −10 and 10.','no'); return;} load(a,b,null); };
+load(1,3,$('q1').children[1]);
+
+// =============== ACTIVITY 4.2: counters (Carnegie style) ===============
+const CX=450, CY=170, RX=300, RY=135, R=17;
+const SCAT=[[-140,-60],[-95,-80],[-48,-62],[0,-84],[46,-60],[92,-82],[138,-58],[-118,-18],[-70,-30],[-22,-14],[26,-34],[72,-12],[118,-30],[-150,22],[150,18]];
+function ctr(g,x,y,sgn,op=1){ const c=sv('g',{opacity:op}); c.appendChild(sv('circle',{cx:x,cy:y,r:R,fill:sgn>0?'#fff':'#C9CED6',stroke:'#1B2433','stroke-width':1.8}));
+ const t=sv('text',{x,y:y+7,'text-anchor':'middle','font-size':22,'font-weight':700,fill:'#1B2433'}); t.textContent=sgn>0?'+':'−'; c.appendChild(t); g.appendChild(c); return c; }
+function label(s,x,y,txt,anchor='start'){ const t=sv('text',{x,y,'font-size':15,fill:'#1B2433','text-anchor':anchor}); t.textContent=txt; s.appendChild(t); }
+function arrow(s,x1,y1,x2,y2){ s.appendChild(sv('line',{x1,y1,x2,y2,stroke:'#1B2433','stroke-width':1.8,'marker-end':'url(#ca)'})); }
+// model: {start:n (signed), zp:k, take:{sgn,count}|null}
+function drawC(m){
+ const s=$('csvg'); s.innerHTML='<defs><marker id="ca" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0,0 L12,6 L0,12 z" fill="#1B2433"/></marker></defs>';
+ s.appendChild(sv('ellipse',{cx:CX,cy:CY,rx:RX,ry:RY,fill:'none',stroke:'#1B2433','stroke-width':2}));
+ const sg=Math.sign(m.start)||1, n=Math.abs(m.start), g=sv('g',{}); s.appendChild(g);
+ const pos=SCAT.slice(0,n).map(([dx,dy])=>[CX+dx,CY+dy-6]);
+ const zpX=k=>CX-(m.zp-1)*22+k*44, zpY=CY+62;
+ // which counters are taken away
+ let takenStart=[], takenZ=[];
+ if(m.take){ if(m.take.sgn===sg){ const k=Math.min(m.take.count,n); takenStart=[...Array(k).keys()]; const rest=m.take.count-k; takenZ=[...Array(Math.min(rest,m.zp)).keys()]; }
+  else takenZ=[...Array(Math.min(m.take.count,m.zp)).keys()]; }
+ pos.forEach(([x,y],i)=>ctr(g,x,y,sg,takenStart.includes(i)?.35:1));
+ if(m.zp>0){ s.insertBefore(sv('rect',{x:zpX(0)-28,y:zpY-26,width:(m.zp-1)*44+56,height:96,rx:22,fill:'none',stroke:'#1B2433','stroke-width':1.8}),g);
+  for(let k=0;k<m.zp;k++){ const tk=m.take&&takenZ.includes(k); const tsg=m.take?m.take.sgn:0;
+   ctr(g,zpX(k),zpY,1,tk&&tsg>0?.35:1); ctr(g,zpX(k),zpY+42,-1,tk&&tsg<0?.35:1); } }
+ if(m.note) { arrow(s,zpX(m.zp-1)+30,zpY+20,760,zpY+40); label(s,766,zpY+45,m.note); }
+ if(m.take){ // lasso around the taken counters + arrows like the textbook
+  let pts=[]; takenStart.forEach(i=>pts.push(pos[i])); takenZ.forEach(k=>pts.push([zpX(k),m.take.sgn>0?zpY:zpY+42]));
+  const box=pts=>{ if(!pts.length) return null; const xs=pts.map(q=>q[0]), ys=pts.map(q=>q[1]); const x0=Math.min(...xs)-25,x1=Math.max(...xs)+25,y0=Math.min(...ys)-23,y1=Math.max(...ys)+23;
+   g.appendChild(sv('rect',{x:x0,y:y0,width:x1-x0,height:y1-y0,rx:23,fill:'none',stroke:'#0E7A70','stroke-width':2.6,'stroke-dasharray':'7 5'})); return [x0,y1]; };
+  const b1=box(takenStart.map(i=>pos[i])), b2=box(takenZ.map(k=>[zpX(k),m.take.sgn>0?zpY:zpY+42]));
+  [b1,b2].filter(Boolean).forEach(([x,y],i)=>arrow(s,x+12,y,150,338)); label(s,30,352,m.takeTxt||'');
+  if(m.restTxt){ arrow(s,CX+RX-60,CY+80,790,330); label(s,890,350,m.restTxt,'end'); } }
+}
+const WEX=[
+ {k:'1',a:7,b:5,steps:[{m:{start:7,zp:0},cap:'First, start with seven positive counters.'},{m:{start:7,zp:0,take:{sgn:1,count:5},takeTxt:'Take away five positive counters.',restTxt:'Two positive counters remain.'},cap:'Then, take away five positive counters. 7 − 5 = 2'}]},
+ {k:'2',a:-7,b:-5,steps:[{m:{start:-7,zp:0},cap:'First, start with seven negative counters.'},{m:{start:-7,zp:0,take:{sgn:-1,count:5},takeTxt:'Take away five negative counters.',restTxt:'Two negative counters remain.'},cap:'Then, take away five negative counters. −7 − (−5) = −2'}]},
+ {k:'3',a:7,b:-5,steps:[{m:{start:7,zp:0},cap:'Start with seven positive counters.'},{m:{start:7,zp:5,note:'This value is 0.'},cap:'The expression says to subtract five negative counters, but there are none. Insert five negative counters. So the value doesn’t change, also insert five positive counters: five zero pairs.'},{m:{start:7,zp:5,take:{sgn:-1,count:5},takeTxt:'Take away five negative counters.',restTxt:'12 positive counters remain.'},cap:'Now take away the five negative counters. 7 − (−5) = 12'}]},
+ {k:'4',a:-7,b:5,steps:[{m:{start:-7,zp:0},cap:'Start with seven negative counters.'},{m:{start:-7,zp:5,note:'This value is 0.'},cap:'The expression says to subtract five positive counters, but there are none. How can you insert positive counters and not change the value?'},{m:{start:-7,zp:5,take:{sgn:1,count:5},takeTxt:'Take away five positive counters.',restTxt:'12 negative counters remain.'},cap:'Take away the five positive counters. −7 − 5 = −12'}]}];
+const YT=[[4,-5],[-4,-5],[-4,5],[4,5]];
+let C={ex:null,i:0}, Y=null;
+function showEx(ex){ Y=null; C={ex,i:0}; $('cEx').textContent='Example '+ex.k+':'; $('cProb').textContent=`${f(ex.a)} − ${p(ex.b)}`; $('cMsg').textContent=''; renderEx();
+ document.querySelectorAll('#cEx1 .chip,#cEx2 .chip').forEach(c=>c.classList.toggle('cur',c.dataset.k==='e'+ex.k)); }
+function renderEx(){ const st=C.ex.steps[C.i]; drawC(st.m); $('cCap').textContent=st.cap;
+ $('cCtrls').innerHTML=`<button class="btn alt" id="cPrev" ${C.i===0?'disabled':''}>◀ Back</button><button class="btn" id="cNext" ${C.i===C.ex.steps.length-1?'disabled':''}>Next step ▶</button><span class="hint" style="margin-left:6px">Step ${C.i+1} of ${C.ex.steps.length}</span>`;
+ $('cPrev').onclick=()=>{C.i--;renderEx()}; $('cNext').onclick=()=>{C.i++;renderEx()}; }
+function showYT(a,b,chip){ C={ex:null}; Y={a,b,zp:0,taken:false,chip}; $('cEx').textContent='Your turn:'; $('cProb').textContent=`${f(a)} − ${p(b)}`; $('cMsg').textContent='';
+ document.querySelectorAll('#cEx1 .chip,#cEx2 .chip').forEach(c=>c.classList.toggle('cur',c===chip)); renderYT(); }
+function renderYT(){ const {a,b,zp,taken}=Y; const sg=Math.sign(b);
+ drawC({start:a,zp,take:taken?{sgn:sg,count:Math.abs(b)}:null,takeTxt:taken?`Take away ${Math.abs(b)} ${sg>0?'positive':'negative'} counters.`:'',restTxt:''});
+ $('cCap').textContent= taken ? 'Count the counters that remain. Remember: a zero pair is worth 0.' : `Start with ${Math.abs(a)} ${a>0?'positive':'negative'} counters. You need to take away ${Math.abs(b)} ${sg>0?'positive':'negative'} counters.`;
+ $('cCtrls').innerHTML= taken ? `<label style="font-weight:700">Difference <input class="ans" id="ytAns" inputmode="numeric"></label><button class="btn" id="ytCheck">Check</button><button class="btn alt" id="ytRedo">Start over</button>`
+  : `<button class="btn alt" id="zAdd">+ Insert a zero pair</button><button class="btn alt" id="zRm" ${zp?'':'disabled'}>− Remove a zero pair</button><button class="btn" id="tk">Take away ${Math.abs(b)} ${sg>0?'positive':'negative'}</button><span class="hint">Zero pairs: ${zp}</span>`;
+ if(taken){ $('ytCheck').onclick=()=>{ const v=parseInt(($('ytAns').value||'').replace('−','-')); const ans=a-b;
+   $('cMsg').innerHTML= v===ans?`<span class="ok">${f(a)} − ${p(b)} = ${f(ans)}</span>`:'<span class="no">Not yet. Pair up any positive and negative counters that are left; each pair is worth 0. Count what remains.</span>';
+   if(v===ans&&Y.chip){Y.chip.classList.add('done');Y.chip.textContent=`${f(a)} − ${p(b)} = ${f(ans)}`;} };
+  $('ytRedo').onclick=()=>{Y.zp=0;Y.taken=false;$('cMsg').textContent='';renderYT()}; return; }
+ $('zAdd').onclick=()=>{ if(Y.zp<8){Y.zp++;renderYT()} }; $('zRm').onclick=()=>{Y.zp--;renderYT()};
+ $('tk').onclick=()=>{ const have=(Math.sign(a)===sg?Math.abs(a):0)+zp; if(have<Math.abs(b)){ $('cMsg').innerHTML=`<span class="no">There aren’t enough ${sg>0?'positive':'negative'} counters to take away ${Math.abs(b)}. Insert zero pairs first.</span>`; return; }
+  $('cMsg').textContent=''; Y.taken=true; renderYT(); }; }
+WEX.forEach(ex=>{ const c=document.createElement('button'); c.className='chip'; c.dataset.k='e'+ex.k; c.textContent=`Ex ${ex.k}: ${f(ex.a)} − ${p(ex.b)}`; c.onclick=()=>showEx(ex); $('cEx1').appendChild(c); });
+YT.forEach(([a,b],i)=>{ const c=document.createElement('button'); c.className='chip'; c.textContent=`${'abcd'[i]}. ${f(a)} − ${p(b)}`; c.onclick=()=>showYT(a,b,c); $('cEx2').appendChild(c); });
+showEx(WEX[2]);
+</script></body></html>
