@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Relationships Matter · Interactive · Tier 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,800&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#1A9C8F;--teal-d:#0E7A70;--tl:#E3F3F1;--ink:#1B2433;--mute:#5B6778;--line:#D5DEE8;--navy:#13213C;--gold:#F2B233;--coral:#E8574F;--bg:#F5F8FA}
+*{box-sizing:border-box}body{margin:0;font-family:'DM Sans',Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#fff;border-bottom:4px solid var(--teal);padding:12px 22px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.lnum{background:var(--teal);color:#fff;font-family:'Archivo Black';font-size:30px;width:54px;height:54px;border-radius:10px;display:grid;place-items:center}
+header h1{margin:0;font-size:22px;color:var(--navy)}header p{margin:0;color:var(--mute);font-size:13px}
+.src{margin-left:auto;font-size:12px;color:var(--mute);text-align:right}
+nav{display:flex;gap:6px;padding:12px 22px 0;flex-wrap:wrap}
+nav button{all:unset;cursor:pointer;padding:10px 16px;border-radius:10px 10px 0 0;background:#E6ECF2;font-weight:800;color:var(--mute);font-size:14px}
+nav button[aria-selected=true]{background:#fff;color:var(--teal-d);box-shadow:0 -3px 0 var(--teal) inset}
+nav button:focus-visible{outline:2px solid var(--teal)}
+main{padding:0 22px 26px}
+.panel{background:#fff;border:1.5px solid var(--line);border-radius:0 14px 14px 14px;padding:16px 18px}
+.acthead{display:flex;align-items:stretch;margin-bottom:12px}
+.acthead .n{background:var(--navy);color:#fff;padding:6px 10px;font-size:10px;font-weight:800;letter-spacing:.1em;text-align:center;line-height:1.1}
+.acthead .n b{display:block;font-family:'Archivo Black';font-size:24px;letter-spacing:0;font-weight:400}
+.acthead .t{background:var(--teal);color:#fff;font-weight:800;font-size:19px;padding:8px 16px;display:flex;align-items:center;border-radius:0 10px 10px 0;letter-spacing:.02em}
+.grid{display:grid;grid-template-columns:1fr 330px;gap:16px}@media(max-width:980px){.grid{grid-template-columns:1fr}}
+.rules{background:var(--tl);border-radius:12px;padding:10px 14px;font-size:14.5px;line-height:1.45}
+.rules ol{margin:4px 0 0 18px;padding:0}.rules li{margin:3px 0}
+.stage{position:relative;background:linear-gradient(#FBFDFE,#F2F6F9);border:1.5px solid var(--line);border-radius:14px;overflow:hidden;margin-top:12px}
+.stage svg{display:block;width:100%;height:auto}
+.prob{font-family:'Archivo Black';font-size:30px;color:var(--navy)}
+.ctrls{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+.btn{all:unset;cursor:pointer;background:var(--teal);color:#fff;font-weight:800;padding:10px 14px;border-radius:10px;font-size:14.5px;box-shadow:0 3px 0 var(--teal-d)}
+.btn.alt{background:#fff;color:var(--ink);border:2px solid var(--line);box-shadow:none;padding:8px 12px}
+.btn.gold{background:var(--gold);color:var(--navy);box-shadow:0 3px 0 #C58B00}
+.btn:disabled,.btn[disabled]{opacity:.4;cursor:not-allowed}
+.btn:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+.msg{min-height:26px;margin-top:10px;font-weight:700;font-size:15px}.ok{color:#0B7A4B}.no{color:#B42318}.hint{color:var(--mute)}
+table.q{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}
+table.q th{background:var(--tl);color:var(--teal-d);font-size:12px;padding:7px 6px;border:1.5px solid #BFE0DC}
+table.q td{border:1.5px solid var(--line);padding:7px 6px;text-align:center;height:38px}
+table.q td:first-child{font-weight:800;font-size:16px;cursor:pointer}
+table.q tr.cur td{background:#FFF8E5}
+table.q tr:hover td:first-child{color:var(--teal-d)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{all:unset;cursor:pointer;border:2px solid var(--line);border-radius:10px;padding:6px 10px;font-weight:800;font-size:14.5px;background:#fff}
+.chip.cur{border-color:var(--teal);background:var(--tl)}.chip.done{border-color:#9ED7B4;background:#F1FAF4}
+.chip:focus-visible{outline:2px solid var(--teal)}
+.side h3{margin:12px 0 4px;font-size:13px;letter-spacing:.08em;color:var(--mute)}
+.mode{display:inline-flex;border:2px solid var(--line);border-radius:10px;overflow:hidden}
+.mode button{all:unset;cursor:pointer;padding:6px 10px;font-weight:800;font-size:13px;color:var(--mute)}
+.mode button[aria-pressed=true]{background:var(--navy);color:#fff}
+.wex{border:2px solid var(--teal);border-radius:4px;padding:0;margin-top:4px}
+.wex .lab{display:inline-block;background:var(--teal);color:#fff;font-weight:800;font-size:12px;letter-spacing:.06em;padding:3px 10px}
+.wex .body{padding:10px 14px}
+.cap{font-size:15px;line-height:1.45;min-height:44px}
+input.ans{width:80px;font-size:20px;padding:6px 8px;border:2px solid var(--line);border-radius:8px;font-family:inherit;font-weight:700}
+.foot{margin-top:14px;font-size:12px;color:var(--mute)}
+#walker{transition:transform .5s linear}
+.leg{transform-origin:50% 4px}
+.walking .legA{animation:swingA .5s linear infinite}.walking .legB{animation:swingB .5s linear infinite}
+.walking .armA{animation:swingB .5s linear infinite}.walking .armB{animation:swingA .5s linear infinite}
+@keyframes swingA{0%,100%{transform:rotate(16deg)}50%{transform:rotate(-16deg)}}
+@keyframes swingB{0%,100%{transform:rotate(-16deg)}50%{transform:rotate(16deg)}}
+@media (prefers-reduced-motion:reduce){#walker{transition:none}.walking .legA,.walking .legB,.walking .armA,.walking .armB{animation:none}}
+
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-size:.78em;line-height:1;margin:0 2px}
+.fr span:first-child{border-bottom:2px solid currentColor;padding:0 3px 1px}.fr span:last-child{padding-top:1px}
+.q{border-top:1px solid #EEF2F6;padding:8px 0;font-size:14.5px;line-height:1.45}.q b.n{color:var(--teal-d);margin-right:4px}
+.q .row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:6px}
+.opt{border:2px solid var(--line);background:#fff;border-radius:9px;padding:5px 10px;font:700 14px 'DM Sans';cursor:pointer;color:var(--ink)}
+.opt.right{border-color:#9ED7B4;background:#F1FAF4;color:#0B7A4B}.opt.wrong{border-color:#F3B4AE;background:#FFF6F5}
+.fb{font-size:13.5px;font-weight:700;margin-top:4px}
+.tbl{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}.tbl td,.tbl th{border:1px solid #E3E8EF;padding:5px 7px;text-align:center}.tbl th{background:var(--tl);color:var(--teal-d)}
+input.sm{width:70px;font-size:15px;padding:4px 6px}
+select.sel{font:700 14px 'DM Sans';padding:5px 6px;border:2px solid var(--line);border-radius:8px;background:#fff}
+.sec{font-weight:800;color:var(--navy);margin:16px 0 2px;font-size:17px}
+.cardgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:8px}
+.card{border:2px dashed #B9C4D0;border-radius:10px;background:#fff;padding:6px;cursor:pointer;text-align:center;min-height:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800}
+.card.sel{border:2.5px solid var(--teal);background:var(--tl)}.card.done{border:2px solid #9ED7B4;background:#F4FBF7;cursor:default}.card.bad{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+
+.pow{font-family:'Archivo Black';font-size:64px;color:var(--navy);text-align:center;margin:6px 0;line-height:1.1}
+.pow span{cursor:pointer;border-radius:8px;padding:0 4px}.pow span:hover{background:#FFF5DC}.pow sup{font-size:.5em}
+.pow span.b{background:#D7F5E0}.pow span.e{background:#FFE7A8}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}@media(max-width:800px){.three{grid-template-columns:1fr}}
+.three div{border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;text-align:center;background:#fff}
+.three small{display:block;font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--mute)}
+.three b{font-family:'Archivo Black';font-weight:400;font-size:22px;color:var(--navy);min-height:30px;display:block}
+.ex{font-family:'Archivo Black';font-weight:400;font-size:19px;color:var(--navy)}.ex sup{font-size:.6em}
+.card svg{width:100%;height:auto;max-height:130px}
+.bins{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}.bin{border:1.5px solid var(--line);border-radius:12px;padding:8px}.bin h4{margin:0 0 4px;color:var(--teal-d);font-size:14px}
+</style></head><body>
+<header><div class="lnum">1</div><div><h1>Relationships Matter · Evaluating Numeric Expressions</h1><p>Interactive whole-group lesson · Activities 1.1 and 1.2</p></div>
+<div class="src">Adapted from Carnegie Learning, Grade 6 Accelerated<br>Module 4 · Topic 1 · Lesson 1 · Beat the Simulator Mission 1B<br><a href="../" style="color:var(--teal-d);font-weight:800">← All Tier 1 lessons</a></div></header>
+<nav role="tablist"><button role="tab" aria-selected="true" data-p="a1">Activity 1.1 · Square and Cube Numbers</button><button role="tab" aria-selected="false" data-p="a2">Activity 1.2 · Modeling Expressions</button></nav>
+<main>
+<section class="panel" id="a1">
+ <div class="acthead"><div class="n">ACTIVITY<b>1.1</b></div><div class="t">Square and Cube Numbers</div></div>
+ <div class="rules">Repeated multiplication can be represented as a <b>power</b>, which has two elements: the base and the exponent. The <b>base</b> of a power is the factor that is multiplied repeatedly, and the <b>exponent</b> is the number of times the base is used as a factor.</div>
+ <div class="grid">
+  <div>
+   <div class="pow" id="pow"></div>
+   <div class="ctrls" style="justify-content:center"><span class="hint" id="powAsk" style="font-weight:800"></span></div>
+   <div class="msg" id="powMsg" style="text-align:center"></div>
+  </div>
+  <div class="side"><h3>QUESTION 1 · IDENTIFY THE BASE AND EXPONENT</h3><div class="chips" id="powChips"></div>
+   <p class="foot">You can read 3<sup>4</sup> as “3 to the fourth power” or “3 raised to the fourth power.” Misconception to listen for: the exponent is not the power. The power is the base and the exponent together.</p></div>
+ </div>
+ <div class="grid" style="margin-top:14px">
+  <div>
+   <div class="sec" id="shTitle">Area of a square</div>
+   <div class="hint" id="shSub"></div>
+   <div class="stage"><svg id="shSvg" viewBox="0 0 900 330"></svg></div>
+   <div class="three"><div><small>REPEATED PRODUCT</small><b id="rp"></b></div><div><small id="powLab">SQUARE NUMBER</small><b id="pw"></b></div><div><small id="valLab">AREA</small><b id="vl"></b></div></div>
+   <div class="ctrls"><button class="btn" id="bBuild">Build it</button><button class="btn alt" id="bRp">Show repeated product</button><button class="btn alt" id="bPw">Show as a power</button>
+    <label style="font-weight:800" id="valQ">Area = <input class="ans" id="vIn" style="width:110px"> <span id="unit"></span></label><button class="btn gold" id="vChk">Check</button></div>
+   <div class="msg" id="shMsg"></div>
+  </div>
+  <div class="side"><h3>QUESTION 2 · SQUARES</h3><div class="chips" id="sqChips"></div>
+   <h3>QUESTION 3 · CUBES</h3><div class="chips" id="cuChips"></div>
+   <div class="q">A <b>perfect square</b> is the square of an integer: 3 × 3 = 3<sup>2</sup> = 9. A <b>perfect cube</b> is the cube of an integer: 6 × 6 × 6 = 6<sup>3</sup> = 216.</div>
+   <div class="q"><b class="n">?</b>Which of these is a perfect square?<div class="row" data-q="ps" data-yes="Yes. 49 = 7 × 7 = 7&#178;, and 7 is an integer."><button class="opt" data-ok="1">49</button><button class="opt" data-why="7.5625 is 2.75&#178;, but 2.75 is not an integer.">7.5625</button><button class="opt" data-why="There is no integer that, multiplied by itself, gives 50.">50</button></div><div class="fb"></div></div>
+   <p class="foot">Ask: Why are the units squared in area problems? Why are the units cubed in volume problems?</p></div>
+ </div>
+</section>
+
+<section class="panel" id="a2" hidden>
+ <div class="acthead"><div class="n">ACTIVITY<b>1.2</b></div><div class="t">Modeling Expressions</div></div>
+ <div class="rules">Previously, you may have thought about expressions as recipes: 2 + 2 meant “start with 2 and add 2 more.” But as a relationship, 2 + 2 means “2 combined with 2.” A <b>numeric expression</b> is a mathematical phrase that contains numbers and operations.</div>
+ <div class="ctrls"><span class="mode" id="mode"><button aria-pressed="true" data-m="sort">1 · Sort</button><button aria-pressed="false" data-m="match">2 · Match</button></span>
+  <span id="sortBtns"><button class="btn alt" data-s="dim">Sort models: flat or solid</button><button class="btn alt" data-s="parts">Sort models: one piece or more</button><button class="btn alt" data-s="exp">Sort expressions: exponents or not</button><button class="btn alt" data-s="par">Sort expressions: parentheses or not</button></span></div>
+ <div class="msg" id="mMsg"></div>
+ <div id="sortView"></div>
+ <div id="matchView" hidden>
+  <div class="grid"><div>
+   <div class="sec">Expression Cards</div><div class="cardgrid" id="exCards"></div>
+   <div class="sec">Model Cards</div><div class="cardgrid" id="moCards"></div></div>
+   <div class="side"><h3>MATCHES</h3><div id="matched" class="hint">Click an expression, then the model that represents it.</div>
+    <div class="q"><b class="n">2.</b>Select two pairs of cards and explain why each expression matches the model.</div>
+    <div class="q"><b class="n">3.</b>Now it’s your turn! Think of a numeric expression. Draw a model to represent it. Trade with a classmate and write the expression for their model.</div>
+    <p class="foot">Ask: How does that numeric expression relate to the area (or volume) of that model? How did the Order of Operations affect which model you chose?</p></div></div>
+ </div>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const sv=(n,a,p)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',n);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+const tx=(p,x,y,t,o)=>{const e=sv('text',Object.assign({x,y,'text-anchor':'middle','font-size':15,'font-weight':700,fill:'#13213C'},o||{}),p);e.textContent=t;return e};
+const anim=(ms,f,done)=>{const t0=performance.now();const st=t=>{const k=Math.min(1,(t-t0)/ms),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;f(e);k<1?requestAnimationFrame(st):done&&done()};requestAnimationFrame(st)};
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const say=(id,t,c)=>{$(id).innerHTML=t?`<span class="${c||'hint'}">${t}</span>`:''};
+const frac=(n,d)=>`<span class="fr"><span>${n}</span><span>${d}</span></span>`;
+const near=(a,b)=>Math.abs(a-b)<1e-6;
+function num(v){v=String(v).trim().replace(/[$,\s]/g,'').replace('−','-');if(/^-?\d+\/\d+$/.test(v)){const[a,b]=v.split('/').map(Number);return b?a/b:NaN}return v===''?NaN:Number(v)}
+function tabs(){const bs=[...document.querySelectorAll('nav button')];bs.forEach(b=>b.onclick=()=>{bs.forEach(x=>x.setAttribute('aria-selected',x===b));bs.forEach(x=>$(x.dataset.p).hidden=x!==b);window.scrollTo(0,0)})}
+function opts(){document.querySelectorAll('[data-q]').forEach(r=>r.querySelectorAll('.opt').forEach(o=>o.onclick=()=>{r.querySelectorAll('.opt').forEach(x=>x.classList.remove('right','wrong'));o.classList.add(o.dataset.ok?'right':'wrong');const fb=r.parentElement.querySelector('.fb');if(fb)fb.innerHTML=o.dataset.ok?`<span class="ok">${r.dataset.yes||'Yes.'}</span>`:`<span class="no">${o.dataset.why||r.dataset.no||'Not quite. Look again.'}</span>`}))}
+function checkIn(inp,want,tol){const v=num(inp.value),ok=!isNaN(v)&&Math.abs(v-want)<=(tol??1e-6);inp.style.borderColor=ok?'#0B7A4B':'#B42318';inp.style.background=ok?'#F1FAF4':'#FFF6F5';return ok}
+
+tabs(); opts();
+// ---------- Question 1: base and exponent ----------
+const P1=[[3,4,'three','fourth'],[5,6,'five','sixth'],[8,7,'eight','seventh']]; let pw, pStage;
+function loadPow(i,ch){ pw=P1[i]; pStage=0; document.querySelectorAll('#powChips .chip').forEach(x=>x.classList.toggle('cur',x===ch));
+ $('pow').innerHTML=`<span id="pb">${pw[0]}</span><sup><span id="pe">${pw[1]}</span></sup>`; say('powMsg','');
+ $('powAsk').textContent= i===0?'This is the example. Click the base.':'Click the base.';
+ $('pb').onclick=()=>pick('b'); $('pe').onclick=()=>pick('e'); }
+function pick(w){ if(pStage===0){ if(w!=='b') return say('powMsg','That is the exponent. The base is the factor that is multiplied.','no');
+  $('pb').className='b'; pStage=1; $('powAsk').textContent='Now click the exponent.'; say('powMsg',''); }
+ else if(pStage===1){ if(w!=='e') return say('powMsg','That is the base. The exponent tells how many times the base is used as a factor.','no');
+  $('pe').className='e'; pStage=2; $('powAsk').textContent='';
+  say('powMsg',`base: ${pw[0]}, exponent: ${pw[1]} · ${Array(pw[1]).fill(pw[0]).join(' × ')} · “${pw[2]} to the ${pw[3]} power”`,'ok'); document.querySelector('#powChips .cur').classList.add('done'); } }
+P1.forEach((p,i)=>{ const c=document.createElement('button'); c.className='chip'; c.innerHTML=i?`${'ab'[i-1]}. ${p[0]}<sup>${p[1]}</sup>`:`Example 3<sup>4</sup>`; c.onclick=()=>loadPow(i,c); $('powChips').appendChild(c); });
+loadPow(0,$('powChips').children[0]);
+
+// ---------- Questions 2 and 3: squares and cubes ----------
+const SH=[{k:'sq',s:9,u:'cm',q:'2a'},{k:'sq',s:2.75,u:'m',q:'2b'},{k:'sq',s:[2,5],u:'in.',q:'2c'},{k:'sq',s:7,u:'ft',q:'2d'},
+ {k:'cu',s:2,u:'cm',q:'3a'},{k:'cu',s:4,u:'in.',q:'3b'},{k:'cu',s:3,u:'ft',q:'3c'},{k:'cu',s:5,u:'mm',q:'3d'}];
+let S, built=0, busy=false;
+const sval=s=>Array.isArray(s)?s[0]/s[1]:s, shtml=s=>Array.isArray(s)?frac(s[0],s[1]):String(s);
+function loadS(i,ch){ S=SH[i]; built=0; document.querySelectorAll('#sqChips .chip,#cuChips .chip').forEach(x=>x.classList.toggle('cur',x===ch)); S.ch=ch;
+ const sq=S.k==='sq'; $('shTitle').textContent=sq?'Area of a square':'Volume of a cube';
+ $('shSub').innerHTML=sq?'A = s × s, which can be written as A = s<sup>2</sup>. In the power s<sup>2</sup>, the base is the side length, s, and the exponent is 2.':'V = s × s × s, which can be written as V = s<sup>3</sup>. In the power s<sup>3</sup>, the base is the side length, s, and the exponent is 3.';
+ $('powLab').textContent=sq?'SQUARE NUMBER':'CUBE OF A NUMBER'; $('valLab').textContent=sq?'AREA':'VOLUME';
+ $('valQ').firstChild.textContent=sq?'Area = ':'Volume = '; $('unit').innerHTML=S.u+(sq?'<sup>2</sup>':'<sup>3</sup>');
+ ['rp','pw','vl'].forEach(id=>$(id).innerHTML=''); $('vIn').value=''; $('vIn').style.cssText='width:110px'; say('shMsg','');
+ $('bBuild').disabled=!Number.isInteger(sval(S.s)); $('bBuild').title=$('bBuild').disabled?'Build works for whole-number sides':''; draw(); }
+function draw(){ const s=$('shSvg'); s.innerHTML=''; const v=sval(S.s), sq=S.k==='sq';
+ const L=sq?Math.min(270,Math.max(150,v*30)):Math.min(175,Math.max(120,v*36)), u=L/v, x0=sq?330:280, y0=sq?30:105;
+ const lab=(x,y,o)=>{ const g=sv('g',{},s); if(Array.isArray(S.s)){ tx(g,x,y-8,S.s[0],o); sv('line',{x1:x-9,y1:y-3,x2:x+9,y2:y-3,stroke:'#13213C','stroke-width':2},g); tx(g,x,y+14,S.s[1],o); tx(g,x+(o&&o['text-anchor']==='end'?-22:30),y+4,S.u,o);} else tx(g,x,y,`${S.s} ${S.u}`,o); };
+ if(sq){ sv('rect',{x:x0,y:y0,width:L,height:L,fill:'#EAF4F2',stroke:'#13213C','stroke-width':2.5},s);
+  if(Number.isInteger(v)){ const n=Math.min(built,v*v); for(let k=0;k<n;k++){ const r=Math.floor(k/v),c=k%v; sv('rect',{x:x0+c*u+1,y:y0+r*u+1,width:u-2,height:u-2,rx:2,fill:'#9ED7CF'},s);} for(let i=1;i<v;i++){ sv('line',{x1:x0+i*u,y1:y0,x2:x0+i*u,y2:y0+L,stroke:'#13213C','stroke-opacity':.25},s); sv('line',{x1:x0,y1:y0+i*u,x2:x0+L,y2:y0+i*u,stroke:'#13213C','stroke-opacity':.25},s);} if(built) tx(s,x0+L+90,y0+L/2,`${n} square ${S.u==='in.'?'inches':S.u}`,{'font-size':17,fill:'#0E7A70'}); }
+  lab(x0+L/2,y0+L+28); lab(x0-34,y0+L/2+5,{'text-anchor':'end'}); }
+ else { const d=L*0.45, dx=d*0.9, dy=-d*0.6; const F=[x0,y0,x0+L,y0,x0+L,y0+L,x0,y0+L];
+  sv('polygon',{points:`${x0},${y0} ${x0+dx},${y0+dy} ${x0+L+dx},${y0+dy} ${x0+L},${y0}`,fill:'#D7EEEA',stroke:'#13213C','stroke-width':2},s);
+  sv('polygon',{points:`${x0+L},${y0} ${x0+L+dx},${y0+dy} ${x0+L+dx},${y0+L+dy} ${x0+L},${y0+L}`,fill:'#BFE0DC',stroke:'#13213C','stroke-width':2},s);
+  sv('rect',{x:x0,y:y0,width:L,height:L,fill:'#EAF4F2',stroke:'#13213C','stroke-width':2.5},s);
+  if(Number.isInteger(v)){ for(let i=1;i<v;i++){ sv('line',{x1:x0+i*u,y1:y0,x2:x0+i*u,y2:y0+L,stroke:'#13213C','stroke-opacity':.25},s); sv('line',{x1:x0,y1:y0+i*u,x2:x0+L,y2:y0+i*u,stroke:'#13213C','stroke-opacity':.25},s);
+    sv('line',{x1:x0+i*u,y1:y0,x2:x0+i*u+dx,y2:y0+dy,stroke:'#13213C','stroke-opacity':.25},s); sv('line',{x1:x0+L,y1:y0+i*u,x2:x0+L+dx,y2:y0+i*u+dy,stroke:'#13213C','stroke-opacity':.25},s);
+    sv('line',{x1:x0+i*dx/v,y1:y0+i*dy/v,x2:x0+L+i*dx/v,y2:y0+i*dy/v,stroke:'#13213C','stroke-opacity':.25},s); sv('line',{x1:x0+L+i*dx/v,y1:y0+i*dy/v,x2:x0+L+i*dx/v,y2:y0+L+i*dy/v,stroke:'#13213C','stroke-opacity':.25},s); }
+   if(built){ const layers=Math.min(built,v); tx(s,x0+L+dx+30,y0+L/2,`${layers} layer${layers>1?'s':''} of ${v*v} = ${layers*v*v} cubic ${S.u==='in.'?'inches':S.u}`,{'font-size':17,fill:'#0E7A70','text-anchor':'start'});
+    for(let k=0;k<layers;k++) sv('rect',{x:x0+2,y:y0+L-(k+1)*u+2,width:L-4,height:u-4,rx:2,fill:'#9ED7CF','fill-opacity':.8},s); } }
+  lab(x0+L/2,y0+L+28); lab(x0-34,y0+L/2+5,{'text-anchor':'end'}); lab(x0+L+dx/2+30,y0+L+dy/2+14,{'text-anchor':'start'}); } }
+const rep=()=>{ const n=S.k==='sq'?2:3; return Array(n).fill(shtml(S.s)).join(' × '); };
+const powH=()=>Array.isArray(S.s)?`(${shtml(S.s)})<sup>${S.k==='sq'?2:3}</sup>`:`${S.s}<sup>${S.k==='sq'?2:3}</sup>`;
+$('bRp').onclick=()=>$('rp').innerHTML=rep(); $('bPw').onclick=()=>$('pw').innerHTML=powH();
+$('bBuild').onclick=async()=>{ if(busy) return; busy=true; const v=sval(S.s), n=S.k==='sq'?v*v:v; for(built=1;built<=n;built++){ draw(); await sleep(S.k==='sq'?Math.max(18,700/n):420);} built=n; draw(); busy=false; };
+$('vChk').onclick=()=>{ const v=sval(S.s), want=S.k==='sq'?v*v:v*v*v; if(checkIn($('vIn'),want)){
+  const val=Array.isArray(S.s)?frac(S.s[0]**2,S.s[1]**2):String(+want.toFixed(4)); $('rp').innerHTML=rep(); $('pw').innerHTML=powH(); $('vl').innerHTML=`${val} ${S.u}${S.k==='sq'?'<sup>2</sup>':'<sup>3</sup>'}`;
+  say('shMsg',Number.isInteger(v)?`${val} is a perfect ${S.k==='sq'?'square':'cube'} because ${v} is an integer.`:`${S.k==='sq'?'Square':'Cube'} each part: the numerator and the denominator, or the whole decimal.`,'ok'); S.ch.classList.add('done'); }
+ else say('shMsg',`Multiply the side length by itself ${S.k==='sq'?'':'and by itself again'}. ${S.k==='sq'?'Two':'Three'} factors.`,'no'); };
+SH.forEach((x,i)=>{ const c=document.createElement('button'); c.className='chip'; c.innerHTML=`${x.q.slice(1)}. ${shtml(x.s)} ${x.u}`; c.onclick=()=>loadS(i,c); $(x.k==='sq'?'sqChips':'cuChips').appendChild(c); });
+loadS(0,$('sqChips').children[0]);
+
+// ---------- Activity 1.2: Expression Cards ----------
+let K=13;
+function model(spec){ // spec: list of [type, ...] in units; returns svg string
+ const s=sv('svg',{viewBox:'0 0 170 130'}); const g=sv('g',{},s);
+ let maxX=0,maxY=0,minY=0; spec.forEach(p=>{ if(p[0]==='r'){maxX=Math.max(maxX,p[1]+p[3]);maxY=Math.max(maxY,p[2]+p[4]);} else {maxX=Math.max(maxX,p[1]+p[3]+p[5]*.7);maxY=Math.max(maxY,p[2]+p[4]);minY=Math.min(minY,p[2]-p[5]*.5);} });
+ K=Math.min(128/maxX,96/(maxY-minY),22); const ox=(170-maxX*K)/2+4, oy=(130-(maxY-minY)*K)/2-minY*K; const X=x=>ox+x*K, Y=y=>oy+y*K;
+ const t=(x,y,v)=>{ const e=sv('text',{x,y,'text-anchor':'middle','font-size':11,'font-weight':800,fill:'#13213C'},g); e.textContent=v; };
+ spec.forEach(p=>{ if(p[0]==='r'){ const [_,x,y,w,h,splitX,splitY]=p; sv('rect',{x:X(x),y:Y(y),width:w*K,height:h*K,fill:'#C9CED6',stroke:'#2B2F36','stroke-width':1.2},g);
+   (splitX||[]).forEach(a=>sv('line',{x1:X(x+a),y1:Y(y),x2:X(x+a),y2:Y(y+h),stroke:'#2B2F36','stroke-width':1.2},g)); (splitY||[]).forEach(a=>sv('line',{x1:X(x),y1:Y(y+a),x2:X(x+w),y2:Y(y+a),stroke:'#2B2F36','stroke-width':1.2},g));
+   const xs=[0,...(splitX||[]),w]; for(let i=0;i<xs.length-1;i++) t(X(x+(xs[i]+xs[i+1])/2),Y(y)-3,xs[i+1]-xs[i]);
+   const ys=[0,...(splitY||[]),h]; for(let i=0;i<ys.length-1;i++) t(x>0?X(x+w)+6:X(x)-6,Y(y+(ys[i]+ys[i+1])/2)+3,ys[i+1]-ys[i]); }
+  else { const [_,x,y,w,h,d,split]=p, dx=d*.7*K, dy=-d*.5*K, x0=X(x), y0=Y(y), W=w*K, H=h*K;
+   sv('polygon',{points:`${x0},${y0} ${x0+dx},${y0+dy} ${x0+W+dx},${y0+dy} ${x0+W},${y0}`,fill:'#DDE1E6',stroke:'#2B2F36','stroke-width':1.2},g);
+   sv('polygon',{points:`${x0+W},${y0} ${x0+W+dx},${y0+dy} ${x0+W+dx},${y0+H+dy} ${x0+W},${y0+H}`,fill:'#8E96A1',stroke:'#2B2F36','stroke-width':1.2},g);
+   sv('rect',{x:x0,y:y0,width:W,height:H,fill:'#C9CED6',stroke:'#2B2F36','stroke-width':1.2},g);
+   if(split){ const a=split*K, f=split/d; sv('line',{x1:x0+a,y1:y0,x2:x0+a,y2:y0+H,stroke:'#2B2F36'},g); sv('line',{x1:x0,y1:y0+H-a,x2:x0+W,y2:y0+H-a,stroke:'#2B2F36'},g);
+    sv('line',{x1:x0+a,y1:y0,x2:x0+a+dx,y2:y0+dy,stroke:'#2B2F36'},g); sv('line',{x1:x0+W,y1:y0+H-a,x2:x0+W+dx,y2:y0+H-a+dy,stroke:'#2B2F36'},g);
+    sv('line',{x1:x0+dx*f,y1:y0+dy*f,x2:x0+W+dx*f,y2:y0+dy*f,stroke:'#2B2F36'},g); sv('line',{x1:x0+W+dx*f,y1:y0+dy*f,x2:x0+W+dx*f,y2:y0+H+dy*f,stroke:'#2B2F36'},g);
+    t(x0+a/2,y0+H+11,split); t(x0+a+(W-a)/2,y0+H+11,w-split); t(x0-6,y0+H-a/2+3,split); t(x0-6,y0+(H-a)/2+3,h-split); t(x0+W+dx*f/2+6,y0+H+dy*f/2+8,split); t(x0+W+dx*(1+f)/2+6,y0+H+dy*(1+f)/2+8,d-split); }
+   else { t(x0+W/2,y0+H+11,w); t(x0-6,y0+H/2+3,h); t(x0+W+dx/2+6,y0+H+dy/2+8,d); } } });
+ return s.outerHTML; }
+const PAIRS=[
+ {e:'3 × 2',m:[['r',0,0,3,2]],dim:2,parts:1,why:'A 3 by 2 rectangle has an area of 3 × 2.'},
+ {e:'(3 × 2)<sup>2</sup>',m:[['r',0,0,6,6,[3],[3]]],dim:2,parts:1,why:'Each side is 3 × 2 = 6 units long, so the area of the square is (3 × 2)<sup>2</sup>.'},
+ {e:'(3 + 2)<sup>3</sup>',m:[['c',0,0,5,5,5,3]],dim:3,parts:1,why:'Each edge is 3 + 2 units long, so the volume of the cube is (3 + 2)<sup>3</sup>.'},
+ {e:'3<sup>2</sup>',m:[['r',0,0,3,3]],dim:2,parts:1,why:'A square with side 3 has an area of 3<sup>2</sup>.'},
+ {e:'3 × (2 + 3)',m:[['r',0,0,5,3,[2]]],dim:2,parts:1,why:'The rectangle is 3 units by (2 + 3) units.'},
+ {e:'3 + 2<sup>2</sup>',m:[['r',0,1,2,2],['r',2,1,3,1]],dim:2,parts:2,why:'A 2 by 2 square combined with a 3 by 1 rectangle: 2<sup>2</sup> combined with 3.'},
+ {e:'(3 + 2)<sup>2</sup>',m:[['r',0,0,5,5,[3],[2]]],dim:2,parts:1,why:'Each side is 3 + 2 units long, so the area is (3 + 2)<sup>2</sup>.'},
+ {e:'3<sup>3</sup> + 2<sup>3</sup>',m:[['c',0,0,3,3,3],['c',3,1,2,2,2]],dim:3,parts:2,why:'A cube with edge 3 combined with a cube with edge 2.'},
+ {e:'3 × 2 + 3',m:[['r',0,0,3,2],['r',2,2,1,3]],dim:2,parts:2,why:'A 3 by 2 rectangle combined with a 1 by 3 rectangle.'},
+ {e:'3<sup>2</sup> + 2<sup>2</sup>',m:[['r',0,1,3,3],['r',3,0,2,2]],dim:2,parts:2,why:'A square with side 3 combined with a square with side 2.'},
+ {e:'2<sup>3</sup>',m:[['c',0,0,2,2,2]],dim:3,parts:1,why:'A cube with edge 2 has a volume of 2<sup>3</sup>.'}];
+PAIRS.forEach((p,i)=>{p.i=i;p.svg=model(p.m);p.exp=/sup/.test(p.e);p.par=/\(/.test(p.e)});
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=(i*7+3)%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const exOrder=shuffle(PAIRS), moOrder=shuffle([...PAIRS].reverse());
+let selE=null, done=new Set();
+function sortBy(k){ const T={dim:['Flat models (area)','Solid models (volume)',p=>p.dim===2,'m'],parts:['One piece','More than one piece',p=>p.parts===1,'m'],exp:['Exponents','No exponents',p=>p.exp,'e'],par:['Parentheses','No parentheses',p=>p.par,'e']}[k];
+ const card=p=>T[3]==='m'?`<div class="card" style="cursor:default">${p.svg}</div>`:`<div class="card ex" style="cursor:default"><span>${p.e}</span></div>`;
+ $('sortView').innerHTML=`<div class="bins"><div class="bin"><h4>${T[0]}</h4><div class="cardgrid">${PAIRS.filter(T[2]).map(card).join('')}</div></div><div class="bin"><h4>${T[1]}</h4><div class="cardgrid">${PAIRS.filter(p=>!T[2](p)).map(card).join('')}</div></div></div>`;
+ say('mMsg','1c. Explain how you sorted the Expression Cards. Is there another mathematically meaningful way?'); }
+function showAll(){ $('sortView').innerHTML=`<div class="sec">Models</div><div class="cardgrid">${moOrder.map(p=>`<div class="card" style="cursor:default">${p.svg}</div>`).join('')}</div><div class="sec">Expressions</div><div class="cardgrid">${exOrder.map(p=>`<div class="card ex" style="cursor:default"><span>${p.e}</span></div>`).join('')}</div>`;
+ say('mMsg','1. Consider the different structures of the expressions and the models. a. Sort the models in a mathematically meaningful way. b. Sort the expressions.'); }
+document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>sortBy(b.dataset.s));
+document.querySelectorAll('#mode button').forEach(b=>b.onclick=()=>{ document.querySelectorAll('#mode button').forEach(x=>x.setAttribute('aria-pressed',x===b)); const m=b.dataset.m==='match';
+ $('matchView').hidden=!m; $('sortView').hidden=m; $('sortBtns').hidden=m; if(m) say('mMsg','2. Match the numeric expressions with the models.'); else showAll(); });
+function renderMatch(){ $('exCards').innerHTML=exOrder.map(p=>`<div class="card ex ${done.has(p.i)?'done':''} ${selE===p.i?'sel':''}" data-e="${p.i}"><span>${p.e}</span></div>`).join('');
+ $('moCards').innerHTML=moOrder.map(p=>`<div class="card ${done.has(p.i)?'done':''}" data-m="${p.i}">${p.svg}</div>`).join('');
+ document.querySelectorAll('[data-e]').forEach(c=>c.onclick=()=>{ const i=+c.dataset.e; if(done.has(i)) return; selE=i; renderMatch(); say('mMsg','Now click the model that represents this expression.'); });
+ document.querySelectorAll('#moCards [data-m]').forEach(c=>c.onclick=()=>{ const i=+c.dataset.m; if(done.has(i)) return; if(selE===null) return say('mMsg','Click an expression first.','no');
+  if(i===selE){ done.add(i); const p=PAIRS[i]; selE=null; renderMatch(); $('matched').innerHTML=[...done].map(j=>`<div class="q"><span class="ex">${PAIRS[j].e}</span> · ${PAIRS[j].why}</div>`).join('');
+   say('mMsg',done.size===PAIRS.length?'All 11 pairs matched. Now try Question 3 with a partner.':`Match! ${p.why}`,'ok'); }
+  else { c.classList.add('bad'); setTimeout(()=>c.classList.remove('bad'),400); say('mMsg','Not that one. What lengths do you see? Is it an area (flat) or a volume (solid)? Is it one shape or shapes combined?','no'); } }); }
+showAll(); renderMatch();
+</script></body></html>

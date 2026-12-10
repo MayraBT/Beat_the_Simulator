@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Four Is Better Than One · Interactive · Tier 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,800&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#1A9C8F;--teal-d:#0E7A70;--tl:#E3F3F1;--ink:#1B2433;--mute:#5B6778;--line:#D5DEE8;--navy:#13213C;--gold:#F2B233;--coral:#E8574F;--bg:#F5F8FA}
+*{box-sizing:border-box}body{margin:0;font-family:'DM Sans',Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#fff;border-bottom:4px solid var(--teal);padding:12px 22px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.lnum{background:var(--teal);color:#fff;font-family:'Archivo Black';font-size:30px;width:54px;height:54px;border-radius:10px;display:grid;place-items:center}
+header h1{margin:0;font-size:22px;color:var(--navy)}header p{margin:0;color:var(--mute);font-size:13px}
+.src{margin-left:auto;font-size:12px;color:var(--mute);text-align:right}
+nav{display:flex;gap:6px;padding:12px 22px 0;flex-wrap:wrap}
+nav button{all:unset;cursor:pointer;padding:10px 16px;border-radius:10px 10px 0 0;background:#E6ECF2;font-weight:800;color:var(--mute);font-size:14px}
+nav button[aria-selected=true]{background:#fff;color:var(--teal-d);box-shadow:0 -3px 0 var(--teal) inset}
+nav button:focus-visible{outline:2px solid var(--teal)}
+main{padding:0 22px 26px}
+.panel{background:#fff;border:1.5px solid var(--line);border-radius:0 14px 14px 14px;padding:16px 18px}
+.acthead{display:flex;align-items:stretch;margin-bottom:12px}
+.acthead .n{background:var(--navy);color:#fff;padding:6px 10px;font-size:10px;font-weight:800;letter-spacing:.1em;text-align:center;line-height:1.1}
+.acthead .n b{display:block;font-family:'Archivo Black';font-size:24px;letter-spacing:0;font-weight:400}
+.acthead .t{background:var(--teal);color:#fff;font-weight:800;font-size:19px;padding:8px 16px;display:flex;align-items:center;border-radius:0 10px 10px 0;letter-spacing:.02em}
+.grid{display:grid;grid-template-columns:1fr 330px;gap:16px}@media(max-width:980px){.grid{grid-template-columns:1fr}}
+.rules{background:var(--tl);border-radius:12px;padding:10px 14px;font-size:14.5px;line-height:1.45}
+.rules ol{margin:4px 0 0 18px;padding:0}.rules li{margin:3px 0}
+.stage{position:relative;background:linear-gradient(#FBFDFE,#F2F6F9);border:1.5px solid var(--line);border-radius:14px;overflow:hidden;margin-top:12px}
+.stage svg{display:block;width:100%;height:auto}
+.prob{font-family:'Archivo Black';font-size:30px;color:var(--navy)}
+.ctrls{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+.btn{all:unset;cursor:pointer;background:var(--teal);color:#fff;font-weight:800;padding:10px 14px;border-radius:10px;font-size:14.5px;box-shadow:0 3px 0 var(--teal-d)}
+.btn.alt{background:#fff;color:var(--ink);border:2px solid var(--line);box-shadow:none;padding:8px 12px}
+.btn.gold{background:var(--gold);color:var(--navy);box-shadow:0 3px 0 #C58B00}
+.btn:disabled,.btn[disabled]{opacity:.4;cursor:not-allowed}
+.btn:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+.msg{min-height:26px;margin-top:10px;font-weight:700;font-size:15px}.ok{color:#0B7A4B}.no{color:#B42318}.hint{color:var(--mute)}
+table.q{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}
+table.q th{background:var(--tl);color:var(--teal-d);font-size:12px;padding:7px 6px;border:1.5px solid #BFE0DC}
+table.q td{border:1.5px solid var(--line);padding:7px 6px;text-align:center;height:38px}
+table.q td:first-child{font-weight:800;font-size:16px;cursor:pointer}
+table.q tr.cur td{background:#FFF8E5}
+table.q tr:hover td:first-child{color:var(--teal-d)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{all:unset;cursor:pointer;border:2px solid var(--line);border-radius:10px;padding:6px 10px;font-weight:800;font-size:14.5px;background:#fff}
+.chip.cur{border-color:var(--teal);background:var(--tl)}.chip.done{border-color:#9ED7B4;background:#F1FAF4}
+.chip:focus-visible{outline:2px solid var(--teal)}
+.side h3{margin:12px 0 4px;font-size:13px;letter-spacing:.08em;color:var(--mute)}
+.mode{display:inline-flex;border:2px solid var(--line);border-radius:10px;overflow:hidden}
+.mode button{all:unset;cursor:pointer;padding:6px 10px;font-weight:800;font-size:13px;color:var(--mute)}
+.mode button[aria-pressed=true]{background:var(--navy);color:#fff}
+.wex{border:2px solid var(--teal);border-radius:4px;padding:0;margin-top:4px}
+.wex .lab{display:inline-block;background:var(--teal);color:#fff;font-weight:800;font-size:12px;letter-spacing:.06em;padding:3px 10px}
+.wex .body{padding:10px 14px}
+.cap{font-size:15px;line-height:1.45;min-height:44px}
+input.ans{width:80px;font-size:20px;padding:6px 8px;border:2px solid var(--line);border-radius:8px;font-family:inherit;font-weight:700}
+.foot{margin-top:14px;font-size:12px;color:var(--mute)}
+#walker{transition:transform .5s linear}
+.leg{transform-origin:50% 4px}
+.walking .legA{animation:swingA .5s linear infinite}.walking .legB{animation:swingB .5s linear infinite}
+.walking .armA{animation:swingB .5s linear infinite}.walking .armB{animation:swingA .5s linear infinite}
+@keyframes swingA{0%,100%{transform:rotate(16deg)}50%{transform:rotate(-16deg)}}
+@keyframes swingB{0%,100%{transform:rotate(-16deg)}50%{transform:rotate(16deg)}}
+@media (prefers-reduced-motion:reduce){#walker{transition:none}.walking .legA,.walking .legB,.walking .armA,.walking .armB{animation:none}}
+
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-size:.78em;line-height:1;margin:0 2px}
+.fr span:first-child{border-bottom:2px solid currentColor;padding:0 3px 1px}.fr span:last-child{padding-top:1px}
+.q{border-top:1px solid #EEF2F6;padding:8px 0;font-size:14.5px;line-height:1.45}.q b.n{color:var(--teal-d);margin-right:4px}
+.q .row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:6px}
+.opt{border:2px solid var(--line);background:#fff;border-radius:9px;padding:5px 10px;font:700 14px 'DM Sans';cursor:pointer;color:var(--ink)}
+.opt.right{border-color:#9ED7B4;background:#F1FAF4;color:#0B7A4B}.opt.wrong{border-color:#F3B4AE;background:#FFF6F5}
+.fb{font-size:13.5px;font-weight:700;margin-top:4px}
+.tbl{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}.tbl td,.tbl th{border:1px solid #E3E8EF;padding:5px 7px;text-align:center}.tbl th{background:var(--tl);color:var(--teal-d)}
+input.sm{width:70px;font-size:15px;padding:4px 6px}
+select.sel{font:700 14px 'DM Sans';padding:5px 6px;border:2px solid var(--line);border-radius:8px;background:#fff}
+.sec{font-weight:800;color:var(--navy);margin:16px 0 2px;font-size:17px}
+.cardgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:8px}
+.card{border:2px dashed #B9C4D0;border-radius:10px;background:#fff;padding:6px;cursor:pointer;text-align:center;min-height:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800}
+.card.sel{border:2.5px solid var(--teal);background:var(--tl)}.card.done{border:2px solid #9ED7B4;background:#F4FBF7;cursor:default}.card.bad{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+
+#walker{transition:transform .32s linear}
+table.loc{border-collapse:collapse;width:100%;font-size:14px}table.loc td,table.loc th{border:1px solid #E3E8EF;padding:3px 5px;text-align:center}table.loc th{background:var(--tl);color:var(--teal-d)}
+table.loc td:first-child{font-weight:800;cursor:pointer;color:var(--teal-d)}table.loc tr.cur td{background:#FFF8E5}
+table.loc input{width:74px;font:700 14px 'DM Sans';padding:3px 5px;border:2px solid var(--line);border-radius:6px;text-align:center}
+.region{display:grid;grid-template-columns:90px 1fr;gap:4px 8px;align-items:center;font-size:14px}
+</style></head><body>
+<header><div class="lnum">4</div><div><h1>Four Is Better Than One · Extending the Coordinate Plane</h1><p>Interactive whole-group lesson · Getting Started and Activity 4.1</p></div>
+<div class="src">Adapted from Carnegie Learning, Grade 6 Accelerated<br>Module 3 · Topic 1 · Lesson 4 · Beat the Simulator Mission 3B<br><a href="../" style="color:var(--teal-d);font-weight:800">← All Tier 1 lessons</a></div></header>
+<nav role="tablist"><button role="tab" aria-selected="true" data-p="gs">Getting Started · All About Extending</button><button role="tab" aria-selected="false" data-p="a1">Activity 4.1 · Human Coordinate Plane</button></nav>
+<main>
+<section class="panel" id="gs">
+ <div class="acthead"><div class="n">GETTING<b>GS</b></div><div class="t">All About Extending</div></div>
+ <div class="rules">Consider the coordinate plane that you have used to graph points where both the x- and y-coordinates were zero or positive numbers. <b>1.</b> Based on what you have learned about number lines, extend each axis and label it appropriately.</div>
+ <div class="grid">
+  <div><div class="stage"><svg id="gsv" viewBox="0 0 900 600"></svg></div>
+   <div class="ctrls"><button class="btn" id="bx">1a · Extend the x-axis</button><button class="btn" id="by" disabled>1b · Extend the y-axis</button><button class="btn alt" id="bo" disabled>2 · Label the origin</button><button class="btn alt" id="bq" disabled>4 · Label the quadrants</button><button class="btn alt" id="bg0">Start over</button></div>
+   <div class="msg" id="gMsg"></div></div>
+  <div class="side"><h3>QUESTIONS</h3>
+   <div class="q"><b class="n">1a.</b>What do you know about the number line that makes up the x-axis?<div class="row" data-q="g1" data-yes="Yes. It is a number line: negative numbers continue to the left of 0."><button class="opt" data-ok="1">Negatives go to the left of 0</button><button class="opt" data-why="On a horizontal number line, which side of 0 holds the negative numbers?">Negatives go to the right of 0</button></div><div class="fb"></div></div>
+   <div class="q"><b class="n">3.</b>How many regions are created when the coordinate plane is extended to all rational numbers? <input class="ans sm" id="nReg"> <button class="btn alt" id="nRegC">Check</button><div class="fb" id="nRegF"></div></div>
+   <div class="q">The regions on the coordinate plane are called <b>quadrants</b>. They are numbered with Roman numerals from one to four (I, II, III, IV) starting in the upper right-hand quadrant and moving counterclockwise.</div>
+   <p class="foot">The coordinate plane is often called the Cartesian coordinate plane, named for René Descartes. ELL: an intersection is a place where two things meet; there is only one intersection of the axes, the origin.</p></div>
+ </div>
+</section>
+
+<section class="panel" id="a1" hidden>
+ <div class="acthead"><div class="n">ACTIVITY<b>4.1</b></div><div class="t">Human Coordinate Plane</div></div>
+ <div class="rules">Your teacher is going to direct students to stand at certain locations on the human coordinate plane. <b>1.</b> For each student, plot and label the point where the student is standing. Then record the coordinates of that point in the table. <span class="hint">Click a student’s letter to send them out.</span></div>
+ <div class="grid">
+  <div><div class="stage"><svg id="hsv" viewBox="0 0 900 600"></svg></div>
+   <div class="ctrls"><span class="mode" id="hmode"><button aria-pressed="true" data-m="dir">Teacher directs (Q1)</button><button aria-pressed="false" data-m="cond">Students choose (Q4)</button></span><button class="btn alt" id="hClear">Clear the plane</button></div>
+   <div class="msg" id="hMsg"></div>
+   <div class="q"><b class="n">2.</b>Where did each student always start? How did each student know which direction to go first?<div class="row" data-q="h2" data-yes="Yes. Every student starts at the origin and walks the x-coordinate first: left or right. Then the y-coordinate: up or down."><button class="opt" data-ok="1">At the origin; left or right first (x)</button><button class="opt" data-why="Watch the walker: which way does she move first?">At the origin; up or down first (y)</button><button class="opt" data-why="Watch where every walk begins.">Wherever they were standing</button></div><div class="fb"></div></div>
+   <div class="q"><b class="n">3.</b>What do you notice about the coordinates of the points that are in the same quadrant?<div class="row" data-q="h3" data-yes="Yes. Points in the same quadrant have the same signs on their x- and y-coordinates."><button class="opt" data-ok="1">They have the same signs</button><button class="opt" data-why="Compare B (2, 3) and L (5, 5). Same numbers? Same signs?">They have the same numbers</button></div><div class="fb"></div></div>
+  </div>
+  <div class="side" id="sideDir"><h3>QUESTION 1 · LOCATIONS</h3>
+   <table class="loc" id="locT"></table><div class="fb" id="locF"></div></div>
+  <div class="side" id="sideCond" hidden><h3>QUESTION 4 · CONDITIONS</h3>
+   <p class="hint" style="margin:2px 0 6px;font-size:13px">Pick a condition, then click a point on the plane that meets it.</p>
+   <table class="loc" id="condT"></table>
+   <h3>QUESTION 5 · WHAT IS SIMILAR?</h3><div class="region" id="regT"></div><div class="row"><button class="btn alt" id="regC">Check</button></div><div class="fb" id="regF"></div></div>
+ </div>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const sv=(n,a,p)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',n);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+const tx=(p,x,y,t,o)=>{const e=sv('text',Object.assign({x,y,'text-anchor':'middle','font-size':15,'font-weight':700,fill:'#13213C'},o||{}),p);e.textContent=t;return e};
+const anim=(ms,f,done)=>{const t0=performance.now();const st=t=>{const k=Math.min(1,(t-t0)/ms),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;f(e);k<1?requestAnimationFrame(st):done&&done()};requestAnimationFrame(st)};
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const say=(id,t,c)=>{$(id).innerHTML=t?`<span class="${c||'hint'}">${t}</span>`:''};
+const frac=(n,d)=>`<span class="fr"><span>${n}</span><span>${d}</span></span>`;
+const near=(a,b)=>Math.abs(a-b)<1e-6;
+function num(v){v=String(v).trim().replace(/[$,\s]/g,'').replace('−','-');if(/^-?\d+\/\d+$/.test(v)){const[a,b]=v.split('/').map(Number);return b?a/b:NaN}return v===''?NaN:Number(v)}
+function tabs(){const bs=[...document.querySelectorAll('nav button')];bs.forEach(b=>b.onclick=()=>{bs.forEach(x=>x.setAttribute('aria-selected',x===b));bs.forEach(x=>$(x.dataset.p).hidden=x!==b);window.scrollTo(0,0)})}
+function opts(){document.querySelectorAll('[data-q]').forEach(r=>r.querySelectorAll('.opt').forEach(o=>o.onclick=()=>{r.querySelectorAll('.opt').forEach(x=>x.classList.remove('right','wrong'));o.classList.add(o.dataset.ok?'right':'wrong');const fb=r.parentElement.querySelector('.fb');if(fb)fb.innerHTML=o.dataset.ok?`<span class="ok">${r.dataset.yes||'Yes.'}</span>`:`<span class="no">${o.dataset.why||r.dataset.no||'Not quite. Look again.'}</span>`}))}
+function checkIn(inp,want,tol){const v=num(inp.value),ok=!isNaN(v)&&Math.abs(v-want)<=(tol??1e-6);inp.style.borderColor=ok?'#0B7A4B':'#B42318';inp.style.background=ok?'#F1FAF4':'#FFF6F5';return ok}
+
+tabs(); opts();
+// ---------- Getting Started ----------
+let GS;
+function gsReset(){ GS={x:0,y:0,o:false,q:0}; $('by').disabled=true; $('bo').disabled=true; $('bq').disabled=true; $('bx').disabled=false; say('gMsg','Here is the coordinate plane you have been using. What is missing?'); drawGS(); }
+const gx=v=>450+v*24, gy=v=>300-v*24;
+function drawGS(){ const s=$('gsv'); s.innerHTML=''; const xl=-10*GS.x, yl=-10*GS.y;
+ for(let i=xl;i<=10;i++) sv('line',{x1:gx(i),y1:gy(yl),x2:gx(i),y2:gy(10),stroke:'#DCE3EC'},s); for(let j=yl;j<=10;j++) sv('line',{x1:gx(xl),y1:gy(j),x2:gx(10),y2:gy(j),stroke:'#DCE3EC'},s);
+ sv('line',{x1:gx(xl)-(GS.x?14:0),y1:gy(0),x2:gx(10)+14,y2:gy(0),stroke:'#13213C','stroke-width':2.5},s); sv('line',{x1:gx(0),y1:gy(yl)+(GS.y?14:0),x2:gx(0),y2:gy(10)-14,stroke:'#13213C','stroke-width':2.5},s);
+ for(let i=xl;i<=10;i++) if(i) tx(s,gx(i),gy(0)+18,i<0?'−'+(-i):i,{'font-size':12,'font-weight':i<0?800:500,fill:i<0?'#B42318':'#13213C'});
+ for(let j=yl;j<=10;j++) if(j) tx(s,gx(0)-8,gy(j)+4,j<0?'−'+(-j):j,{'font-size':12,'font-weight':j<0?800:500,fill:j<0?'#B42318':'#13213C','text-anchor':'end'});
+ tx(s,gx(10)+22,gy(0)+5,'x',{'font-size':17,'font-style':'italic'}); tx(s,gx(0),gy(10)-20,'y',{'font-size':17,'font-style':'italic'});
+ if(GS.x) tx(s,gx(-5),gy(0)-10,'x-axis',{fill:'#0E7A70'}); if(GS.y) tx(s,gx(0)+40,gy(-9),'y-axis',{fill:'#0E7A70'});
+ if(GS.o){ sv('circle',{cx:gx(0),cy:gy(0),r:6,fill:'#E8574F'},s); tx(s,gx(0)+12,gy(0)-12,'origin (0, 0)',{fill:'#B42318','text-anchor':'start'}); }
+ const Q=[['I',5,5],['II',-5,5],['III',-5,-5],['IV',5,-5]]; for(let k=0;k<GS.q;k++) tx(s,gx(Q[k][1]),gy(Q[k][2])+8,'Quadrant '+Q[k][0],{'font-size':24,'font-family':'Archivo Black',fill:'#0E7A70','fill-opacity':.85});
+ s.onclick=e=>{ const r=s.getBoundingClientRect(), x=((e.clientX-r.left)/r.width*900-450)/24, y=(300-(e.clientY-r.top)/r.height*600)/24;
+  if(GS.mode==='o'){ if(Math.hypot(x,y)<0.8){ GS.o=true; GS.mode=null; drawGS(); say('gMsg','The point where the x-axis and y-axis intersect is the origin, (0, 0).','ok'); $('bq').disabled=false; } else say('gMsg','Click where the two axes intersect.','no'); }
+  else if(GS.mode==='q' && GS.q<4){ const want=[[1,1],[-1,1],[-1,-1],[1,-1]][GS.q]; if(Math.sign(x)===want[0]&&Math.sign(y)===want[1]&&Math.abs(x)>.3&&Math.abs(y)>.3){ GS.q++; drawGS(); say('gMsg',GS.q<4?`Now click Quadrant ${['I','II','III','IV'][GS.q]}.`:'All four quadrants labeled: I, II, III, IV, counterclockwise from the upper right.','ok'); }
+   else say('gMsg','Start in the upper right-hand quadrant and move counterclockwise.','no'); } }; }
+$('bx').onclick=()=>{ $('bx').disabled=true; GS.x=1; drawGS(); $('by').disabled=false; say('gMsg','The x-axis is a horizontal number line, so the negative numbers continue to the left of 0.','ok'); };
+$('by').onclick=()=>{ $('by').disabled=true; GS.y=1; drawGS(); $('bo').disabled=false; say('gMsg','The y-axis is a vertical number line, so the negative numbers continue below 0. You have created the entire coordinate plane.','ok'); };
+$('bo').onclick=()=>{ GS.mode='o'; say('gMsg','2. Click the point where the axes intersect.'); };
+$('bq').onclick=()=>{ GS.mode='q'; say('gMsg','4. Click Quadrant I.'); };
+$('bg0').onclick=gsReset; $('nRegC').onclick=()=>{ $('nRegF').innerHTML=checkIn($('nReg'),4)?'<span class="ok">4 regions: the axes divide the plane into four quadrants.</span>':'<span class="no">Count the regions the two axes create.</span>'; };
+gsReset();
+
+// ---------- 4.1 Human Coordinate Plane ----------
+const PTS={A:[0,0],B:[2,3],C:[4,0],D:[-1,-3],E:[3,-1],F:[4,-5],G:[-5,3],H:[0,-2],I:[-3,-4],J:[0,-4],K:[-3,0],L:[5,5],M:[-4,1],N:[1,5]};
+const U=40, hx=v=>450+v*U, hy=v=>300-v*U; let W={x:0,y:0,face:1}, busy=false, plotted={}, mode='dir', cond=null, condPts={};
+function walkerSVG(){ return `<g id="walker"><g id="wflip"><g id="wbody">
+  <g class="leg legA"><path d="M-6 52 L-9 84" stroke="#9AA3AE" stroke-width="9" stroke-linecap="round"/><path d="M-15 86 L-2 86" stroke="#2B2F36" stroke-width="7" stroke-linecap="round"/></g>
+  <g class="leg legB"><path d="M5 52 L8 84" stroke="#B6BEC8" stroke-width="9" stroke-linecap="round"/><path d="M1 86 L14 86" stroke="#2B2F36" stroke-width="7" stroke-linecap="round"/></g>
+  <g class="armB" style="transform-origin:0 18px"><path d="M-2 18 L-8 44" stroke="#C9CED6" stroke-width="6" stroke-linecap="round"/></g>
+  <rect x="-12" y="12" width="24" height="42" rx="8" fill="#D9DDE3" stroke="#6B7480" stroke-width="1.5"/>
+  <g class="armA" style="transform-origin:0 18px"><path d="M2 18 L8 44" stroke="#C9CED6" stroke-width="6" stroke-linecap="round"/><circle cx="8.5" cy="46" r="3.2" fill="#E9C9A8"/></g>
+  <circle cx="0" cy="0" r="11" fill="#EED3B5" stroke="#6B7480" stroke-width="1.3"/>
+  <path d="M-11 -2 Q-10 -14 2 -12 Q11 -11 11 -3 L7 -5 Q0 -9 -6 -6 Z" fill="#4A4F57"/><circle cx="5.5" cy="-1" r="1.4" fill="#2B2F36"/></g></g></g>`; }
+function drawH(){ const s=$('hsv'); s.innerHTML='';
+ for(let i=-7;i<=7;i++){ sv('line',{x1:hx(i),y1:hy(-7),x2:hx(i),y2:hy(7),stroke:'#DCE3EC'},s); sv('line',{x1:hx(-7),y1:hy(i),x2:hx(7),y2:hy(i),stroke:'#DCE3EC'},s); }
+ sv('line',{x1:hx(-7),y1:hy(0),x2:hx(7)+10,y2:hy(0),stroke:'#13213C','stroke-width':2.5},s); sv('line',{x1:hx(0),y1:hy(-7),x2:hx(0),y2:hy(7)-10,stroke:'#13213C','stroke-width':2.5},s);
+ for(let i=-6;i<=6;i+=2) if(i){ tx(s,hx(i),hy(0)+18,i<0?'−'+(-i):i,{'font-size':13,'font-weight':500}); tx(s,hx(0)-8,hy(i)+4,i<0?'−'+(-i):i,{'font-size':13,'font-weight':500,'text-anchor':'end'}); }
+ tx(s,hx(7)+20,hy(0)+5,'x',{'font-style':'italic','font-size':17}); tx(s,hx(0)+14,hy(6.7),'y',{'font-style':'italic','font-size':17});
+ ['I','II','III','IV'].forEach((q,k)=>tx(s,hx([6,-6,-6,6][k]),hy([6.4,6.4,-6.6,-6.6][k]),q,{'font-family':'Archivo Black','font-size':16,fill:'#9AA3AE'}));
+ const pts=mode==='dir'?plotted:condPts; Object.entries(pts).forEach(([k,[x,y]])=>{ sv('circle',{cx:hx(x),cy:hy(y),r:7,fill:'#E8574F'},s); tx(s,hx(x)+12,hy(y)-10,k,{'text-anchor':'start','font-size':16,fill:'#B42318'}); });
+ sv('g',{id:'trail'},s); s.insertAdjacentHTML('beforeend',walkerSVG()); place(); }
+function place(){ const w=$('walker'); if(!w) return; w.style.transform=`translate(${hx(W.x)}px,${hy(W.y)-65}px) scale(.75)`; $('wflip').setAttribute('transform',`scale(${W.face},1)`); }
+async function walkTo(x,y){ busy=true; const w=$('walker'); W={x:0,y:0,face:1}; place(); await sleep(250); w.classList.add('walking'); const tr=$('trail');
+ const leg=(x1,y1,x2,y2,c)=>sv('line',{x1:hx(x1),y1:hy(y1),x2:hx(x2),y2:hy(y2),stroke:c,'stroke-width':4,'stroke-linecap':'round','stroke-dasharray':'2 8'},tr);
+ if(x){ W.face=Math.sign(x); place(); for(let i=0;i<Math.abs(x);i++){ W.x+=Math.sign(x); place(); await sleep(340);} leg(0,0,x,0,'#C58B00'); }
+ if(y){ for(let i=0;i<Math.abs(y);i++){ W.y+=Math.sign(y); place(); await sleep(340);} leg(x,0,x,y,'#0E7A70'); }
+ w.classList.remove('walking'); busy=false; }
+function locTable(){ $('locT').innerHTML='<tr><th>Student</th><th>Location</th><th>Student</th><th>Location</th></tr>'+[0,1,2,3,4,5,6].map(r=>{ const a=Object.keys(PTS)[r], b=Object.keys(PTS)[r+7];
+  return `<tr><td data-k="${a}">${a}</td><td><input data-in="${a}" placeholder="( , )"></td><td data-k="${b}">${b}</td><td><input data-in="${b}" placeholder="( , )"></td></tr>`; }).join('');
+ document.querySelectorAll('#locT td[data-k]').forEach(td=>td.onclick=async()=>{ if(busy) return; const k=td.dataset.k, [x,y]=PTS[k];
+  document.querySelectorAll('#locT td').forEach(t=>t.parentElement.classList.remove('cur')); td.parentElement.classList.add('cur'); delete plotted[k]; drawH();
+  say('hMsg',`Student ${k}, take your place.`); await walkTo(x,y); plotted[k]=[x,y]; drawH(); W={x,y,face:x<0?-1:1}; place(); say('hMsg',`Student ${k} is standing here. Record the coordinates in the table.`); });
+ document.querySelectorAll('[data-in]').forEach(inp=>inp.onchange=()=>{ const m=inp.value.replace(/[−–]/g,'-').match(/^\s*\(?\s*(-?\d+)\s*,\s*(-?\d+)\s*\)?\s*$/), [x,y]=PTS[inp.dataset.in], ok=m&&+m[1]===x&&+m[2]===y;
+  inp.style.borderColor=ok?'#0B7A4B':'#B42318'; inp.style.background=ok?'#F1FAF4':'#FFF6F5'; if(ok) inp.value=`(${x<0?'−'+(-x):x}, ${y<0?'−'+(-y):y})`;
+  const n=document.querySelectorAll('[data-in]').length, g=[...document.querySelectorAll('[data-in]')].filter(i=>i.style.borderColor==='rgb(11, 122, 75)').length;
+  $('locF').innerHTML= ok?`<span class="ok">${g} of ${n} recorded.</span>`:`<span class="no">Write (x, y): the x-coordinate is the left/right walk, then the y-coordinate is the up/down walk.</span>`; }); }
+const CONDS=[['A','Anywhere',()=>true],['B','Negative x-coordinate',(x,y)=>x<0],['C','Negative y-coordinate',(x,y)=>y<0],['D','On an axis',(x,y)=>x===0||y===0],['E','In QII',(x,y)=>x<0&&y>0],['F','In QIII',(x,y)=>x<0&&y<0]];
+function condTable(){ $('condT').innerHTML='<tr><th>Student</th><th>Condition</th><th>Location</th></tr>'+CONDS.map(c=>`<tr data-c="${c[0]}" class="${cond===c[0]?'cur':''}"><td>${c[0]}</td><td style="text-align:left">${c[1]}</td><td>${condPts[c[0]]?'('+condPts[c[0]].map(v=>v<0?'−'+(-v):v).join(', ')+')':''}</td></tr>`).join('');
+ document.querySelectorAll('#condT tr[data-c]').forEach(tr=>tr.onclick=()=>{ cond=tr.dataset.c; condTable(); say('hMsg',`Student ${cond}: ${CONDS.find(c=>c[0]===cond)[1]}. Click a point that meets this condition.`); }); }
+$('hsv').addEventListener('click',async e=>{ if(mode!=='cond'||busy||!cond) return; const F=v=>v<0?'−'+(-v):v; const s=$('hsv'), r=s.getBoundingClientRect(), x=Math.round(((e.clientX-r.left)/r.width*900-450)/U), y=Math.round((300-(e.clientY-r.top)/r.height*600)/U);
+ if(Math.abs(x)>6||Math.abs(y)>6) return; const c=CONDS.find(c=>c[0]===cond); if(!c[2](x,y)) return say('hMsg',`(${F(x)}, ${F(y)}) does not meet the condition “${c[1]}.” Try another point.`,'no');
+ delete condPts[cond]; drawH(); await walkTo(x,y); condPts[cond]=[x,y]; drawH(); W={x,y,face:x<0?-1:1}; place(); condTable(); say('hMsg',`Yes: (${F(x)}, ${F(y)}) meets the condition “${c[1]}.” Compare with your classmates’ choices.`,'ok'); });
+const REG=[['QI','(+, +)'],['QII','(−, +)'],['QIII','(−, −)'],['QIV','(+, −)'],['x-axis','(x, 0)'],['y-axis','(0, y)']], CH=['(+, +)','(−, +)','(−, −)','(+, −)','(x, 0)','(0, y)'];
+$('regT').innerHTML=REG.map((r,i)=>`<span>${'abcdef'[i]}. ${r[0]}</span><select class="sel" data-reg="${i}"><option value="">choose</option>${CH.map(c=>`<option>${c}</option>`).join('')}</select>`).join('');
+$('regC').onclick=()=>{ let ok=0; document.querySelectorAll('[data-reg]').forEach(s=>{ const r=s.value===REG[+s.dataset.reg][1]; s.style.borderColor=r?'#0B7A4B':'#B42318'; if(r) ok++; }); $('regF').innerHTML=ok===6?'<span class="ok">Each quadrant has its own pattern of signs. Points on an axis have a 0 coordinate.</span>':`<span class="no">${ok} of 6. Look at the points you plotted in each region.</span>`; };
+document.querySelectorAll('#hmode button').forEach(b=>b.onclick=()=>{ document.querySelectorAll('#hmode button').forEach(x=>x.setAttribute('aria-pressed',x===b)); mode=b.dataset.m; $('sideDir').hidden=mode!=='dir'; $('sideCond').hidden=mode==='dir'; W={x:0,y:0,face:1}; drawH();
+ say('hMsg',mode==='dir'?'Click a student’s letter in the table.':'4. Your teacher selects students to choose locations that meet specific conditions.'); if(mode==='cond') condTable(); });
+$('hClear').onclick=()=>{ if(mode==='dir') plotted={}; else { condPts={}; condTable(); } W={x:0,y:0,face:1}; drawH(); };
+locTable(); drawH(); say('hMsg','Click a student’s letter in the table.');
+</script></body></html>

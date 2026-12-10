@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Every Graph Tells a Story · Interactive · Tier 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,800&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#1A9C8F;--teal-d:#0E7A70;--tl:#E3F3F1;--ink:#1B2433;--mute:#5B6778;--line:#D5DEE8;--navy:#13213C;--gold:#F2B233;--coral:#E8574F;--bg:#F5F8FA}
+*{box-sizing:border-box}body{margin:0;font-family:'DM Sans',Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#fff;border-bottom:4px solid var(--teal);padding:12px 22px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.lnum{background:var(--teal);color:#fff;font-family:'Archivo Black';font-size:30px;width:54px;height:54px;border-radius:10px;display:grid;place-items:center}
+header h1{margin:0;font-size:22px;color:var(--navy)}header p{margin:0;color:var(--mute);font-size:13px}
+.src{margin-left:auto;font-size:12px;color:var(--mute);text-align:right}
+nav{display:flex;gap:6px;padding:12px 22px 0;flex-wrap:wrap}
+nav button{all:unset;cursor:pointer;padding:10px 16px;border-radius:10px 10px 0 0;background:#E6ECF2;font-weight:800;color:var(--mute);font-size:14px}
+nav button[aria-selected=true]{background:#fff;color:var(--teal-d);box-shadow:0 -3px 0 var(--teal) inset}
+nav button:focus-visible{outline:2px solid var(--teal)}
+main{padding:0 22px 26px}
+.panel{background:#fff;border:1.5px solid var(--line);border-radius:0 14px 14px 14px;padding:16px 18px}
+.acthead{display:flex;align-items:stretch;margin-bottom:12px}
+.acthead .n{background:var(--navy);color:#fff;padding:6px 10px;font-size:10px;font-weight:800;letter-spacing:.1em;text-align:center;line-height:1.1}
+.acthead .n b{display:block;font-family:'Archivo Black';font-size:24px;letter-spacing:0;font-weight:400}
+.acthead .t{background:var(--teal);color:#fff;font-weight:800;font-size:19px;padding:8px 16px;display:flex;align-items:center;border-radius:0 10px 10px 0;letter-spacing:.02em}
+.grid{display:grid;grid-template-columns:1fr 330px;gap:16px}@media(max-width:980px){.grid{grid-template-columns:1fr}}
+.rules{background:var(--tl);border-radius:12px;padding:10px 14px;font-size:14.5px;line-height:1.45}
+.rules ol{margin:4px 0 0 18px;padding:0}.rules li{margin:3px 0}
+.stage{position:relative;background:linear-gradient(#FBFDFE,#F2F6F9);border:1.5px solid var(--line);border-radius:14px;overflow:hidden;margin-top:12px}
+.stage svg{display:block;width:100%;height:auto}
+.prob{font-family:'Archivo Black';font-size:30px;color:var(--navy)}
+.ctrls{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+.btn{all:unset;cursor:pointer;background:var(--teal);color:#fff;font-weight:800;padding:10px 14px;border-radius:10px;font-size:14.5px;box-shadow:0 3px 0 var(--teal-d)}
+.btn.alt{background:#fff;color:var(--ink);border:2px solid var(--line);box-shadow:none;padding:8px 12px}
+.btn.gold{background:var(--gold);color:var(--navy);box-shadow:0 3px 0 #C58B00}
+.btn:disabled,.btn[disabled]{opacity:.4;cursor:not-allowed}
+.btn:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+.msg{min-height:26px;margin-top:10px;font-weight:700;font-size:15px}.ok{color:#0B7A4B}.no{color:#B42318}.hint{color:var(--mute)}
+table.q{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}
+table.q th{background:var(--tl);color:var(--teal-d);font-size:12px;padding:7px 6px;border:1.5px solid #BFE0DC}
+table.q td{border:1.5px solid var(--line);padding:7px 6px;text-align:center;height:38px}
+table.q td:first-child{font-weight:800;font-size:16px;cursor:pointer}
+table.q tr.cur td{background:#FFF8E5}
+table.q tr:hover td:first-child{color:var(--teal-d)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{all:unset;cursor:pointer;border:2px solid var(--line);border-radius:10px;padding:6px 10px;font-weight:800;font-size:14.5px;background:#fff}
+.chip.cur{border-color:var(--teal);background:var(--tl)}.chip.done{border-color:#9ED7B4;background:#F1FAF4}
+.chip:focus-visible{outline:2px solid var(--teal)}
+.side h3{margin:12px 0 4px;font-size:13px;letter-spacing:.08em;color:var(--mute)}
+.mode{display:inline-flex;border:2px solid var(--line);border-radius:10px;overflow:hidden}
+.mode button{all:unset;cursor:pointer;padding:6px 10px;font-weight:800;font-size:13px;color:var(--mute)}
+.mode button[aria-pressed=true]{background:var(--navy);color:#fff}
+.wex{border:2px solid var(--teal);border-radius:4px;padding:0;margin-top:4px}
+.wex .lab{display:inline-block;background:var(--teal);color:#fff;font-weight:800;font-size:12px;letter-spacing:.06em;padding:3px 10px}
+.wex .body{padding:10px 14px}
+.cap{font-size:15px;line-height:1.45;min-height:44px}
+input.ans{width:80px;font-size:20px;padding:6px 8px;border:2px solid var(--line);border-radius:8px;font-family:inherit;font-weight:700}
+.foot{margin-top:14px;font-size:12px;color:var(--mute)}
+#walker{transition:transform .5s linear}
+.leg{transform-origin:50% 4px}
+.walking .legA{animation:swingA .5s linear infinite}.walking .legB{animation:swingB .5s linear infinite}
+.walking .armA{animation:swingB .5s linear infinite}.walking .armB{animation:swingA .5s linear infinite}
+@keyframes swingA{0%,100%{transform:rotate(16deg)}50%{transform:rotate(-16deg)}}
+@keyframes swingB{0%,100%{transform:rotate(-16deg)}50%{transform:rotate(16deg)}}
+@media (prefers-reduced-motion:reduce){#walker{transition:none}.walking .legA,.walking .legB,.walking .armA,.walking .armB{animation:none}}
+
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-size:.78em;line-height:1;margin:0 2px}
+.fr span:first-child{border-bottom:2px solid currentColor;padding:0 3px 1px}.fr span:last-child{padding-top:1px}
+.q{border-top:1px solid #EEF2F6;padding:8px 0;font-size:14.5px;line-height:1.45}.q b.n{color:var(--teal-d);margin-right:4px}
+.q .row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:6px}
+.opt{border:2px solid var(--line);background:#fff;border-radius:9px;padding:5px 10px;font:700 14px 'DM Sans';cursor:pointer;color:var(--ink)}
+.opt.right{border-color:#9ED7B4;background:#F1FAF4;color:#0B7A4B}.opt.wrong{border-color:#F3B4AE;background:#FFF6F5}
+.fb{font-size:13.5px;font-weight:700;margin-top:4px}
+.tbl{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}.tbl td,.tbl th{border:1px solid #E3E8EF;padding:5px 7px;text-align:center}.tbl th{background:var(--tl);color:var(--teal-d)}
+input.sm{width:70px;font-size:15px;padding:4px 6px}
+select.sel{font:700 14px 'DM Sans';padding:5px 6px;border:2px solid var(--line);border-radius:8px;background:#fff}
+.sec{font-weight:800;color:var(--navy);margin:16px 0 2px;font-size:17px}
+.cardgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:8px}
+.card{border:2px dashed #B9C4D0;border-radius:10px;background:#fff;padding:6px;cursor:pointer;text-align:center;min-height:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800}
+.card.sel{border:2.5px solid var(--teal);background:var(--tl)}.card.done{border:2px solid #9ED7B4;background:#F4FBF7;cursor:default}.card.bad{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+
+.gcards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}@media(max-width:900px){.gcards{grid-template-columns:repeat(2,1fr)}}
+.gcard{border:2px dashed #B9C4D0;border-radius:10px;background:#fff;padding:4px 6px;cursor:pointer;position:relative}
+.gcard .L{position:absolute;top:4px;left:8px;font-family:'Archivo Black';color:var(--teal-d)}
+.gcard.sel{border:2.5px solid var(--teal);background:var(--tl)}.gcard.done{border:2px solid #9ED7B4;cursor:default}.gcard.bad{animation:shake .35s}
+.gcard .ttl{font-weight:800;font-size:13px;text-align:center;color:var(--navy);min-height:18px}
+.scards{display:flex;flex-direction:column;gap:6px}
+.scard{border:2px solid var(--line);border-radius:10px;padding:7px 10px;background:#fff;cursor:pointer;font-size:13.5px;line-height:1.35}
+.scard b{display:block;color:var(--navy);font-size:14.5px}.scard.sel{border-color:var(--teal);background:var(--tl)}.scard.done{border-color:#9ED7B4;background:#F4FBF7;cursor:default;opacity:.75}
+.ineq{display:inline-flex;gap:4px;align-items:center;font-family:'Archivo Black';font-size:20px;color:var(--navy)}
+.dc{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:3px 0}.dc b{width:22px;font-family:'Archivo Black';color:var(--teal-d)}
+.sent{font-size:16px;line-height:2.1}
+</style></head><body>
+<header><div class="lnum">1</div><div><h1>Every Graph Tells a Story · Independent and Dependent Variables</h1><p>Interactive whole-group lesson · Activities 1.1 and 1.2</p></div>
+<div class="src">Adapted from Carnegie Learning, Grade 6 Accelerated<br>Module 4 · Topic 4 · Lesson 1 · Beat the Simulator Mission 2B<br><a href="../" style="color:var(--teal-d);font-weight:800">← All Tier 1 lessons</a></div></header>
+<nav role="tablist"><button role="tab" aria-selected="true" data-p="a1">Activity 1.1 · Match and Analyze</button><button role="tab" aria-selected="false" data-p="a2">Activity 1.2 · Quantities That Change</button></nav>
+<main>
+<section class="panel" id="a1">
+ <div class="acthead"><div class="n">ACTIVITY<b>1.1</b></div><div class="t">Match and Analyze</div></div>
+ <div class="rules">In this activity, you will match a specific graph to a real-world problem situation. <b>1.</b> Match each graph with the appropriate scenario. Then label the axes with appropriate quantities and units. Even though only certain points make sense in the situation, you can draw a line to represent the shape of discrete data.</div>
+ <div class="grid" style="margin-top:10px">
+  <div><div class="gcards" id="gcards"></div><div class="msg" id="mMsg"></div></div>
+  <div class="side"><h3>SCENARIOS</h3><div class="scards" id="scards"></div>
+   <div class="q"><b class="n">2.</b>How did you determine which graph matched which scenario?</div></div>
+ </div>
+ <div id="after" hidden>
+  <div class="rules" style="margin-top:14px">A <b>discrete graph</b> is a graph of isolated points. Often, the coordinates of those points are counting numbers. A <b>continuous graph</b> is a graph with no breaks in it. Each point on a continuous graph, even those with fractional numbers as coordinates, represents a solution to the graphed scenario.</div>
+  <div class="grid" style="margin-top:6px">
+   <div>
+    <div class="q"><b class="n">3.</b>Which graphs are discrete graphs and which are continuous graphs? How does the scenario inform you?<div id="dcRows"></div><div class="row"><button class="btn alt" id="dcChk">Check</button></div><div class="fb" id="dcFb"></div></div>
+    <div class="q"><b class="n">4.</b>Which graph(s) represent equivalent ratios? How does the scenario inform you?<div class="row" id="eqRow"></div><div class="fb" id="eqFb"></div></div>
+   </div>
+   <div class="side"><h3>LOOK FOR</h3><p class="foot" style="font-size:13px">Graph F gives a unit rate, but it starts at 200, not 0, so it does not display equivalent ratios. Ask: What are the graphical characteristics of equivalent ratios?</p></div>
+  </div>
+  <div class="sec">Analyze a graph</div>
+  <div class="grid">
+   <div><div class="ctrls" id="bigTabs"></div><div class="stage"><svg id="big" viewBox="0 0 900 400"></svg></div><div class="msg" id="readout"></div></div>
+   <div class="side" id="bigQs"></div>
+  </div>
+ </div>
+</section>
+
+<section class="panel" id="a2" hidden>
+ <div class="acthead"><div class="n">ACTIVITY<b>1.2</b></div><div class="t">Quantities That Change</div></div>
+ <div class="rules">When one quantity depends on another in a problem situation, it is said to be the <b>dependent quantity</b>. The quantity that the dependent quantity depends upon is called the <b>independent quantity</b>. The variable that represents the independent quantity is the <b>independent variable</b>, and the variable that represents the dependent quantity is the <b>dependent variable</b>.</div>
+ <div class="grid" style="margin-top:8px">
+  <div>
+   <div class="sec">1. Pool Party</div>
+   <div class="q">a. What two quantities are changing in this situation? <span class="hint">Pick two.</span><div class="row" id="q1a"></div><div class="fb" id="q1aFb"></div></div>
+   <div class="q sent">b. The <select class="sel" id="q1b1"><option value="">choose</option><option>number of cookies for each teammate</option><option>number of teammates who attend</option></select> depends on the <select class="sel" id="q1b2"><option value="">choose</option><option>number of teammates who attend</option><option>number of cookies for each teammate</option></select>. <button class="btn alt" id="q1bChk">Check</button><div class="fb" id="q1bFb"></div></div>
+   <div class="q sent">c. Let <b>n</b> represent the number of teammates attending: <select class="sel" id="q1n"><option value="">choose</option><option>independent variable</option><option>dependent variable</option></select>. Let <b>c</b> represent the number of cookies for each teammate: <select class="sel" id="q1c"><option value="">choose</option><option>independent variable</option><option>dependent variable</option></select>. <button class="btn alt" id="q1cChk">Check</button><div class="fb" id="q1cFb"></div></div>
+   <div class="sec">2. Fish Tank</div>
+   <div class="q">a–b. The two quantities are the amount of time the tank is draining and the amount of water in the tank. Which is the independent quantity?<div class="row" data-q="f1" data-yes="Yes. The amount of water depends on how long the tank has been draining."><button class="opt" data-ok="1">time draining</button><button class="opt" data-why="The water in the tank changes because time passes, not the other way around.">water in the tank</button></div><div class="fb"></div></div>
+   <div class="q">c. The equation <b class="ineq" style="font-size:18px">w = 200 − 10t</b> represents the fish tank scenario. Drag the slider to change <b>t</b>.
+    <div class="row"><input type="range" id="tS" min="0" max="20" step="0.5" value="0" style="width:260px"><span class="ineq" id="tOut" style="font-size:17px"></span></div>
+    <div class="stage" style="margin-top:6px"><svg id="fish" viewBox="0 0 900 300"></svg></div></div>
+   <div class="q">d. What do you notice about which variable is isolated in the equation?<div class="row" data-q="f2" data-yes="Yes. The dependent variable, w, is isolated: w = 200 − 10t."><button class="opt" data-ok="1">the dependent variable, w</button><button class="opt" data-why="t is on the right side with other numbers. Which variable is by itself?">the independent variable, t</button></div><div class="fb"></div></div>
+  </div>
+  <div class="side"><h3>3. THE OTHER FOUR SCENARIOS</h3><div id="q3"></div><div class="row" style="margin-top:6px"><button class="btn alt" id="q3Chk">Check all</button></div><div class="fb" id="q3Fb"></div>
+   <p class="foot" style="font-size:13px">Examine the graphs. Do you see any connection between the independent and dependent variables and the graph? The independent quantity goes on the horizontal axis.</p></div>
+ </div>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const sv=(n,a,p)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',n);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+const tx=(p,x,y,t,o)=>{const e=sv('text',Object.assign({x,y,'text-anchor':'middle','font-size':15,'font-weight':700,fill:'#13213C'},o||{}),p);e.textContent=t;return e};
+const anim=(ms,f,done)=>{const t0=performance.now();const st=t=>{const k=Math.min(1,(t-t0)/ms),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;f(e);k<1?requestAnimationFrame(st):done&&done()};requestAnimationFrame(st)};
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const say=(id,t,c)=>{$(id).innerHTML=t?`<span class="${c||'hint'}">${t}</span>`:''};
+const frac=(n,d)=>`<span class="fr"><span>${n}</span><span>${d}</span></span>`;
+const near=(a,b)=>Math.abs(a-b)<1e-6;
+function num(v){v=String(v).trim().replace(/[$,\s]/g,'').replace('−','-');if(/^-?\d+\/\d+$/.test(v)){const[a,b]=v.split('/').map(Number);return b?a/b:NaN}return v===''?NaN:Number(v)}
+function tabs(){const bs=[...document.querySelectorAll('nav button')];bs.forEach(b=>b.onclick=()=>{bs.forEach(x=>x.setAttribute('aria-selected',x===b));bs.forEach(x=>$(x.dataset.p).hidden=x!==b);window.scrollTo(0,0)})}
+function opts(){document.querySelectorAll('[data-q]').forEach(r=>r.querySelectorAll('.opt').forEach(o=>o.onclick=()=>{r.querySelectorAll('.opt').forEach(x=>x.classList.remove('right','wrong'));o.classList.add(o.dataset.ok?'right':'wrong');const fb=r.parentElement.querySelector('.fb');if(fb)fb.innerHTML=o.dataset.ok?`<span class="ok">${r.dataset.yes||'Yes.'}</span>`:`<span class="no">${o.dataset.why||r.dataset.no||'Not quite. Look again.'}</span>`}))}
+function checkIn(inp,want,tol){const v=num(inp.value),ok=!isNaN(v)&&Math.abs(v-want)<=(tol??1e-6);inp.style.borderColor=ok?'#0B7A4B':'#B42318';inp.style.background=ok?'#F1FAF4':'#FFF6F5';return ok}
+
+tabs(); opts();
+const G={
+ A:{sc:'Toy Rocket',txt:'You launch a toy rocket into the air from the ground and observe its height through its entire flight. How many feet high was the rocket at a specific time after launch?',xl:'Time Since Launch (seconds)',yl:'Height of the Rocket (feet)',yls:'Height (feet)',xm:20,xs:2,ym:300,ys:30,kind:'c',f:t=>t<=16?4*t*(16-t):null,dom:[0,16],disc:false,xv:'t'},
+ B:{sc:'Pool Party',txt:'You have cookies for your team pool party, but you don’t know how many of your teammates will show up. How many cookies will each teammate receive if everyone receives the same number of cookies?',xl:'Number of Teammates Who Attend the Pool Party',yl:'Number of Cookies for Each Teammate',xls:'Teammates Who Attend',yls:'Cookies for Each Teammate',xm:20,xs:2,ym:20,ys:2,kind:'d',pts:[2,3,4,6,8,12].map(n=>[n,24/n]),disc:true},
+ C:{sc:'T-shirt Sales',txt:'You buy T-shirts to sell for your school. There is a $25 design charge plus the cost per T-shirt. What is the total cost for different numbers of T-shirts?',xl:'Number of T-shirts',yl:'Total Cost (dollars)',xm:20,xs:2,ym:200,ys:20,kind:'d',pts:[2,4,6,8,10,12,14,16].map(n=>[n,25+6.25*n]),disc:true,xv:'n'},
+ D:{sc:'Rainy Day',txt:'When you left home, the rain was falling at a steady rate. Then, it stopped raining for a few hours before a sudden downpour. Finally, it stopped raining. How many inches of rain had fallen at different points of the day?',xl:'Time Since I Left Home (hours)',yl:'Amount of Rain (inches)',xm:20,xs:2,ym:5,ys:0.5,kind:'c',f:t=>t<=4?0.375*t:t<=8?1.5:t<=11?1.5+(t-8):4.5,dom:[0,20],disc:false,xv:'t'},
+ E:{sc:'DVD and Game Rentals',txt:'The video kiosk charges $2.00 for DVD and game rentals. How many DVDs and games can you rent for different amounts of money?',xl:'Number of Rentals',yl:'Total Cost (dollars)',xm:12,xs:1,ym:24,ys:2,kind:'d',pts:[1,2,3,4,5,6,7,8,9,10].map(n=>[n,2*n]),disc:true},
+ F:{sc:'Fish Tank',txt:'You are draining a 200-gallon fish tank at a rate of 10 gallons per minute. How much water remains in the tank at a specific time?',xl:'Time Draining (minutes)',yl:'Amount of Water in Tank (gallons)',yls:'Water in Tank (gallons)',xm:20,xs:2,ym:200,ys:20,kind:'c',f:t=>200-10*t,dom:[0,20],disc:false}};
+const L=Object.keys(G); const SORDER=['B','F','D','A','E','C'], GORDER=['A','B','C','D','E','F'];
+function plot(svg,g,o){ // o: {W,H,pad,labels,big}
+ const {W,H}=o, pl=o.labels?78:14, pr=14, pt=14, pb=o.labels?56:14; const X=x=>pl+x/g.xm*(W-pl-pr), Y=y=>H-pb-y/g.ym*(H-pt-pb);
+ const nx=Math.round(g.xm/g.xs), ny=Math.round(g.ym/g.ys);
+ for(let i=0;i<=nx;i++) for(let k=0;k<(o.big?2:1);k++){ const v=(i+k/2)*g.xs; if(v>g.xm) continue; sv('line',{x1:X(v),y1:Y(0),x2:X(v),y2:Y(g.ym),stroke:'#DCE3EC','stroke-width':k?0.6:1},svg); }
+ for(let j=0;j<=ny;j++) sv('line',{x1:X(0),y1:Y(j*g.ys),x2:X(g.xm),y2:Y(j*g.ys),stroke:'#DCE3EC'},svg);
+ sv('line',{x1:X(0),y1:Y(0),x2:X(g.xm)+6,y2:Y(0),stroke:'#13213C','stroke-width':2},svg); sv('line',{x1:X(0),y1:Y(0),x2:X(0),y2:Y(g.ym)-6,stroke:'#13213C','stroke-width':2},svg);
+ if(o.labels){ const fs=o.big?13:10; for(let i=0;i<=nx;i+=(nx>12?2:1)) tx(svg,X(i*g.xs),Y(0)+16,+(i*g.xs).toFixed(2),{'font-size':fs,'font-weight':500});
+  for(let j=0;j<=ny;j+=(ny>12?2:1)) tx(svg,X(0)-6,Y(j*g.ys)+4,+(j*g.ys).toFixed(2),{'font-size':fs,'font-weight':500,'text-anchor':'end'});
+  tx(svg,(X(0)+X(g.xm))/2,H-8,o.big?g.xl:(g.xls||g.xl),{'font-size':o.big?15:10.5,fill:'#0E7A70'}); const t=tx(svg,14,(Y(0)+Y(g.ym))/2,o.big?g.yl:(g.yls||g.yl),{'font-size':o.big?15:10.5,fill:'#0E7A70',transform:`rotate(-90 14 ${(Y(0)+Y(g.ym))/2})`}); t.setAttribute('dy',o.big?4:6); }
+ if(g.kind==='c'){ let d=''; const [a,b]=g.dom; for(let i=0;i<=200;i++){ const t=a+(b-a)*i/200, y=g.f(t); if(y==null) continue; d+=(d?'L':'M')+X(t)+' '+Y(y); } sv('path',{d,fill:'none',stroke:'#13213C','stroke-width':o.big?3:2},svg); }
+ else g.pts.forEach(([x,y])=>sv('circle',{cx:X(x),cy:Y(y),r:o.big?5:3,fill:'#13213C'},svg));
+ return {X,Y,pl,pb,W,H}; }
+let selS=null, done={};
+function cards(){ $('gcards').innerHTML=GORDER.map(k=>`<div class="gcard ${done[k]?'done':''}" data-g="${k}"><span class="L">${k}</span><div class="ttl">${done[k]?G[k].sc:''}</div><svg viewBox="0 0 280 200"></svg></div>`).join('');
+ document.querySelectorAll('.gcard').forEach(c=>{ const k=c.dataset.g; plot(c.querySelector('svg'),G[k],{W:280,H:200,labels:!!done[k]}); c.onclick=()=>matchG(k,c); });
+ $('scards').innerHTML=SORDER.map(k=>`<div class="scard ${done[k]?'done':''} ${selS===k?'sel':''}" data-s="${k}"><b>${G[k].sc}${done[k]?' · Graph '+k:''}</b>${G[k].txt}</div>`).join('');
+ document.querySelectorAll('.scard').forEach(c=>c.onclick=()=>{ if(done[c.dataset.s]) return; selS=c.dataset.s; cards(); say('mMsg',`Which graph tells the ${G[selS].sc} story? Click it.`); }); }
+function matchG(k,c){ if(done[k]) return; if(!selS) return say('mMsg','Click a scenario first.','no');
+ if(k===selS){ done[k]=1; selS=null; cards(); const n=Object.keys(done).length;
+  say('mMsg',n===6?'All six matched. The axes are labeled with the quantities and units. Scroll down for Questions 3 through 7.':`Graph ${k} is ${G[k].sc}. Horizontal axis: ${G[k].xl}. Vertical axis: ${G[k].yl}.`,'ok'); if(n===6){ $('after').hidden=false; } }
+ else { c.classList.add('bad'); setTimeout(()=>c.classList.remove('bad'),400); say('mMsg',`Not Graph ${k}. Does the amount go up or down? Does it change at a constant rate? Can you have part of a ${selS==='B'?'teammate':selS==='C'?'T-shirt':selS==='E'?'rental':'unit'}?`,'no'); } }
+cards();
+// Q3, Q4
+$('dcRows').innerHTML=GORDER.map(k=>`<div class="dc"><b>${k}</b><span style="width:150px;font-size:13px">${G[k].sc}</span><select class="sel" data-dc="${k}"><option value="">choose</option><option value="d">discrete</option><option value="c">continuous</option></select></div>`).join('');
+$('dcChk').onclick=()=>{ let ok=0; document.querySelectorAll('[data-dc]').forEach(s=>{ const r=(s.value==='d')===G[s.dataset.dc].disc&&s.value; s.style.borderColor=r?'#0B7A4B':'#B42318'; if(r) ok++; });
+ $('dcFb').innerHTML= ok===6?'<span class="ok">Discrete: B, C, E. The independent quantity is counted (teammates, T-shirts, rentals). Continuous: A, D, F. The independent quantity is time, and time can be any rational number.</span>':`<span class="no">${ok} of 6. Ask: can the horizontal quantity be a fraction, like 2½?</span>`; };
+$('eqRow').innerHTML=GORDER.map(k=>`<button class="opt" data-eq="${k}">Graph ${k}</button>`).join('');
+document.querySelectorAll('[data-eq]').forEach(b=>b.onclick=()=>{ const k=b.dataset.eq; b.classList.remove('right','wrong'); b.classList.add(k==='E'?'right':'wrong');
+ $('eqFb').innerHTML= k==='E'?'<span class="ok">Graph E. The scenario states a unit rate, $2.00 per rental, and starts at (0, 0). Multiply the number of rentals by the unit rate to get the total cost.</span>': k==='F'?'<span class="no">Graph F has a unit rate, but it starts at 200, not 0. Equivalent ratios form a straight line through the origin.</span>':'<span class="no">Do the points lie on a straight line through the origin?</span>'; });
+// Big graph analysis Q5-7
+const BQ={D:{n:5,qs:`<div class="q"><b class="n">5.</b>Consider the graph in the Rainy Day scenario. Point to the graph to read the amount of rain at any time.</div>
+ <div class="q">a. How does the graph show that the rain fell faster later in the day than at the beginning of the day?<div class="row" data-q="r5" data-yes="Yes. The downpour segment rises 1 inch per hour; the first part rises only 0.375 inch per hour."><button class="opt" data-ok="1">The later segment is steeper</button><button class="opt" data-why="Higher on the graph means more total rain, not faster rain. Compare the steepness.">The later segment is higher</button><button class="opt" data-why="Longer segments mean more time, not faster rain.">The later segment is longer</button></div><div class="fb"></div></div>
+ <div class="q">b. Write an inequality statement in terms of the time, t, to represent when the rain stopped for the day.${ineq('r')}</div>`,ans:['>',11]},
+ A:{n:6,qs:`<div class="q"><b class="n">6.</b>Consider the graph in the Toy Rocket scenario. The rocket reaches a maximum height of 256 feet.</div>
+ <div class="q">a. Describe the shape of the graph.<div class="row" data-q="r6" data-yes="Yes. It is not a straight line. It curves up, reaches a highest point, and returns to the x-axis: an upside-down U."><button class="opt" data-ok="1">An upside-down U</button><button class="opt" data-why="Look again: it is not made of straight pieces.">Two straight lines</button><button class="opt" data-why="The height goes back down to 0.">A curve that keeps rising</button></div><div class="fb"></div></div>
+ <div class="q">b. Write an inequality statement in terms of the time, t, to represent when the rocket was rising into the air.${ineq('a')}</div>`,ans:['<',8]},
+ C:{n:7,qs:`<div class="q"><b class="n">7.</b>Consider the graph of the T-shirt Sales scenario. Suppose there is a minimum order total of $100 when you are ordering the T-shirts. The dashed line shows $100.</div>
+ <div class="q">Write an inequality statement for the number of T-shirts, n, that must be ordered to meet the minimum order requirement.${ineq('c','n')}</div><p class="foot">There are lots of graphs that are not lines!</p>`,ans:['≥',12]}};
+function ineq(id,v){ return `<div class="row"><span class="ineq">${v||'t'}</span><select class="sel" id="in_${id}"><option>&lt;</option><option>&gt;</option><option>≤</option><option>≥</option></select><input class="ans sm" id="iv_${id}"><button class="btn alt" data-ichk="${id}">Check</button></div><div class="fb" id="if_${id}"></div>`; }
+let bigK='D', geo=null;
+function drawBig(){ const s=$('big'); s.innerHTML=''; const g=G[bigK]; geo=plot(s,g,{W:900,H:400,labels:true,big:true});
+ if(bigK==='C'){ sv('line',{x1:geo.X(0),y1:geo.Y(100),x2:geo.X(20),y2:geo.Y(100),stroke:'#C58B00','stroke-width':2,'stroke-dasharray':'8 6'},s); tx(s,geo.X(20)-30,geo.Y(100)-8,'$100',{fill:'#C58B00'}); }
+ const cur=sv('g',{},s); s.onmousemove=e=>{ const r=s.getBoundingClientRect(), x=(e.clientX-r.left)/r.width*900; let t=(x-geo.pl)/(900-geo.pl-14)*g.xm; if(t<0||t>g.xm) return; cur.innerHTML='';
+  let y; if(g.kind==='c'){ t=Math.round(t*2)/2; y=g.f(t); if(y==null) return; } else { const p=g.pts.reduce((a,b)=>Math.abs(b[0]-t)<Math.abs(a[0]-t)?b:a); [t,y]=p; }
+  sv('line',{x1:geo.X(t),y1:geo.Y(0),x2:geo.X(t),y2:geo.Y(y),stroke:'#E8574F','stroke-dasharray':'4 4'},cur); sv('circle',{cx:geo.X(t),cy:geo.Y(y),r:7,fill:'#E8574F'},cur);
+  $('readout').innerHTML=`<span class="hint">${g.xl.split(' (')[0]}: <b>${t}</b> · ${g.yl.split(' (')[0]}: <b>${+y.toFixed(2)}</b></span>`; }; }
+function loadBig(k){ bigK=k; document.querySelectorAll('#bigTabs .btn').forEach(b=>b.classList.toggle('gold',b.dataset.k===k)); drawBig(); $('bigQs').innerHTML=BQ[k].qs; opts();
+ document.querySelectorAll('[data-ichk]').forEach(b=>b.onclick=()=>{ const id=b.dataset.ichk, op=$('in_'+id).value, v=num($('iv_'+id).value), [ao,av]=BQ[bigK].ans, ok=op===ao&&v===av;
+  $('if_'+id).innerHTML= ok?`<span class="ok">Yes: ${bigK==='C'?'n':'t'} ${ao} ${av}. ${bigK==='D'?'After 11 hours the graph is flat: no more rain.':bigK==='A'?'The rocket rises until 8 seconds, when it reaches 256 feet.':'25 + 6.25(12) = 100, so at least 12 T-shirts.'}</span>`:`<span class="no">${v===av?'Check the inequality sign. Is the boundary included?':'Find the boundary value on the graph first.'}</span>`; }); }
+$('bigTabs').innerHTML=['D','A','C'].map(k=>`<button class="btn alt" data-k="${k}">Q${BQ[k].n} · ${G[k].sc}</button>`).join('');
+document.querySelectorAll('#bigTabs .btn').forEach(b=>b.onclick=()=>loadBig(b.dataset.k)); loadBig('D');
+
+// ---------- 1.2 ----------
+const Q1A=['number of teammates who attend','number of cookies for each teammate','time the party starts','size of the pool'];
+$('q1a').innerHTML=Q1A.map((t,i)=>`<button class="opt" data-a="${i}">${t}</button>`).join('');
+document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{ b.classList.toggle('right',+b.dataset.a<2&&!b.classList.contains('right')); if(+b.dataset.a>=2){ b.classList.add('wrong'); setTimeout(()=>b.classList.remove('wrong'),700); }
+ const n=document.querySelectorAll('#q1a .right').length; $('q1aFb').innerHTML=n===2?'<span class="ok">The number of teammates and the number of cookies each teammate receives both change.</span>':''; });
+$('q1bChk').onclick=()=>{ const ok=$('q1b1').value.startsWith('number of cookies')&&$('q1b2').value.startsWith('number of teammates'); $('q1bFb').innerHTML=ok?'<span class="ok">Yes. The number of cookies each teammate gets is determined by how many teammates show up.</span>':'<span class="no">Read it aloud. Does the number of teammates change because of the cookies?</span>'; };
+$('q1cChk').onclick=()=>{ const ok=$('q1n').value.startsWith('indep')&&$('q1c').value.startsWith('dep'); $('q1cFb').innerHTML=ok?'<span class="ok">n is the independent variable; c is the dependent variable.</span>':'<span class="no">The dependent variable represents the quantity that depends on the other.</span>'; };
+function fish(){ const t=+$('tS').value, w=200-10*t, s=$('fish'); s.innerHTML=''; const g=G.F, p=plot(s,g,{W:900,H:300,labels:true,big:true});
+ sv('circle',{cx:p.X(t),cy:p.Y(w),r:8,fill:'#E8574F'},s); sv('line',{x1:p.X(t),y1:p.Y(0),x2:p.X(t),y2:p.Y(w),stroke:'#E8574F','stroke-dasharray':'4 4'},s);
+ $('tOut').innerHTML=`t = ${t} → w = 200 − 10(${t}) = ${w}`; }
+$('tS').oninput=fish; fish();
+const Q3=[['Rainy Day','time since I left home','amount of rain'],['Toy Rocket','time since launch','height of the rocket'],['DVD and Game Rentals','number of rentals','total cost'],['T-shirt Sales','number of T-shirts','total cost']];
+$('q3').innerHTML=Q3.map((r,i)=>{ const o=[r[1],r[2]].sort(); return `<div class="q"><b>${'abcd'[i]}. ${r[0]}</b><div class="dc">Independent: <select class="sel" data-q3="${i}" data-w="1"><option value="">choose</option>${o.map(x=>`<option>${x}</option>`).join('')}</select></div><div class="dc">Dependent: <select class="sel" data-q3="${i}" data-w="2"><option value="">choose</option>${o.map(x=>`<option>${x}</option>`).join('')}</select></div></div>`; }).join('');
+$('q3Chk').onclick=()=>{ let ok=0; document.querySelectorAll('[data-q3]').forEach(s=>{ const r=s.value===Q3[+s.dataset.q3][+s.dataset.w]; s.style.borderColor=r?'#0B7A4B':'#B42318'; if(r) ok++; });
+ $('q3Fb').innerHTML=ok===8?'<span class="ok">All correct. In every graph, the independent quantity is on the horizontal axis and the dependent quantity is on the vertical axis.</span>':`<span class="no">${ok} of 8. Ask: which quantity depends on, or is determined by, the other?</span>`; };
+</script></body></html>

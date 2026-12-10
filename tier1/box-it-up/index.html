@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Box It Up · Interactive · Tier 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,800&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#1A9C8F;--teal-d:#0E7A70;--tl:#E3F3F1;--ink:#1B2433;--mute:#5B6778;--line:#D5DEE8;--navy:#13213C;--gold:#F2B233;--coral:#E8574F;--bg:#F5F8FA}
+*{box-sizing:border-box}body{margin:0;font-family:'DM Sans',Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#fff;border-bottom:4px solid var(--teal);padding:12px 22px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.lnum{background:var(--teal);color:#fff;font-family:'Archivo Black';font-size:30px;width:54px;height:54px;border-radius:10px;display:grid;place-items:center}
+header h1{margin:0;font-size:22px;color:var(--navy)}header p{margin:0;color:var(--mute);font-size:13px}
+.src{margin-left:auto;font-size:12px;color:var(--mute);text-align:right}
+nav{display:flex;gap:6px;padding:12px 22px 0;flex-wrap:wrap}
+nav button{all:unset;cursor:pointer;padding:10px 16px;border-radius:10px 10px 0 0;background:#E6ECF2;font-weight:800;color:var(--mute);font-size:14px}
+nav button[aria-selected=true]{background:#fff;color:var(--teal-d);box-shadow:0 -3px 0 var(--teal) inset}
+nav button:focus-visible{outline:2px solid var(--teal)}
+main{padding:0 22px 26px}
+.panel{background:#fff;border:1.5px solid var(--line);border-radius:0 14px 14px 14px;padding:16px 18px}
+.acthead{display:flex;align-items:stretch;margin-bottom:12px}
+.acthead .n{background:var(--navy);color:#fff;padding:6px 10px;font-size:10px;font-weight:800;letter-spacing:.1em;text-align:center;line-height:1.1}
+.acthead .n b{display:block;font-family:'Archivo Black';font-size:24px;letter-spacing:0;font-weight:400}
+.acthead .t{background:var(--teal);color:#fff;font-weight:800;font-size:19px;padding:8px 16px;display:flex;align-items:center;border-radius:0 10px 10px 0;letter-spacing:.02em}
+.grid{display:grid;grid-template-columns:1fr 330px;gap:16px}@media(max-width:980px){.grid{grid-template-columns:1fr}}
+.rules{background:var(--tl);border-radius:12px;padding:10px 14px;font-size:14.5px;line-height:1.45}
+.rules ol{margin:4px 0 0 18px;padding:0}.rules li{margin:3px 0}
+.stage{position:relative;background:linear-gradient(#FBFDFE,#F2F6F9);border:1.5px solid var(--line);border-radius:14px;overflow:hidden;margin-top:12px}
+.stage svg{display:block;width:100%;height:auto}
+.prob{font-family:'Archivo Black';font-size:30px;color:var(--navy)}
+.ctrls{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+.btn{all:unset;cursor:pointer;background:var(--teal);color:#fff;font-weight:800;padding:10px 14px;border-radius:10px;font-size:14.5px;box-shadow:0 3px 0 var(--teal-d)}
+.btn.alt{background:#fff;color:var(--ink);border:2px solid var(--line);box-shadow:none;padding:8px 12px}
+.btn.gold{background:var(--gold);color:var(--navy);box-shadow:0 3px 0 #C58B00}
+.btn:disabled,.btn[disabled]{opacity:.4;cursor:not-allowed}
+.btn:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+.msg{min-height:26px;margin-top:10px;font-weight:700;font-size:15px}.ok{color:#0B7A4B}.no{color:#B42318}.hint{color:var(--mute)}
+table.q{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}
+table.q th{background:var(--tl);color:var(--teal-d);font-size:12px;padding:7px 6px;border:1.5px solid #BFE0DC}
+table.q td{border:1.5px solid var(--line);padding:7px 6px;text-align:center;height:38px}
+table.q td:first-child{font-weight:800;font-size:16px;cursor:pointer}
+table.q tr.cur td{background:#FFF8E5}
+table.q tr:hover td:first-child{color:var(--teal-d)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{all:unset;cursor:pointer;border:2px solid var(--line);border-radius:10px;padding:6px 10px;font-weight:800;font-size:14.5px;background:#fff}
+.chip.cur{border-color:var(--teal);background:var(--tl)}.chip.done{border-color:#9ED7B4;background:#F1FAF4}
+.chip:focus-visible{outline:2px solid var(--teal)}
+.side h3{margin:12px 0 4px;font-size:13px;letter-spacing:.08em;color:var(--mute)}
+.mode{display:inline-flex;border:2px solid var(--line);border-radius:10px;overflow:hidden}
+.mode button{all:unset;cursor:pointer;padding:6px 10px;font-weight:800;font-size:13px;color:var(--mute)}
+.mode button[aria-pressed=true]{background:var(--navy);color:#fff}
+.wex{border:2px solid var(--teal);border-radius:4px;padding:0;margin-top:4px}
+.wex .lab{display:inline-block;background:var(--teal);color:#fff;font-weight:800;font-size:12px;letter-spacing:.06em;padding:3px 10px}
+.wex .body{padding:10px 14px}
+.cap{font-size:15px;line-height:1.45;min-height:44px}
+input.ans{width:80px;font-size:20px;padding:6px 8px;border:2px solid var(--line);border-radius:8px;font-family:inherit;font-weight:700}
+.foot{margin-top:14px;font-size:12px;color:var(--mute)}
+#walker{transition:transform .5s linear}
+.leg{transform-origin:50% 4px}
+.walking .legA{animation:swingA .5s linear infinite}.walking .legB{animation:swingB .5s linear infinite}
+.walking .armA{animation:swingB .5s linear infinite}.walking .armB{animation:swingA .5s linear infinite}
+@keyframes swingA{0%,100%{transform:rotate(16deg)}50%{transform:rotate(-16deg)}}
+@keyframes swingB{0%,100%{transform:rotate(-16deg)}50%{transform:rotate(16deg)}}
+@media (prefers-reduced-motion:reduce){#walker{transition:none}.walking .legA,.walking .legB,.walking .armA,.walking .armB{animation:none}}
+
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-size:.78em;line-height:1;margin:0 2px}
+.fr span:first-child{border-bottom:2px solid currentColor;padding:0 3px 1px}.fr span:last-child{padding-top:1px}
+.q{border-top:1px solid #EEF2F6;padding:8px 0;font-size:14.5px;line-height:1.45}.q b.n{color:var(--teal-d);margin-right:4px}
+.q .row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:6px}
+.opt{border:2px solid var(--line);background:#fff;border-radius:9px;padding:5px 10px;font:700 14px 'DM Sans';cursor:pointer;color:var(--ink)}
+.opt.right{border-color:#9ED7B4;background:#F1FAF4;color:#0B7A4B}.opt.wrong{border-color:#F3B4AE;background:#FFF6F5}
+.fb{font-size:13.5px;font-weight:700;margin-top:4px}
+.tbl{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}.tbl td,.tbl th{border:1px solid #E3E8EF;padding:5px 7px;text-align:center}.tbl th{background:var(--tl);color:var(--teal-d)}
+input.sm{width:70px;font-size:15px;padding:4px 6px}
+select.sel{font:700 14px 'DM Sans';padding:5px 6px;border:2px solid var(--line);border-radius:8px;background:#fff}
+.sec{font-weight:800;color:var(--navy);margin:16px 0 2px;font-size:17px}
+.cardgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:8px}
+.card{border:2px dashed #B9C4D0;border-radius:10px;background:#fff;padding:6px;cursor:pointer;text-align:center;min-height:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800}
+.card.sel{border:2.5px solid var(--teal);background:var(--tl)}.card.done{border:2px solid #9ED7B4;background:#F4FBF7;cursor:default}.card.bad{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+
+.row5{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:6px}.row5 label{font-size:12px;font-weight:800;color:var(--mute);text-align:center}.row5 input{width:100%}
+.pline{position:relative;height:150px;margin-top:10px;background:linear-gradient(#FBFDFE,#F2F6F9);border:1.5px solid var(--line);border-radius:14px}
+.coin{position:absolute;top:44px;width:40px;height:40px;margin-left:-20px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#F0B98A,#C26B35 70%,#8E4A22);color:#fff;font:800 11px 'DM Sans';display:grid;place-items:center;box-shadow:0 2px 0 #6D3818;transition:left .9s cubic-bezier(.5,0,.3,1),top .5s,transform .3s}
+.coin.hi{outline:4px solid var(--gold);transform:scale(1.15)}.coin.q{outline:4px solid var(--teal)}.coin.mx{outline:4px solid #E8574F}
+.mark{position:absolute;top:96px;transform:translateX(-50%);font:800 12px 'DM Sans';color:var(--navy);text-align:center;white-space:nowrap}
+.mark:before{content:'';display:block;width:2px;height:10px;background:currentColor;margin:0 auto 2px}
+.divider{position:absolute;top:30px;height:70px;width:0;border-left:3px dashed var(--teal)}
+.dset{font-family:'Archivo Black';font-size:17px;color:var(--navy);letter-spacing:.02em}
+</style></head><body>
+<header><div class="lnum">2</div><div><h1>Box It Up · Displaying the Five-Number Summary</h1><p>Interactive whole-group lesson · Getting Started, Activities 2.1 and 2.2</p></div>
+<div class="src">Adapted from Carnegie Learning, Grade 6 Accelerated<br>Module 6 · Topic 2 · Lesson 2 · Beat the Simulator Mission 4A<br><a href="../" style="color:var(--teal-d);font-weight:800">← All Tier 1 lessons</a></div></header>
+<nav role="tablist"><button role="tab" aria-selected="true" data-p="gs">Getting Started · Human Box Plot</button><button role="tab" aria-selected="false" data-p="a1">Activity 2.1 · The 5-Number Summary</button><button role="tab" aria-selected="false" data-p="a2">Activity 2.2 · Box-and-Whisker Plots</button></nav>
+<main>
+<section class="panel" id="gs">
+ <div class="acthead"><div class="n">GETTING<b>GS</b></div><div class="t">Human Box Plot</div></div>
+ <div class="rules">Each student has a penny and an index card with the date imprinted on the penny. On your teacher’s signal, line up with your index card from oldest date to the most recent date. As a class, discuss how to determine the measures.</div>
+ <div class="q"><b class="n">1.</b>Consider the data from the class and predict the shape of the data set. Do you think it will be skewed right, skewed left, or symmetrical? Any clusters or gaps?<div class="row" data-q="p1" data-yes="Good prediction. Most pennies in circulation are recent, with a few old ones stretching to the left: skewed left."><button class="opt" data-ok="1">Skewed left</button><button class="opt" data-why="That is a prediction; keep it in mind. Most pennies are new, with a few old ones. Which way does the tail stretch?">Skewed right</button><button class="opt" data-why="That is a prediction; keep it in mind and test it after the class lines up.">Symmetrical</button></div><div class="fb"></div></div>
+ <div class="pline" id="line0"></div>
+ <div class="ctrls"><button class="btn" id="g1">Line up: oldest to newest</button><button class="btn alt" id="g2" disabled>Min and max</button><button class="btn alt" id="g3" disabled>Median</button><button class="btn alt" id="g4" disabled>Lower and upper quartiles</button><button class="btn alt" id="gNew">New class set</button></div>
+ <div class="msg" id="gMsg"></div>
+ <div class="grid"><div>
+  <div class="q"><b class="n">2.</b>Complete the table for your data set.<div class="row5"><label>Minimum<input class="ans sm" data-f="min"></label><label>Lower Quartile (Q1)<input class="ans sm" data-f="q1"></label><label>Median<input class="ans sm" data-f="med"></label><label>Upper Quartile (Q3)<input class="ans sm" data-f="q3"></label><label>Maximum<input class="ans sm" data-f="max"></label></div><div class="row"><button class="btn alt" id="gChk">Check</button></div><div class="fb" id="gFb"></div></div></div>
+  <div class="side"><h3>3. DESCRIBE EACH TERM</h3><div id="terms"></div><div class="row"><button class="btn alt" id="tChk">Check</button></div><div class="fb" id="tFb"></div></div></div>
+</section>
+
+<section class="panel" id="a1" hidden>
+ <div class="acthead"><div class="n">ACTIVITY<b>2.1</b></div><div class="t">The 5-Number Summary</div></div>
+ <div class="rules">A <b>measure of variation</b> describes the spread of data values. One measure of variation is the <b>range</b>: the difference between the maximum and minimum values of a data set. <b>Quartiles</b> are the numbers that split data into quarters (or fourths). Since the median is the second quartile, it could be denoted Q2. The other quartiles are Q1 and Q3.</div>
+ <div class="pline" id="line1"></div>
+ <div class="ctrls"><button class="btn" id="qSplit">Divide the pennies into quartiles</button><span class="hint">Click Q1, Q2 or Q3 below to see the data below and above it.</span></div>
+ <div class="grid"><div>
+  <div class="q"><b class="n">2–3.</b>Minimum <input class="ans sm" id="r1"> Maximum <input class="ans sm" id="r2"> Range <input class="ans sm" id="r3"> <button class="btn alt" id="rChk">Check</button><div class="fb" id="rFb"></div></div>
+  <div class="q"><b class="n">5.</b>How many quartiles does it take to divide the data into fourths? <input class="ans sm" id="q5"> <button class="btn alt" id="q5c">Check</button><div class="fb" id="q5f"></div></div>
+  <div class="q"><b class="n">7.</b>For each quartile, what percent of the data is below it and what percent is above it?<div id="pct"></div><div class="fb" id="pctF"></div></div>
+  <div class="q"><b class="n">8–9.</b>What percent of the data is between Q1 and Q3? <input class="ans sm" id="q8">% <button class="btn alt" id="q8c">Check</button><div class="fb" id="q8f"></div></div>
+  <div class="rules" style="margin-top:6px">The <b>interquartile range</b>, abbreviated <b>IQR</b>, is the difference between the third quartile, Q3, and the first quartile, Q1. The IQR indicates the range of the middle 50 percent of the data.</div>
+  <div class="q"><b class="n">11.</b>What is the IQR for the penny data? <input class="ans sm" id="iqr"> <button class="btn alt" id="iqrC">Check</button><div class="fb" id="iqrF"></div></div>
+  <div class="q"><b class="n">10.</b>Is it possible for two data sets to have the same range but different IQRs?<div class="row" data-q="t10" data-yes="Yes. Range uses the minimum and maximum; the IQR uses Q1 and Q3. Look at the two sets below."><button class="opt" data-ok="1">Yes</button><button class="opt" data-why="Look at the two sets below: same minimum and maximum, different middles.">No</button></div><div class="fb"></div><div class="stage"><svg id="t10" viewBox="0 0 900 200"></svg></div></div>
+ </div>
+ <div class="side"><h3>12. FIVE-NUMBER SUMMARY</h3><p class="hint" style="font-size:13px;margin:2px 0">Minimum, Q1, median, Q3, maximum, and the IQR.</p><div id="q12"></div></div></div>
+</section>
+
+<section class="panel" id="a2" hidden>
+ <div class="acthead"><div class="n">ACTIVITY<b>2.2</b></div><div class="t">Box-and-Whisker Plots</div></div>
+ <div class="rules">A <b>box-and-whisker plot</b>, or just <b>box plot</b>, is a graph that displays the five-number summary of a data set.</div>
+ <div class="wex" style="margin-top:10px"><span class="lab">WORKED EXAMPLE · PARTS OF A BOX PLOT</span><div class="body"><svg id="parts" viewBox="0 0 900 190" style="width:100%"></svg></div></div>
+ <div class="q"><b class="n">1.</b>What does the “box” in the box plot represent? What do the “whiskers” represent?<div class="row" data-q="b1" data-yes="Yes. The box is the middle 50% of the data. Each whisker is 25% of the data: the bottom 25% and the top 25%."><button class="opt" data-ok="1">Box: middle 50%. Each whisker: 25%</button><button class="opt" data-why="The box goes from Q1 to Q3. What percent of the data is between Q1 and Q3?">Box: 25%. Each whisker: 50%</button></div><div class="fb"></div></div>
+ <div class="grid" style="margin-top:6px">
+  <div><div class="sec">2. Number of Points Scored on a Math Test</div><div class="stage"><svg id="test" viewBox="0 0 900 380"></svg></div></div>
+  <div class="side"><div class="q">a. Identify the values.<div class="row5" style="grid-template-columns:repeat(3,1fr)"><label>minimum<input class="ans sm" data-t="15"></label><label>Q1<input class="ans sm" data-t="40"></label><label>median<input class="ans sm" data-t="56"></label><label>Q3<input class="ans sm" data-t="70"></label><label>maximum<input class="ans sm" data-t="90"></label><label>range<input class="ans sm" data-t="75"></label></div>
+    b. IQR <input class="ans sm" data-t="30"> <button class="btn alt" id="tChk2">Check</button><div class="fb" id="tFb2"></div></div>
+   <div class="q">c. How many students took the math test?<div class="row" data-q="b2c" data-yes="Right. A box plot shows how the scores are spread out, not how many scores there are."><button class="opt">5</button><button class="opt">90</button><button class="opt" data-ok="1">Cannot be determined</button></div><div class="fb"></div></div>
+   <div class="q">d. Karyn says the median should be at 50, because it is in the middle of the number line. Do you agree?<div class="row" data-q="b2d" data-yes="Right. The median is the middle of the data values, not the middle of the number line."><button class="opt" data-why="The number line could start at 0 or end at 100. Would the median move?">Agree</button><button class="opt" data-ok="1">Disagree</button></div><div class="fb"></div></div>
+   <div class="q">e. Jamal claims more students scored between 15 and 40 than between 70 and 90, because the lower whisker is longer. Do you agree?<div class="row" data-q="b2e" data-yes="Right. Each whisker represents 25% of the scores, so the same number of students are in each."><button class="opt" data-why="What percent of the data does each whisker represent?">Agree</button><button class="opt" data-ok="1">Disagree</button></div><div class="fb"></div></div>
+   <div class="q"><b class="n">3.</b>How would you describe the distribution?<div class="row" data-q="b3" data-yes="Yes. The spread from the bottom whisker to the median is about the same as from the median to the top."><button class="opt" data-ok="1">Symmetric</button><button class="opt" data-why="Compare 15 to 56 with 56 to 90.">Skewed right</button><button class="opt" data-why="Compare 15 to 56 with 56 to 90.">Skewed left</button></div><div class="fb"></div></div></div>
+ </div>
+ <div class="sec">4–5. Building a Box Plot of the penny data</div>
+ <div class="hint">Label the number line. Place dots above the minimum and maximum values. Place vertical lines above the median and quartile values. Draw the box. Draw whiskers to connect the box to the minimum and maximum values. Name the box plot.</div>
+ <div class="stage"><svg id="build" viewBox="0 0 900 220"></svg></div>
+ <div class="ctrls"><span class="msg" id="bMsg" style="margin:0"></span><button class="btn alt" id="bBox" disabled>Draw the box</button><button class="btn alt" id="bWh" disabled>Draw the whiskers</button><button class="btn alt" id="bReset">Start over</button></div>
+ <div class="q"><b class="n">5b.</b>How do the lengths of the whiskers compare? <span class="hint">Each whisker still holds 25% of the pennies, even when one is longer.</span></div>
+ <div class="q"><b class="n">6.</b>How many pennies were below Q1? Above Q3? <span id="q6"></span></div>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const sv=(n,a,p)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',n);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+const tx=(p,x,y,t,o)=>{const e=sv('text',Object.assign({x,y,'text-anchor':'middle','font-size':15,'font-weight':700,fill:'#13213C'},o||{}),p);e.textContent=t;return e};
+const anim=(ms,f,done)=>{const t0=performance.now();const st=t=>{const k=Math.min(1,(t-t0)/ms),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;f(e);k<1?requestAnimationFrame(st):done&&done()};requestAnimationFrame(st)};
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const say=(id,t,c)=>{$(id).innerHTML=t?`<span class="${c||'hint'}">${t}</span>`:''};
+const frac=(n,d)=>`<span class="fr"><span>${n}</span><span>${d}</span></span>`;
+const near=(a,b)=>Math.abs(a-b)<1e-6;
+function num(v){v=String(v).trim().replace(/[$,\s]/g,'').replace('−','-');if(/^-?\d+\/\d+$/.test(v)){const[a,b]=v.split('/').map(Number);return b?a/b:NaN}return v===''?NaN:Number(v)}
+function tabs(){const bs=[...document.querySelectorAll('nav button')];bs.forEach(b=>b.onclick=()=>{bs.forEach(x=>x.setAttribute('aria-selected',x===b));bs.forEach(x=>$(x.dataset.p).hidden=x!==b);window.scrollTo(0,0)})}
+function opts(){document.querySelectorAll('[data-q]').forEach(r=>r.querySelectorAll('.opt').forEach(o=>o.onclick=()=>{r.querySelectorAll('.opt').forEach(x=>x.classList.remove('right','wrong'));o.classList.add(o.dataset.ok?'right':'wrong');const fb=r.parentElement.querySelector('.fb');if(fb)fb.innerHTML=o.dataset.ok?`<span class="ok">${r.dataset.yes||'Yes.'}</span>`:`<span class="no">${o.dataset.why||r.dataset.no||'Not quite. Look again.'}</span>`}))}
+function checkIn(inp,want,tol){const v=num(inp.value),ok=!isNaN(v)&&Math.abs(v-want)<=(tol??1e-6);inp.style.borderColor=ok?'#0B7A4B':'#B42318';inp.style.background=ok?'#F1FAF4':'#FFF6F5';return ok}
+
+tabs(); opts();
+const DEF=[2005,1999,2012,1968,2016,1989,2009,2001,1977,2013,2003,2008,1994,2017,1982,2011,2006,1985,2015];
+let D=[...DEF], sorted=false;
+const med=a=>{const n=a.length,m=n>>1;return n%2?a[m]:(a[m-1]+a[m])/2};
+function five(a){ a=[...a].sort((x,y)=>x-y); const n=a.length,h=n>>1; return {min:a[0],q1:med(a.slice(0,h)),med:med(a),q3:med(a.slice(n-h)),max:a[n-1]}; }
+function coins(id,opt){ const el=$(id), n=D.length; opt=opt||{};
+ if(!el.children.length||el.dataset.n!=n){ el.innerHTML=D.map((y,i)=>`<div class="coin" data-i="${i}">${y}</div>`).join(''); el.dataset.n=n; }
+ const order=opt.sorted?D.map((y,i)=>[y,i]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(p=>p[1]):D.map((_,i)=>i);
+ order.forEach((idx,pos)=>{ const c=el.querySelector(`[data-i="${idx}"]`); c.style.left=`${(pos+0.5)/n*100}%`; c.className='coin'; c.style.opacity=1; });
+ el.querySelectorAll('.mark,.divider').forEach(m=>m.remove()); return {el,order}; }
+function qpos(){ const n=D.length,h=n>>1, q1=h%2?(h>>1):h/2-0.5; return {q1, med:n%2?h:h-0.5, q3:n-h+q1}; }
+function markAt(el,n,pos,text,color){ const m=document.createElement('div'); m.className='mark'; m.style.left=`${(pos+0.5)/n*100}%`; m.style.color=color||'#13213C'; m.innerHTML=text; el.appendChild(m); }
+function highlight(el,order,positions,cls){ positions.forEach(p=>el.querySelector(`[data-i="${order[p]}"]`).classList.add(cls)); }
+// Getting Started
+let gStep=0;
+function gReset(){ sorted=false; gStep=0; coins('line0'); ['g2','g3','g4'].forEach(b=>$(b).disabled=true); say('gMsg',`${D.length} pennies, in the order the students arrived.`); document.querySelectorAll('[data-f]').forEach(i=>{i.value='';i.style.cssText=''}); $('gFb').innerHTML=''; }
+function gDraw(){ const {el,order}=coins('line0',{sorted:true}), n=D.length, h=n>>1, F=five(D);
+ if(gStep>=1){ highlight(el,order,[0,n-1],'mx'); markAt(el,n,0,`minimum<br>${F.min}`,'#B42318'); markAt(el,n,n-1,`maximum<br>${F.max}`,'#B42318'); }
+ if(gStep>=2){ if(n%2){ highlight(el,order,[h],'hi'); markAt(el,n,h,`median<br>${F.med}`,'#8A6100'); } else { highlight(el,order,[h-1,h],'hi'); markAt(el,n,h-.5,`median<br>${F.med}`,'#8A6100'); } }
+ if(gStep>=3){ const qp=k=>{ const s=k?n-h:0; return h%2?[s+(h>>1)]:[s+(h>>1)-1,s+(h>>1)]; }; [0,1].forEach(k=>{ const p=qp(k); highlight(el,order,p,'q'); markAt(el,n,p.length>1?(p[0]+p[1])/2:p[0],`${k?'Q3':'Q1'}<br>${k?F.q3:F.q1}`,'#0E7A70'); }); } }
+$('g1').onclick=()=>{ sorted=true; gDraw(); $('g2').disabled=false; say('gMsg','Lined up from the oldest date to the most recent date. Where are the oldest pennies? Where do most pennies cluster?'); };
+$('g2').onclick=()=>{ gStep=Math.max(gStep,1); gDraw(); $('g3').disabled=false; say('gMsg','The minimum is the least value. The maximum is the greatest value.','ok'); };
+$('g3').onclick=()=>{ gStep=Math.max(gStep,2); gDraw(); $('g4').disabled=false; say('gMsg',D.length%2?'The median is the middle value: the same number of pennies on each side.':'With an even number of pennies, the median is the mean of the two middle values.','ok'); };
+$('g4').onclick=()=>{ gStep=3; gDraw(); say('gMsg',`The median splits the data into two halves${D.length%2?' (the median itself belongs to neither half)':''}. Q1 is the median of the lower half. Q3 is the median of the upper half.`,'ok'); };
+$('gNew').onclick=()=>{ const n=17+Math.floor(Math.random()*6); D=Array.from({length:n},()=>2024-Math.floor(Math.pow(Math.random(),2.2)*58)); $('line0').innerHTML=''; $('line1').innerHTML=''; gReset(); a1Reset(); buildReset(); };
+$('gChk').onclick=()=>{ const F=five(D); let ok=0; document.querySelectorAll('[data-f]').forEach(i=>{ if(checkIn(i,F[i.dataset.f])) ok++; }); $('gFb').innerHTML=ok===5?'<span class="ok">All five values are correct. Together they are the five-number summary.</span>':`<span class="no">${ok} of 5. Use the buttons above to find each measure.</span>`; };
+const TERMS=[['minimum','the least value in the data set'],['lower quartile (Q1)','the median of the lower half of the data'],['median','the middle value when the data are in order'],['upper quartile (Q3)','the median of the upper half of the data'],['maximum','the greatest value in the data set']], TD=[...TERMS].map(t=>t[1]).sort();
+$('terms').innerHTML=TERMS.map((t,i)=>`<div class="q" style="padding:4px 0"><b>${'abcde'[i]}. ${t[0]}</b><br><select class="sel" data-t3="${i}" style="width:100%"><option value="">choose</option>${TD.map(d=>`<option>${d}</option>`).join('')}</select></div>`).join('');
+$('tChk').onclick=()=>{ let ok=0; document.querySelectorAll('[data-t3]').forEach(s=>{ const r=s.value===TERMS[+s.dataset.t3][1]; s.style.borderColor=r?'#0B7A4B':'#B42318'; if(r) ok++; }); $('tFb').innerHTML=ok===5?'<span class="ok">All five described.</span>':`<span class="no">${ok} of 5.</span>`; };
+gReset();
+// 2.1
+let split=false;
+function a1Draw(sel){ const {el,order}=coins('line1',{sorted:true}), n=D.length, F=five(D); if(!split) return; const Q=qpos();
+ [['q1','Q1',F.q1],['med','Q2',F.med],['q3','Q3',F.q3]].forEach(([k,lab,v])=>{ const d=document.createElement('div'); d.className='divider'; d.style.left=`${(Q[k]+0.5)/n*100}%`; el.appendChild(d); markAt(el,n,Q[k],`${lab}<br>${v}`,'#0E7A70'); });
+ if(sel){ order.forEach((idx,p)=>el.querySelector(`[data-i="${idx}"]`).style.opacity=p<Q[sel]?1:.3); } }
+function a1Reset(){ split=false; $('line1').innerHTML=''; coins('line1',{sorted:true}); }
+$('qSplit').onclick=()=>{ split=true; a1Draw(); say('pctF',''); };
+$('rChk').onclick=()=>{ const F=five(D); const a=checkIn($('r1'),F.min), b=checkIn($('r2'),F.max), c=checkIn($('r3'),F.max-F.min); $('rFb').innerHTML=a&&b&&c?`<span class="ok">The range is ${F.max} − ${F.min}, or ${F.max-F.min} years.</span>`:'<span class="no">Range = maximum − minimum.</span>'; };
+$('q5c').onclick=()=>{ $('q5f').innerHTML=checkIn($('q5'),3)?'<span class="ok">Three quartiles (Q1, Q2, Q3) divide the data into four parts.</span>':'<span class="no">Count the dividers between the four groups.</span>'; };
+$('pct').innerHTML=['Q1','Q2','Q3'].map((q,i)=>`<div class="dc" style="display:flex;gap:6px;align-items:center;margin:4px 0"><b style="width:30px">${q}</b> below <select class="sel" data-pb="${i}"><option></option><option>25</option><option>50</option><option>75</option></select>% above <select class="sel" data-pa="${i}"><option></option><option>25</option><option>50</option><option>75</option></select>% <button class="btn alt" data-pc="${i}" style="padding:4px 8px">Check</button></div>`).join('');
+document.querySelectorAll('[data-pc]').forEach(b=>b.onclick=()=>{ const i=+b.dataset.pc, want=[25,50,75][i], ok=+document.querySelector(`[data-pb="${i}"]`).value===want&&+document.querySelector(`[data-pa="${i}"]`).value===100-want;
+ if(!split){ split=true; } a1Draw(['q1','med','q3'][i]); $('pctF').innerHTML=ok?`<span class="ok">${want} percent of the data is below ${['Q1','Q2','Q3'][i]}, and ${100-want} percent is above it. The bright pennies are below.</span>`:'<span class="no">Count the groups of pennies below and above that quartile. Each group is a quarter.</span>'; });
+$('q8c').onclick=()=>{ $('q8f').innerHTML=checkIn($('q8'),50)?'<span class="ok">50 percent: the middle 50 percent excludes the lowest 25 percent and the highest 25 percent.</span>':'<span class="no">Two of the four groups are between Q1 and Q3.</span>'; };
+$('iqrC').onclick=()=>{ const F=five(D); $('iqrF').innerHTML=checkIn($('iqr'),F.q3-F.q1)?`<span class="ok">IQR = ${F.q3} − ${F.q1} = ${F.q3-F.q1}.</span>`:'<span class="no">IQR = Q3 − Q1. Find Q1 and Q3 on the Getting Started tab.</span>'; };
+(function t10(){ const s=$('t10'), A=[10,24,25,26,27,28,30,50], B=[10,12,14,20,38,44,47,50], X=v=>80+v*15;
+ [[A,'Set A',60],[B,'Set B',150]].forEach(([d,n,y])=>{ sv('line',{x1:X(8),y1:y,x2:X(52),y2:y,stroke:'#13213C','stroke-width':1.5},s); tx(s,30,y+5,n,{'text-anchor':'start'});
+  d.forEach(v=>sv('circle',{cx:X(v),cy:y-10,r:7,fill:'#C26B35'},s)); const F=five(d); sv('rect',{x:X(F.q1),y:y-28,width:X(F.q3)-X(F.q1),height:36,fill:'#1A9C8F','fill-opacity':.15,stroke:'#0E7A70','stroke-width':2},s);
+  tx(s,30,y+24,`range ${F.max-F.min}, IQR ${F.q3-F.q1}`,{'text-anchor':'start',fill:'#0E7A70','font-size':13}); }); })();
+const Q12=[[24,32,16,18,30,20],[200,150,260,180,300,240,280]];
+$('q12').innerHTML=Q12.map((d,k)=>`<div class="q"><b>${'ab'[k]}.</b> <span class="dset">${d.join(', ')}</span><div class="row5" style="grid-template-columns:repeat(3,1fr)">${['min','q1','med','q3','max','iqr'].map(f=>`<label>${{min:'Minimum',q1:'Q1',med:'Median',q3:'Q3',max:'Maximum',iqr:'IQR'}[f]}<input class="ans sm" data-12="${k}" data-f12="${f}"></label>`).join('')}</div><div class="row"><button class="btn alt" data-c12="${k}">Check</button><button class="btn alt" data-s12="${k}">Show the steps</button></div><div class="fb" id="f12_${k}"></div></div>`).join('');
+document.querySelectorAll('[data-c12]').forEach(b=>b.onclick=()=>{ const k=+b.dataset.c12, F=five(Q12[k]); F.iqr=F.q3-F.q1; let ok=0; document.querySelectorAll(`[data-12="${k}"]`).forEach(i=>{ if(checkIn(i,F[i.dataset.f12])) ok++; }); $('f12_'+k).innerHTML=ok===6?'<span class="ok">All six correct.</span>':`<span class="no">${ok} of 6. Order the data first.</span>`; });
+document.querySelectorAll('[data-s12]').forEach(b=>b.onclick=()=>{ const k=+b.dataset.s12, a=[...Q12[k]].sort((x,y)=>x-y), n=a.length, h=n>>1, F=five(a);
+ $('f12_'+k).innerHTML=`<span class="hint">Order: ${a.join(', ')}. Median: ${F.med}${n%2?' (the middle value)':` (mean of ${a[h-1]} and ${a[h]})`}. Lower half: ${a.slice(0,h).join(', ')} → Q1 = ${F.q1}. Upper half: ${a.slice(n-h).join(', ')} → Q3 = ${F.q3}. IQR = ${F.q3} − ${F.q1} = ${F.q3-F.q1}.</span>`; });
+a1Reset();
+// 2.2 worked example and math test
+(function parts(){ const s=$('parts'), X=v=>70+v*7.6, y=80, F={min:5,q1:30,med:50,q3:70,max:95};
+ sv('line',{x1:X(F.min),y1:y,x2:X(F.q1),y2:y,stroke:'#13213C','stroke-width':2.5},s); sv('line',{x1:X(F.q3),y1:y,x2:X(F.max),y2:y,stroke:'#13213C','stroke-width':2.5},s);
+ sv('rect',{x:X(F.q1),y:y-26,width:X(F.q3)-X(F.q1),height:52,fill:'#E3F3F1',stroke:'#13213C','stroke-width':2.5},s); sv('line',{x1:X(F.med),y1:y-26,x2:X(F.med),y2:y+26,stroke:'#13213C','stroke-width':2.5},s);
+ [F.min,F.max].forEach(v=>sv('circle',{cx:X(v),cy:y,r:6,fill:'#13213C'},s));
+ sv('line',{x1:X(0),y1:150,x2:X(100),y2:150,stroke:'#13213C','stroke-width':2},s); for(let v=0;v<=100;v+=10){ sv('line',{x1:X(v),y1:144,x2:X(v),y2:156,stroke:'#13213C'},s); }
+ tx(s,X((F.q1+F.q3)/2),y-36,'box',{fill:'#0E7A70'}); tx(s,X((F.min+F.q1)/2),y-14,'whisker',{fill:'#0E7A70'}); tx(s,X((F.q3+F.max)/2),y-14,'whisker',{fill:'#0E7A70'}); tx(s,X(100),140,'number line',{fill:'#0E7A70','text-anchor':'end','font-size':12});
+ [['minimum value',F.min],['Q1',F.q1],['median',F.med],['Q3',F.q3],['maximum value',F.max]].forEach(([t,v])=>tx(s,X(v),178,t,{'font-size':13,fill:'#B42318'})); })();
+(function test(){ const s=$('test'), Y=v=>350-(v-10)*4, x=450, F=[15,40,56,70,90];
+ sv('line',{x1:330,y1:Y(10),x2:330,y2:Y(90)-10,stroke:'#13213C','stroke-width':2},s); for(let v=10;v<=90;v+=10){ sv('line',{x1:324,y1:Y(v),x2:336,y2:Y(v),stroke:'#13213C'},s); tx(s,316,Y(v)+5,v,{'text-anchor':'end','font-weight':500}); }
+ sv('line',{x1:x,y1:Y(F[0]),x2:x,y2:Y(F[1]),stroke:'#13213C','stroke-width':2.5},s); sv('line',{x1:x,y1:Y(F[3]),x2:x,y2:Y(F[4]),stroke:'#13213C','stroke-width':2.5},s);
+ sv('rect',{x:x-60,y:Y(F[3]),width:120,height:Y(F[1])-Y(F[3]),fill:'#E3F3F1',stroke:'#13213C','stroke-width':2.5},s); sv('line',{x1:x-60,y1:Y(F[2]),x2:x+60,y2:Y(F[2]),stroke:'#13213C','stroke-width':2.5},s);
+ [F[0],F[4]].forEach(v=>sv('circle',{cx:x,cy:Y(v),r:6,fill:'#13213C'},s)); tx(s,640,180,'Box plots can be represented',{fill:'#5B6778','font-weight':500,'font-size':14}); tx(s,640,198,'horizontally and vertically.',{fill:'#5B6778','font-weight':500,'font-size':14}); })();
+$('tChk2').onclick=()=>{ let ok=0; const all=document.querySelectorAll('[data-t]'); all.forEach(i=>{ if(checkIn(i,+i.dataset.t)) ok++; }); $('tFb2').innerHTML=ok===all.length?'<span class="ok">25% of the students scored below 40 and 75% above. The middle 50% of scores had a range of 30 points.</span>':`<span class="no">${ok} of ${all.length}. Read each value from the scale.</span>`; };
+// 2.2 build
+let BS;
+function buildReset(){ BS={placed:{},box:false,wh:false,next:0}; $('bBox').disabled=true; $('bWh').disabled=true; drawBuild(); }
+const SEQ=[['min','minimum'],['max','maximum'],['q1','Q1'],['med','median'],['q3','Q3']];
+function drawBuild(){ const s=$('build'); s.innerHTML=''; const F=five(D), lo=Math.floor(F.min/5)*5-5, hi=Math.ceil(F.max/5)*5+5, X=v=>60+(v-lo)/(hi-lo)*780, y=110;
+ BS.X=X; BS.lo=lo; BS.hi=hi; sv('line',{x1:X(lo),y1:170,x2:X(hi),y2:170,stroke:'#13213C','stroke-width':2},s);
+ for(let v=lo;v<=hi;v++){ sv('line',{x1:X(v),y1:v%5?166:162,x2:X(v),y2:v%5?174:178,stroke:'#13213C','stroke-width':v%5?1:1.5},s); if(v%10===0) tx(s,X(v),198,v,{'font-weight':500,'font-size':13}); }
+ const P=BS.placed; if(P.min!=null) sv('circle',{cx:X(P.min),cy:y,r:7,fill:'#13213C'},s); if(P.max!=null) sv('circle',{cx:X(P.max),cy:y,r:7,fill:'#13213C'},s);
+ ['q1','med','q3'].forEach(k=>{ if(P[k]!=null) sv('line',{x1:X(P[k]),y1:y-30,x2:X(P[k]),y2:y+30,stroke:'#13213C','stroke-width':3},s); });
+ if(BS.box){ sv('rect',{x:X(P.q1),y:y-30,width:X(P.q3)-X(P.q1),height:60,fill:'#1A9C8F','fill-opacity':.15,stroke:'#13213C','stroke-width':3},s); }
+ if(BS.wh){ sv('line',{x1:X(P.min),y1:y,x2:X(P.q1),y2:y,stroke:'#13213C','stroke-width':3},s); sv('line',{x1:X(P.q3),y1:y,x2:X(P.max),y2:y,stroke:'#13213C','stroke-width':3},s); tx(s,450,28,'Penny Dates in Our Class',{'font-size':18,fill:'#0E7A70'});
+  const n=D.length,h=n>>1; $('q6').innerHTML=`<span class="ok">${Math.floor(h/2)} pennies below Q1 and ${Math.floor(h/2)} above Q3: a quarter each, the same as each whisker.</span>`; }
+ Object.entries(P).forEach(([k,v])=>tx(s,X(v),k==='min'||k==='max'?y-16:y-38,`${SEQ.find(q=>q[0]===k)[1]} ${v}`,{'font-size':12,fill:'#B42318'}));
+ sv('rect',{x:0,y:0,width:900,height:220,fill:'transparent'},s).onclick=e=>{ if(BS.next>=5) return; const r=s.getBoundingClientRect(), v=BS.lo+((e.clientX-r.left)/r.width*900-60)/780*(BS.hi-BS.lo), [k,name]=SEQ[BS.next], want=five(D)[k];
+  if(Math.abs(v-want)<=1.2){ BS.placed[k]=want; BS.next++; drawBuild(); } else say('bMsg',`That is about ${Math.round(v)}. The ${name} is ${want}. Click closer to it.`,'no'); };
+ if(BS.next<5) say('bMsg',`Click the number line to place the ${SEQ[BS.next][1]} (${five(D)[SEQ[BS.next][0]]}).`); else if(!BS.box){ $('bBox').disabled=false; say('bMsg','All five values placed. Draw the box.','ok'); } }
+$('bBox').onclick=()=>{ BS.box=true; $('bBox').disabled=true; $('bWh').disabled=false; drawBuild(); say('bMsg','The box is the middle 50% of the pennies, from Q1 to Q3. Now draw the whiskers.','ok'); };
+$('bWh').onclick=()=>{ BS.wh=true; $('bWh').disabled=true; drawBuild(); const F=five(D); say('bMsg',`Done. The left whisker is ${F.q1-F.min} years long and the right is ${F.max-F.q3}: the distribution is ${F.q1-F.min>F.max-F.q3+3?'skewed left':F.max-F.q3>F.q1-F.min+3?'skewed right':'about symmetric'}.`,'ok'); };
+$('bReset').onclick=buildReset; buildReset();
+</script></body></html>

@@ -62,7 +62,21 @@ input.ans{width:80px;font-size:20px;padding:6px 8px;border:2px solid var(--line)
 @keyframes swingB{0%,100%{transform:rotate(-16deg)}50%{transform:rotate(16deg)}}
 @media (prefers-reduced-motion:reduce){#walker{transition:none}.walking .legA,.walking .legB,.walking .armA,.walking .armB{animation:none}}
 
-.ok{color:#0B7A4B}.no{color:#B42318}.hint{color:var(--mute)}.chip.done{border-color:#9ED7B4;background:#F1FAF4}header p{margin:0;color:var(--mute);font-size:13px}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-size:.78em;line-height:1;margin:0 2px}
+.fr span:first-child{border-bottom:2px solid currentColor;padding:0 3px 1px}.fr span:last-child{padding-top:1px}
+.q{border-top:1px solid #EEF2F6;padding:8px 0;font-size:14.5px;line-height:1.45}.q b.n{color:var(--teal-d);margin-right:4px}
+.q .row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:6px}
+.opt{border:2px solid var(--line);background:#fff;border-radius:9px;padding:5px 10px;font:700 14px 'DM Sans';cursor:pointer;color:var(--ink)}
+.opt.right{border-color:#9ED7B4;background:#F1FAF4;color:#0B7A4B}.opt.wrong{border-color:#F3B4AE;background:#FFF6F5}
+.fb{font-size:13.5px;font-weight:700;margin-top:4px}
+.tbl{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}.tbl td,.tbl th{border:1px solid #E3E8EF;padding:5px 7px;text-align:center}.tbl th{background:var(--tl);color:var(--teal-d)}
+input.sm{width:70px;font-size:15px;padding:4px 6px}
+select.sel{font:700 14px 'DM Sans';padding:5px 6px;border:2px solid var(--line);border-radius:8px;background:#fff}
+.sec{font-weight:800;color:var(--navy);margin:16px 0 2px;font-size:17px}
+.cardgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:8px}
+.card{border:2px dashed #B9C4D0;border-radius:10px;background:#fff;padding:6px;cursor:pointer;text-align:center;min-height:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800}
+.card.sel{border:2.5px solid var(--teal);background:var(--tl)}.card.done{border:2px solid #9ED7B4;background:#F4FBF7;cursor:default}.card.bad{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
 
 .fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-size:.78em;line-height:1;margin:0 2px}
 .fr span:first-child{border-bottom:2.5px solid currentColor;padding:0 3px 1px}.fr span:last-child{padding-top:1px}
@@ -74,7 +88,7 @@ input.ans{width:80px;font-size:20px;padding:6px 8px;border:2px solid var(--line)
 .tbl{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}.tbl td,.tbl th{border:1px solid #E3E8EF;padding:5px 7px;text-align:center}.tbl th{background:var(--tl);color:var(--teal-d)}
 </style></head><body>
 <header><div class="lnum">3</div><div><h1>All About That Base… and Height</h1><p>Interactive whole-group lesson · Activities 3.1 and 3.2</p></div>
-<div class="src">Adapted from Carnegie Learning, Grade 6 Accelerated<br>Module 1 · Topic 3 · Lesson 3 · Beat the Simulator Mission 3A</div></header>
+<div class="src">Adapted from Carnegie Learning, Grade 6 Accelerated<br>Module 1 · Topic 3 · Lesson 3 · Beat the Simulator Mission 3A<br><a href="../" style="color:var(--teal-d);font-weight:800">← All Tier 1 lessons</a></div></header>
 <nav role="tablist"><button role="tab" aria-selected="true" data-p="a1">Activity 3.1 · Area of a Parallelogram</button><button role="tab" aria-selected="false" data-p="a2">Activity 3.2 · Area of a Triangle</button></nav>
 <main>
 <section class="panel" id="a1">
