@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Making Punch · Interactive · Tier 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,800&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#1A9C8F;--teal-d:#0E7A70;--tl:#E3F3F1;--ink:#1B2433;--mute:#5B6778;--line:#D5DEE8;--navy:#13213C;--gold:#F2B233;--coral:#E8574F;--bg:#F5F8FA}
+*{box-sizing:border-box}body{margin:0;font-family:'DM Sans',Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#fff;border-bottom:4px solid var(--teal);padding:12px 22px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.lnum{background:var(--teal);color:#fff;font-family:'Archivo Black';font-size:30px;width:54px;height:54px;border-radius:10px;display:grid;place-items:center}
+header h1{margin:0;font-size:22px;color:var(--navy)}header p{margin:0;color:var(--mute);font-size:13px}
+.src{margin-left:auto;font-size:12px;color:var(--mute);text-align:right}
+nav{display:flex;gap:6px;padding:12px 22px 0;flex-wrap:wrap}
+nav button{all:unset;cursor:pointer;padding:10px 16px;border-radius:10px 10px 0 0;background:#E6ECF2;font-weight:800;color:var(--mute);font-size:14px}
+nav button[aria-selected=true]{background:#fff;color:var(--teal-d);box-shadow:0 -3px 0 var(--teal) inset}
+nav button:focus-visible{outline:2px solid var(--teal)}
+main{padding:0 22px 26px}
+.panel{background:#fff;border:1.5px solid var(--line);border-radius:0 14px 14px 14px;padding:16px 18px}
+.acthead{display:flex;align-items:stretch;margin-bottom:12px}
+.acthead .n{background:var(--navy);color:#fff;padding:6px 10px;font-size:10px;font-weight:800;letter-spacing:.1em;text-align:center;line-height:1.1}
+.acthead .n b{display:block;font-family:'Archivo Black';font-size:24px;letter-spacing:0;font-weight:400}
+.acthead .t{background:var(--teal);color:#fff;font-weight:800;font-size:19px;padding:8px 16px;display:flex;align-items:center;border-radius:0 10px 10px 0;letter-spacing:.02em}
+.grid{display:grid;grid-template-columns:1fr 330px;gap:16px}@media(max-width:980px){.grid{grid-template-columns:1fr}}
+.rules{background:var(--tl);border-radius:12px;padding:10px 14px;font-size:14.5px;line-height:1.45}
+.rules ol{margin:4px 0 0 18px;padding:0}.rules li{margin:3px 0}
+.stage{position:relative;background:linear-gradient(#FBFDFE,#F2F6F9);border:1.5px solid var(--line);border-radius:14px;overflow:hidden;margin-top:12px}
+.stage svg{display:block;width:100%;height:auto}
+.prob{font-family:'Archivo Black';font-size:30px;color:var(--navy)}
+.ctrls{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+.btn{all:unset;cursor:pointer;background:var(--teal);color:#fff;font-weight:800;padding:10px 14px;border-radius:10px;font-size:14.5px;box-shadow:0 3px 0 var(--teal-d)}
+.btn.alt{background:#fff;color:var(--ink);border:2px solid var(--line);box-shadow:none;padding:8px 12px}
+.btn.gold{background:var(--gold);color:var(--navy);box-shadow:0 3px 0 #C58B00}
+.btn:disabled,.btn[disabled]{opacity:.4;cursor:not-allowed}
+.btn:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+.msg{min-height:26px;margin-top:10px;font-weight:700;font-size:15px}.ok{color:#0B7A4B}.no{color:#B42318}.hint{color:var(--mute)}
+table.q{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}
+table.q th{background:var(--tl);color:var(--teal-d);font-size:12px;padding:7px 6px;border:1.5px solid #BFE0DC}
+table.q td{border:1.5px solid var(--line);padding:7px 6px;text-align:center;height:38px}
+table.q td:first-child{font-weight:800;font-size:16px;cursor:pointer}
+table.q tr.cur td{background:#FFF8E5}
+table.q tr:hover td:first-child{color:var(--teal-d)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{all:unset;cursor:pointer;border:2px solid var(--line);border-radius:10px;padding:6px 10px;font-weight:800;font-size:14.5px;background:#fff}
+.chip.cur{border-color:var(--teal);background:var(--tl)}.chip.done{border-color:#9ED7B4;background:#F1FAF4}
+.chip:focus-visible{outline:2px solid var(--teal)}
+.side h3{margin:12px 0 4px;font-size:13px;letter-spacing:.08em;color:var(--mute)}
+.mode{display:inline-flex;border:2px solid var(--line);border-radius:10px;overflow:hidden}
+.mode button{all:unset;cursor:pointer;padding:6px 10px;font-weight:800;font-size:13px;color:var(--mute)}
+.mode button[aria-pressed=true]{background:var(--navy);color:#fff}
+.wex{border:2px solid var(--teal);border-radius:4px;padding:0;margin-top:4px}
+.wex .lab{display:inline-block;background:var(--teal);color:#fff;font-weight:800;font-size:12px;letter-spacing:.06em;padding:3px 10px}
+.wex .body{padding:10px 14px}
+.cap{font-size:15px;line-height:1.45;min-height:44px}
+input.ans{width:80px;font-size:20px;padding:6px 8px;border:2px solid var(--line);border-radius:8px;font-family:inherit;font-weight:700}
+.foot{margin-top:14px;font-size:12px;color:var(--mute)}
+#walker{transition:transform .5s linear}
+.leg{transform-origin:50% 4px}
+.walking .legA{animation:swingA .5s linear infinite}.walking .legB{animation:swingB .5s linear infinite}
+.walking .armA{animation:swingB .5s linear infinite}.walking .armB{animation:swingA .5s linear infinite}
+@keyframes swingA{0%,100%{transform:rotate(16deg)}50%{transform:rotate(-16deg)}}
+@keyframes swingB{0%,100%{transform:rotate(-16deg)}50%{transform:rotate(16deg)}}
+@media (prefers-reduced-motion:reduce){#walker{transition:none}.walking .legA,.walking .legB,.walking .armA,.walking .armB{animation:none}}
+
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-size:.78em;line-height:1;margin:0 2px}
+.fr span:first-child{border-bottom:2px solid currentColor;padding:0 3px 1px}.fr span:last-child{padding-top:1px}
+.q{border-top:1px solid #EEF2F6;padding:8px 0;font-size:14.5px;line-height:1.45}.q b.n{color:var(--teal-d);margin-right:4px}
+.q .row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:6px}
+.opt{border:2px solid var(--line);background:#fff;border-radius:9px;padding:5px 10px;font:700 14px 'DM Sans';cursor:pointer;color:var(--ink)}
+.opt.right{border-color:#9ED7B4;background:#F1FAF4;color:#0B7A4B}.opt.wrong{border-color:#F3B4AE;background:#FFF6F5}
+.fb{font-size:13.5px;font-weight:700;margin-top:4px}
+.tbl{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}.tbl td,.tbl th{border:1px solid #E3E8EF;padding:5px 7px;text-align:center}.tbl th{background:var(--tl);color:var(--teal-d)}
+input.sm{width:70px;font-size:15px;padding:4px 6px}
+select.sel{font:700 14px 'DM Sans';padding:5px 6px;border:2px solid var(--line);border-radius:8px;background:#fff}
+.sec{font-weight:800;color:var(--navy);margin:16px 0 2px;font-size:17px}
+.cardgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:8px}
+.card{border:2px dashed #B9C4D0;border-radius:10px;background:#fff;padding:6px;cursor:pointer;text-align:center;min-height:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800}
+.card.sel{border:2.5px solid var(--teal);background:var(--tl)}.card.done{border:2px solid #9ED7B4;background:#F4FBF7;cursor:default}.card.bad{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+
+.peek{display:inline-block;background:var(--gold);color:var(--navy);font-weight:800;font-size:11px;letter-spacing:.08em;border-radius:6px;padding:2px 8px;margin-left:8px;vertical-align:middle}
+.ing{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.ing span{border:2px solid var(--line);border-radius:9px;padding:5px 9px;font-weight:700;font-size:14px;cursor:pointer;background:#fff}
+.ing span.p{border-color:#E0A24B;background:#FFF2DE}.ing span.n{border-color:#9AB6D3;background:#EEF4FA}
+.wrk{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}@media(max-width:900px){.wrk{grid-template-columns:1fr}}
+.wrk>div{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;font-size:14.5px;line-height:1.6}
+.rt{border-collapse:collapse;font-size:14px}.rt td,.rt th{border:1px solid #D5DEE8;padding:3px 6px;text-align:center;min-width:54px}.rt th{background:var(--tl);color:var(--teal-d);font-size:12px}
+.rt input{width:50px;font:700 14px 'DM Sans';text-align:center;border:2px solid var(--line);border-radius:6px;padding:2px}
+.tables{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}@media(max-width:900px){.tables{grid-template-columns:1fr}}
+.tables>div{border:1.5px solid var(--line);border-radius:12px;padding:8px 10px;background:#fff}
+</style></head><body>
+<header><div class="lnum">1</div><div><h1>Making Punch · Unit Rate Representations <span class="peek">PROLOGUE · OPTIONAL SNEAK PEEK</span></h1><p>Interactive whole-group lesson · Getting Started and Activity 1.1</p></div>
+<div class="src">Adapted from Carnegie Learning, Grade 6 Accelerated<br>Module 5 · Topic 2 · Lesson 1 · Beat the Simulator Prologue 1</div></header>
+<nav role="tablist"><button role="tab" aria-selected="true" data-p="gs">Getting Started · The Pumpkin-iest!</button><button role="tab" aria-selected="false" data-p="a1">Activity 1.1 · Determining Unit Rates</button></nav>
+<main>
+<section class="panel" id="gs">
+ <div class="acthead"><div class="n">GETTING<b>GS</b></div><div class="t">The Pumpkin-iest!</div></div>
+ <div class="rules">Paige loves everything pumpkin: pumpkin waffles, pumpkin hand soap, pumpkin chili … Now she’s trying to make the perfect pumpkin smoothie. Click each ingredient to sort it: <b>pumpkin-y</b> or <b>not pumpkin-y</b>.</div>
+ <div class="grid"><div>
+  <div class="sec">Pumpkin Smoothie Recipe</div><div class="ing" id="ing"></div>
+  <div class="q"><b class="n">1.</b>What ingredients can Paige <b>increase</b> to make the smoothie more pumpkin-y? Less pumpkin-y?<div class="fb" id="g1"></div></div>
+  <div class="q"><b class="n">2.</b>What ingredients can Paige <b>decrease</b> to make the smoothie more pumpkin-y? Less pumpkin-y?<div class="fb" id="g2"></div></div>
+  <div class="ctrls"><button class="btn alt" id="gShow">Check my sort</button></div>
+ </div><div class="side"><h3>ASK</h3><p class="foot" style="font-size:13px">Which ingredients contribute to the pumpkin taste? How would decreasing an ingredient make the smoothie more pumpkin-y? How could a unit rate measure “pumpkininess”?</p></div></div>
+</section>
+
+<section class="panel" id="a1" hidden>
+ <div class="acthead"><div class="n">ACTIVITY<b>1.1</b></div><div class="t">Determining Unit Rates</div></div>
+ <div class="rules">Four students share their recipes for lemon-lime punch. The class decides to analyze the recipes to determine which one will make the fruitiest tasting punch.</div>
+ <div class="stage"><svg id="pitch" viewBox="0 0 900 300"></svg></div>
+ <div class="ctrls"><button class="btn" id="mix">Mix the punch</button><span class="hint">Pour the cups into each pitcher. Which looks the most lemon-lime?</span></div>
+ <div class="grid"><div>
+  <div class="q"><b class="n">1.</b>Which recipe has the strongest taste of lemon-lime?<div class="row" id="q1"></div><div class="fb" id="q1f"></div></div>
+  <div class="q"><b class="n">2.</b>Which has the weakest taste of lemon-lime?<div class="row" id="q2"></div><div class="fb" id="q2f"></div></div></div>
+  <div class="side"><h3>ASK</h3><p class="foot" style="font-size:13px">Does the person who uses the most concentrate automatically have the fruitiest punch? Who adds the least club soda? Did you compare part-to-part ratios or part-to-whole fractions? Will the highest part-to-part ratio also be the highest part-to-whole fraction?</p></div></div>
+ <div class="sec">3. Emily and Julio each used unit rates to compare Mason’s and Tyler’s recipes.</div>
+ <div class="wrk"><div><b>Emily</b> <span class="hint">part to part</span><div id="em"></div></div><div><b>Julio</b> <span class="hint">part to whole</span><div id="ju"></div></div></div>
+ <div class="ctrls"><button class="btn alt" id="ejNext">Show the next step</button></div>
+ <div class="q">Compare Julio’s and Emily’s strategies. How did they arrive at the same answer?<div class="row" data-q="ej" data-yes="Yes. Emily compared lemon-lime to club soda; Julio compared lemon-lime to the total punch. Both comparisons show Tyler’s is stronger."><button class="opt" data-ok="1">Different wholes, same conclusion</button><button class="opt" data-why="Look at the second number in each ratio: club soda or total punch?">They used the same ratio</button></div><div class="fb"></div></div>
+ <div class="sec">4. Complete each table and include the unit rate of lemon-lime for each cup of punch. Then graph each recipe.</div>
+ <div class="grid"><div><div class="tables" id="tabs"></div></div>
+  <div class="side"><div class="stage" style="margin-top:0"><svg id="gr" viewBox="0 0 360 360"></svg></div>
+   <div class="q"><b class="n">5.</b>What does the steepness of each line represent?<div class="row" data-q="q5" data-yes="Yes. The steepness shows the ratio of cups of lemon-lime to cups of punch. The steepness of a graphed line is called its slope."><button class="opt" data-ok="1">Lemon-lime per cup of punch</button><button class="opt" data-why="Steepness compares the vertical change to the horizontal change. What is on each axis?">The total amount of punch</button></div><div class="fb"></div></div>
+   <div class="q"><b class="n">6.</b>How could you use the graphs to determine which recipe has the strongest lemon-lime taste?<div class="row" data-q="q6" data-yes="Yes. The steeper the graph, the stronger the lemon-lime flavor."><button class="opt" data-ok="1">The steepest line</button><button class="opt" data-why="Every line keeps going. Compare how steep they are.">The longest line</button></div><div class="fb"></div></div></div></div>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const sv=(n,a,p)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',n);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+const tx=(p,x,y,t,o)=>{const e=sv('text',Object.assign({x,y,'text-anchor':'middle','font-size':15,'font-weight':700,fill:'#13213C'},o||{}),p);e.textContent=t;return e};
+const anim=(ms,f,done)=>{const t0=performance.now();const st=t=>{const k=Math.min(1,(t-t0)/ms),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;f(e);k<1?requestAnimationFrame(st):done&&done()};requestAnimationFrame(st)};
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const say=(id,t,c)=>{$(id).innerHTML=t?`<span class="${c||'hint'}">${t}</span>`:''};
+const frac=(n,d)=>`<span class="fr"><span>${n}</span><span>${d}</span></span>`;
+const near=(a,b)=>Math.abs(a-b)<1e-6;
+function num(v){v=String(v).trim().replace(/[$,\s]/g,'').replace('−','-');if(/^-?\d+\/\d+$/.test(v)){const[a,b]=v.split('/').map(Number);return b?a/b:NaN}return v===''?NaN:Number(v)}
+function tabs(){const bs=[...document.querySelectorAll('nav button')];bs.forEach(b=>b.onclick=()=>{bs.forEach(x=>x.setAttribute('aria-selected',x===b));bs.forEach(x=>$(x.dataset.p).hidden=x!==b);window.scrollTo(0,0)})}
+function opts(){document.querySelectorAll('[data-q]').forEach(r=>r.querySelectorAll('.opt').forEach(o=>o.onclick=()=>{r.querySelectorAll('.opt').forEach(x=>x.classList.remove('right','wrong'));o.classList.add(o.dataset.ok?'right':'wrong');const fb=r.parentElement.querySelector('.fb');if(fb)fb.innerHTML=o.dataset.ok?`<span class="ok">${r.dataset.yes||'Yes.'}</span>`:`<span class="no">${o.dataset.why||r.dataset.no||'Not quite. Look again.'}</span>`}))}
+function checkIn(inp,want,tol){const v=num(inp.value),ok=!isNaN(v)&&Math.abs(v-want)<=(tol??1e-6);inp.style.borderColor=ok?'#0B7A4B':'#B42318';inp.style.background=ok?'#F1FAF4':'#FFF6F5';return ok}
+
+tabs(); opts();
+const ING=[['1 banana (¾ cup)',0],['¼ teaspoon pumpkin pie spice',1],['¼ teaspoon cinnamon',0],['1 cup ice',0],['2 tablespoons maple syrup',0],['⅔ cup pumpkin puree',1],['½ cup milk',0],['½ cup vanilla yogurt',0]];
+const st=ING.map(()=>null);
+$('ing').innerHTML=ING.map((x,i)=>`<span data-i="${i}">${x[0].replace('¾',frac(3,4)).replace('¼',frac(1,4)).replace('⅔',frac(2,3)).replace('½',frac(1,2))}</span>`).join('');
+document.querySelectorAll('#ing span').forEach(s=>s.onclick=()=>{ const i=+s.dataset.i; st[i]=st[i]==='p'?'n':'p'; s.className=st[i]; });
+$('gShow').onclick=()=>{ const ok=ING.every((x,i)=>(st[i]==='p')===!!x[1]&&st[i]); if(!ok){ $('g1').innerHTML='<span class="no">Orange = pumpkin-y, blue = not. Sort all eight ingredients.</span>'; return; }
+ $('g1').innerHTML='<span class="ok">More pumpkin-y: increase the pumpkin pie spice or pumpkin puree. Less pumpkin-y: increase anything else.</span>'; $('g2').innerHTML='<span class="ok">More pumpkin-y: decrease the banana, cinnamon, maple syrup, milk, ice or yogurt. Less pumpkin-y: decrease the pumpkin ingredients.</span>'; };
+const R=[['Mason',4,8],['Tyler',3,5],['Carlos',2,3],['Zeb',1,4]]; let mixed=0;
+function pitchers(){ const s=$('pitch'); s.innerHTML=''; R.forEach(([n,c,w],k)=>{ const x=30+k*220;
+  tx(s,x+90,28,`${n}’s Recipe`,{'font-size':16}); tx(s,x+90,48,`${c} cup${c>1?'s':''} lemon-lime concentrate`,{'font-size':12,'font-weight':600,fill:'#6B8E1F'}); tx(s,x+90,64,`${w} cups club soda`,{'font-size':12,'font-weight':600,fill:'#4A7BA6'});
+  for(let i=0;i<c+w;i++){ const cx=x+12+(i%4)*20, cy=92+Math.floor(i/4)*26; const isC=i<c; if(mixed&&mixed>0) continue;
+   sv('rect',{x:cx,y:cy,width:16,height:20,rx:3,fill:isC?'#B7D94C':'#DDEEF8',stroke:'#5B6778'},s); }
+  const P=sv('g',{},s), px=x+100, py=70; sv('path',{d:`M${px} ${py} L${px+80} ${py} L${px+74} ${py+200} L${px+6} ${py+200} Z`,fill:'#fff',stroke:'#5B6778','stroke-width':2},P);
+  if(mixed){ const tot=c+w, h=Math.min(1,mixed)*tot*12, f=c/tot; const q=Math.max(0,Math.min(1,(f-0.15)/0.3)), col=`rgb(${Math.round(232-130*q)},${Math.round(246-70*q)},${Math.round(215-185*q)})`;
+   sv('rect',{x:px+5,y:py+200-h,width:70,height:h,fill:col,stroke:'none'},P); tx(s,px+40,py+188-h,`${tot} cups`,{'font-size':12,fill:'#5B6778'}); } }); }
+$('mix').onclick=()=>{ anim(1400,e=>{mixed=Math.max(e,.01);pitchers()}); };
+pitchers();
+const vote=(id,ans,fb,why)=>{ $(id).innerHTML=R.map(r=>`<button class="opt" data-n="${r[0]}">${r[0]}</button>`).join(''); document.querySelectorAll(`#${id} .opt`).forEach(b=>b.onclick=()=>{ document.querySelectorAll(`#${id} .opt`).forEach(x=>x.classList.remove('right','wrong')); const ok=b.dataset.n===ans; b.classList.add(ok?'right':'wrong'); $(fb).innerHTML=ok?`<span class="ok">${why}</span>`:'<span class="no">Compare each recipe’s concentrate to its total punch. More concentrate alone doesn’t make it fruitier.</span>'; }); };
+vote('q1','Carlos','q1f',`Carlos: ${frac(2,5)} of his punch is lemon-lime, more than Tyler’s ${frac(3,8)}, Mason’s ${frac(1,3)} or Zeb’s ${frac(1,5)}.`);
+vote('q2','Zeb','q2f',`Zeb: only ${frac(1,5)} of his punch is lemon-lime.`);
+const EM=[`Mason’s recipe: 4 cups lemon-lime : 8 cups club soda`,`The unit rate is ${frac(1,2)} cup lemon-lime per 1 cup of club soda.`,`Tyler’s recipe: 3 cups lemon-lime : 5 cups club soda`,`The unit rate is ${frac(3,5)} cup lemon-lime per 1 cup of club soda.`,`${frac(3,5)} &gt; ${frac(1,2)}, so Tyler’s recipe has the stronger taste of lemon-lime.`];
+const JU=[`Mason’s recipe: 4 cups lemon-lime : 12 cups total punch`,`The unit rate is ${frac(1,3)} cup lemon-lime per cup of punch.`,`Tyler’s recipe: 3 cups lemon-lime : 8 cups total punch`,`The unit rate is ${frac(3,8)} cup lemon-lime per cup of punch.`,`${frac(3,8)} &gt; ${frac(1,3)}, so Tyler’s recipe has the stronger taste of lemon-lime.`];
+let ej=0; $('ejNext').onclick=()=>{ ej=Math.min(ej+1,5); $('em').innerHTML=EM.slice(0,ej).map(t=>`<div>${t}</div>`).join(''); $('ju').innerHTML=JU.slice(0,ej).map(t=>`<div>${t}</div>`).join(''); };
+// simpler: each table = total punch values; student enters lemon-lime
+const TB=[{n:'Mason',u:[1,3],tot:[1,3,6,12]},{n:'Tyler',u:[3,8],tot:[1,2,4,8]},{n:'Carlos',u:[2,5],tot:[1,2.5,5,10]},{n:'Zeb',u:[1,5],tot:[1,2.5,5,10]}];
+const fmt=v=>Number.isInteger(v)?String(v):(Math.abs(v*2-Math.round(v*2))<1e-9?`${Math.floor(v)?Math.floor(v):''}${frac(1,2)}`:'');
+const COL=['#E8574F','#C58B00','#0E7A70','#5B6EC9']; const done=TB.map(()=>false);
+$('tabs').innerHTML=TB.map((t,k)=>`<div><b style="color:${COL[k]}">${t.n}’s Recipe</b><table class="rt"><tr><th>Lemon-Lime (c)</th>${t.tot.map((v,i)=>`<td><input data-t="${k}" data-i="${i}"></td>`).join('')}</tr><tr><th>Total Punch (c)</th>${t.tot.map(v=>`<td>${fmt(v)}</td>`).join('')}</tr></table><div class="fb" id="tf${k}"></div></div>`).join('');
+document.querySelectorAll('[data-t]').forEach(inp=>inp.onchange=()=>{ const k=+inp.dataset.t, t=TB[k], i=+inp.dataset.i; checkIn(inp,t.u[0]/t.u[1]*t.tot[i],1e-3);
+ const all=[...document.querySelectorAll(`[data-t="${k}"]`)].every(x=>x.style.borderColor==='rgb(11, 122, 75)'); if(all&&!done[k]){ done[k]=true; $('tf'+k).innerHTML=`<span class="ok">Unit rate: ${frac(t.u[0],t.u[1])} cup lemon-lime per cup of punch. Graphed!</span>`; graph(); }
+ else if(!all) $('tf'+k).innerHTML='<span class="hint">Lemon-lime = unit rate × total punch. A fraction or a decimal both work.</span>'; });
+function graph(){ const s=$('gr'); s.innerHTML=''; const X=v=>40+v*30, Y=v=>320-v*30;
+ for(let i=0;i<=10;i++){ sv('line',{x1:X(i),y1:Y(0),x2:X(i),y2:Y(10),stroke:'#E3E8EF'},s); sv('line',{x1:X(0),y1:Y(i),x2:X(10),y2:Y(i),stroke:'#E3E8EF'},s); if(i%5===0){ tx(s,X(i),Y(0)+16,i,{'font-size':11}); tx(s,X(0)-8,Y(i)+4,i,{'font-size':11,'text-anchor':'end'}); } }
+ sv('line',{x1:X(0),y1:Y(0),x2:X(10),y2:Y(0),stroke:'#13213C','stroke-width':2},s); sv('line',{x1:X(0),y1:Y(0),x2:X(0),y2:Y(10),stroke:'#13213C','stroke-width':2},s);
+ tx(s,X(5),352,'Cups of Punch',{'font-size':12,fill:'#0E7A70'}); const t=tx(s,12,Y(5),'Cups of Lemon-Lime',{'font-size':12,fill:'#0E7A70',transform:`rotate(-90 12 ${Y(5)})`});
+ TB.forEach((t,k)=>{ if(!done[k]) return; const r=t.u[0]/t.u[1]; sv('line',{x1:X(0),y1:Y(0),x2:X(10),y2:Y(10*r),stroke:COL[k],'stroke-width':3},s); t.tot.forEach(v=>sv('circle',{cx:X(v),cy:Y(v*r),r:4,fill:COL[k]},s));
+  const lx=X(0)+70, ly=Y(10)+14+k*30; sv('line',{x1:X(0)+8,y1:ly,x2:X(0)+24,y2:ly,stroke:COL[k],'stroke-width':3},s); tx(s,lx-8,ly+4,t.n,{'font-size':11,fill:COL[k],'text-anchor':'end'}); tx(s,lx+6,ly-2,t.u[0],{'font-size':10,fill:COL[k]}); sv('line',{x1:lx,y1:ly+1,x2:lx+12,y2:ly+1,stroke:COL[k],'stroke-width':1.3},s); tx(s,lx+6,ly+11,t.u[1],{'font-size':10,fill:COL[k]}); }); }
+graph();
+</script></body></html>

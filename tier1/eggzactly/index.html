@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eggzactly! · Interactive · Tier 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,800&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#1A9C8F;--teal-d:#0E7A70;--tl:#E3F3F1;--ink:#1B2433;--mute:#5B6778;--line:#D5DEE8;--navy:#13213C;--gold:#F2B233;--coral:#E8574F;--bg:#F5F8FA}
+*{box-sizing:border-box}body{margin:0;font-family:'DM Sans',Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#fff;border-bottom:4px solid var(--teal);padding:12px 22px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.lnum{background:var(--teal);color:#fff;font-family:'Archivo Black';font-size:30px;width:54px;height:54px;border-radius:10px;display:grid;place-items:center}
+header h1{margin:0;font-size:22px;color:var(--navy)}header p{margin:0;color:var(--mute);font-size:13px}
+.src{margin-left:auto;font-size:12px;color:var(--mute);text-align:right}
+nav{display:flex;gap:6px;padding:12px 22px 0;flex-wrap:wrap}
+nav button{all:unset;cursor:pointer;padding:10px 16px;border-radius:10px 10px 0 0;background:#E6ECF2;font-weight:800;color:var(--mute);font-size:14px}
+nav button[aria-selected=true]{background:#fff;color:var(--teal-d);box-shadow:0 -3px 0 var(--teal) inset}
+nav button:focus-visible{outline:2px solid var(--teal)}
+main{padding:0 22px 26px}
+.panel{background:#fff;border:1.5px solid var(--line);border-radius:0 14px 14px 14px;padding:16px 18px}
+.acthead{display:flex;align-items:stretch;margin-bottom:12px}
+.acthead .n{background:var(--navy);color:#fff;padding:6px 10px;font-size:10px;font-weight:800;letter-spacing:.1em;text-align:center;line-height:1.1}
+.acthead .n b{display:block;font-family:'Archivo Black';font-size:24px;letter-spacing:0;font-weight:400}
+.acthead .t{background:var(--teal);color:#fff;font-weight:800;font-size:19px;padding:8px 16px;display:flex;align-items:center;border-radius:0 10px 10px 0;letter-spacing:.02em}
+.grid{display:grid;grid-template-columns:1fr 330px;gap:16px}@media(max-width:980px){.grid{grid-template-columns:1fr}}
+.rules{background:var(--tl);border-radius:12px;padding:10px 14px;font-size:14.5px;line-height:1.45}
+.rules ol{margin:4px 0 0 18px;padding:0}.rules li{margin:3px 0}
+.stage{position:relative;background:linear-gradient(#FBFDFE,#F2F6F9);border:1.5px solid var(--line);border-radius:14px;overflow:hidden;margin-top:12px}
+.stage svg{display:block;width:100%;height:auto}
+.prob{font-family:'Archivo Black';font-size:30px;color:var(--navy)}
+.ctrls{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+.btn{all:unset;cursor:pointer;background:var(--teal);color:#fff;font-weight:800;padding:10px 14px;border-radius:10px;font-size:14.5px;box-shadow:0 3px 0 var(--teal-d)}
+.btn.alt{background:#fff;color:var(--ink);border:2px solid var(--line);box-shadow:none;padding:8px 12px}
+.btn.gold{background:var(--gold);color:var(--navy);box-shadow:0 3px 0 #C58B00}
+.btn:disabled,.btn[disabled]{opacity:.4;cursor:not-allowed}
+.btn:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+.msg{min-height:26px;margin-top:10px;font-weight:700;font-size:15px}.ok{color:#0B7A4B}.no{color:#B42318}.hint{color:var(--mute)}
+table.q{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}
+table.q th{background:var(--tl);color:var(--teal-d);font-size:12px;padding:7px 6px;border:1.5px solid #BFE0DC}
+table.q td{border:1.5px solid var(--line);padding:7px 6px;text-align:center;height:38px}
+table.q td:first-child{font-weight:800;font-size:16px;cursor:pointer}
+table.q tr.cur td{background:#FFF8E5}
+table.q tr:hover td:first-child{color:var(--teal-d)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{all:unset;cursor:pointer;border:2px solid var(--line);border-radius:10px;padding:6px 10px;font-weight:800;font-size:14.5px;background:#fff}
+.chip.cur{border-color:var(--teal);background:var(--tl)}.chip.done{border-color:#9ED7B4;background:#F1FAF4}
+.chip:focus-visible{outline:2px solid var(--teal)}
+.side h3{margin:12px 0 4px;font-size:13px;letter-spacing:.08em;color:var(--mute)}
+.mode{display:inline-flex;border:2px solid var(--line);border-radius:10px;overflow:hidden}
+.mode button{all:unset;cursor:pointer;padding:6px 10px;font-weight:800;font-size:13px;color:var(--mute)}
+.mode button[aria-pressed=true]{background:var(--navy);color:#fff}
+.wex{border:2px solid var(--teal);border-radius:4px;padding:0;margin-top:4px}
+.wex .lab{display:inline-block;background:var(--teal);color:#fff;font-weight:800;font-size:12px;letter-spacing:.06em;padding:3px 10px}
+.wex .body{padding:10px 14px}
+.cap{font-size:15px;line-height:1.45;min-height:44px}
+input.ans{width:80px;font-size:20px;padding:6px 8px;border:2px solid var(--line);border-radius:8px;font-family:inherit;font-weight:700}
+.foot{margin-top:14px;font-size:12px;color:var(--mute)}
+#walker{transition:transform .5s linear}
+.leg{transform-origin:50% 4px}
+.walking .legA{animation:swingA .5s linear infinite}.walking .legB{animation:swingB .5s linear infinite}
+.walking .armA{animation:swingB .5s linear infinite}.walking .armB{animation:swingA .5s linear infinite}
+@keyframes swingA{0%,100%{transform:rotate(16deg)}50%{transform:rotate(-16deg)}}
+@keyframes swingB{0%,100%{transform:rotate(-16deg)}50%{transform:rotate(16deg)}}
+@media (prefers-reduced-motion:reduce){#walker{transition:none}.walking .legA,.walking .legB,.walking .armA,.walking .armB{animation:none}}
+
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-size:.78em;line-height:1;margin:0 2px}
+.fr span:first-child{border-bottom:2px solid currentColor;padding:0 3px 1px}.fr span:last-child{padding-top:1px}
+.q{border-top:1px solid #EEF2F6;padding:8px 0;font-size:14.5px;line-height:1.45}.q b.n{color:var(--teal-d);margin-right:4px}
+.q .row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:6px}
+.opt{border:2px solid var(--line);background:#fff;border-radius:9px;padding:5px 10px;font:700 14px 'DM Sans';cursor:pointer;color:var(--ink)}
+.opt.right{border-color:#9ED7B4;background:#F1FAF4;color:#0B7A4B}.opt.wrong{border-color:#F3B4AE;background:#FFF6F5}
+.fb{font-size:13.5px;font-weight:700;margin-top:4px}
+.tbl{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}.tbl td,.tbl th{border:1px solid #E3E8EF;padding:5px 7px;text-align:center}.tbl th{background:var(--tl);color:var(--teal-d)}
+input.sm{width:70px;font-size:15px;padding:4px 6px}
+select.sel{font:700 14px 'DM Sans';padding:5px 6px;border:2px solid var(--line);border-radius:8px;background:#fff}
+.sec{font-weight:800;color:var(--navy);margin:16px 0 2px;font-size:17px}
+.cardgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:8px}
+.card{border:2px dashed #B9C4D0;border-radius:10px;background:#fff;padding:6px;cursor:pointer;text-align:center;min-height:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800}
+.card.sel{border:2.5px solid var(--teal);background:var(--tl)}.card.done{border:2px solid #9ED7B4;background:#F4FBF7;cursor:default}.card.bad{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+
+.peek{display:inline-block;background:var(--gold);color:var(--navy);font-weight:800;font-size:11px;letter-spacing:.08em;border-radius:6px;padding:2px 8px;margin-left:8px;vertical-align:middle}
+.cx{font-family:'Archivo Black';font-size:22px;color:var(--navy);display:inline-flex;align-items:center;gap:6px}
+.cx .fr{font-size:.85em}
+.rate{display:grid;grid-template-columns:1.4fr auto 1fr;gap:10px;align-items:center;border-top:1px solid #EEF2F6;padding:8px 0}
+.rate .q{border:0;padding:0}
+.rt{border-collapse:collapse;font-size:14px}.rt td,.rt th{border:1px solid #D5DEE8;padding:4px 7px;text-align:center}.rt th{background:var(--tl);color:var(--teal-d);font-size:12px}
+.rt input{width:66px;font:700 14px 'DM Sans';text-align:center;border:2px solid var(--line);border-radius:6px;padding:2px}
+.chain{font-family:'Archivo Black';font-size:19px;color:var(--navy);display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0}
+.chain .fr{font-size:.9em}.x{text-decoration:line-through;text-decoration-color:#E8574F;text-decoration-thickness:3px}
+.conv{display:grid;grid-template-columns:repeat(3,1fr);gap:4px 14px;font-size:13.5px;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px}
+.conv b{color:var(--teal-d);display:block}
+</style></head><body>
+<header><div class="lnum">2</div><div><h1>Eggzactly! · Solving Problems with Ratios of Fractions <span class="peek">PROLOGUE · OPTIONAL SNEAK PEEK</span></h1><p>Interactive whole-group lesson · Getting Started, Activities 2.2, 2.3 and 2.4</p></div>
+<div class="src">Adapted from Carnegie Learning, Grade 6 Accelerated<br>Module 5 · Topic 2 · Lesson 2 · Beat the Simulator Prologue 2 and 3</div></header>
+<nav role="tablist"><button role="tab" aria-selected="true" data-p="gs">Getting Started</button><button role="tab" aria-selected="false" data-p="a2">2.2 · Unit Rates from Ratios of Fractions</button><button role="tab" aria-selected="false" data-p="a3">2.3 · Converting Between Systems</button><button role="tab" aria-selected="false" data-p="a4">2.4 · Solving Problems with Fractional Rates</button></nav>
+<main>
+<section class="panel" id="gs">
+ <div class="acthead"><div class="n">GETTING<b>GS</b></div><div class="t">A Different Form, But Still the Same</div></div>
+ <div class="rules">Ratios can be written using any numbers. A ratio in which one or both of the quantities being compared are written as fractions is called a <b>complex ratio</b>. For example, traveling <span class="fr"><span>1</span><span>2</span></span> mile in <span class="fr"><span>1</span><span>3</span></span> hour is a ratio of fractions, or a complex ratio. It is also a rate, since the units being compared are different.</div>
+ <div class="grid"><div>
+  <div class="sec">1. Rewrite each rate as an equivalent complex ratio by converting one or both units of measure.</div>
+  <div id="gsRows"></div></div>
+  <div class="side"><h3>THINK ABOUT</h3><p class="foot" style="font-size:13px">Think about equivalent relationships. Fifteen minutes is what fraction of an hour? How many feet are in a mile? How many ounces in a pound? Days in a week?</p></div></div>
+</section>
+
+<section class="panel" id="a2" hidden>
+ <div class="acthead"><div class="n">ACTIVITY<b>2.2</b></div><div class="t">Determining Unit Rates from Ratios of Fractions</div></div>
+ <div class="rules">Although the ostrich is the largest living bird, it is also the fastest runner. The table shows distances that four birds ran, and the amount of time it took each bird to run that distance. Remember, a <b>rate</b> is a ratio that compares two quantities that are measured in different units.</div>
+ <div class="grid"><div>
+  <table class="rt" style="margin-top:10px;width:100%"><tr><th>Bird</th><th>Distance Covered</th><th>Time</th><th>1. Complex rate</th></tr><tbody id="birdT"></tbody></table>
+  <div class="wex" style="margin-top:12px"><span class="lab">WORKED EXAMPLE · OSTRICH</span><div class="body">The rate of the ostrich is already measured in miles and hours. You can set up a proportion and scale the original rate up to 1 hour.<div class="chain" id="wx1"></div><button class="btn alt" id="wx1b">Scale it</button></div></div>
+  <div class="q"><b class="n">2.</b>Why was the scale factor of 2 used?<div class="row" data-q="sf" data-yes="Yes. To scale one half to 1, multiply by 2. Both the numerator and the denominator are scaled up by 2."><button class="opt" data-ok="1"><span class="fr"><span>1</span><span>2</span></span> × 2 = 1 hour</button><button class="opt" data-why="Look at the denominator. What times one half makes 1?">The ostrich has 2 legs</button></div><div class="fb"></div></div>
+  <div class="wex" style="margin-top:12px"><span class="lab">WORKED EXAMPLE · GREATER ROADRUNNER</span><div class="body">The rate is written in yards per minute. Use conversion rates to rewrite it in miles per hour. There are 1760 yards in 1 mile.<div class="chain" id="wx2"></div><button class="btn alt" id="wx2b">Cancel the units</button></div></div>
+  <div class="q"><b class="n">4.</b>Determine each speed in miles per hour. Round to the nearest tenth.
+   <div class="dc" style="margin:6px 0">a. quail’s speed ≈ <input class="ans sm" id="qq"> mi/h</div><div class="dc" style="margin:6px 0">b. pheasant’s speed ≈ <input class="ans sm" id="qp"> mi/h</div><button class="btn alt" id="q4c">Check</button><div class="fb" id="q4f"></div></div>
+ </div>
+ <div class="side"><h3>5. THE RACE</h3><p class="hint" style="font-size:13px;margin:2px 0">Write the birds in order from fastest to slowest, then run the race.</p><div class="stage" style="margin-top:4px"><svg id="race" viewBox="0 0 330 240"></svg></div><button class="btn" id="go">Run the race</button><div class="fb" id="raceF"></div>
+  <p class="foot" style="font-size:13px">3. Why is the fractional representation of each conversion rate important? It lets you see the units, so you can cancel them.</p></div></div>
+</section>
+
+<section class="panel" id="a3" hidden>
+ <div class="acthead"><div class="n">ACTIVITY<b>2.3</b></div><div class="t">Converting Between Systems</div></div>
+ <div class="rules">Use the common conversions to convert between customary and metric measurements. To convert between systems, you can scale up or scale down using ratios.</div>
+ <div class="conv" style="margin-top:10px" id="convT"></div>
+ <div class="grid"><div>
+  <div class="sec">1. Training for a marathon. Round to the nearest tenth.</div>
+  <table class="rt" style="width:100%"><tr><th>Race</th><th>Kilometers</th><th>Miles</th></tr><tbody id="mar"></tbody></table><button class="btn alt" id="marC" style="margin-top:6px">Check</button><div class="fb" id="marF"></div>
+  <div class="sec">2. The zoo’s aviary, measured with a meter stick</div>
+  <div class="hint">There are 39.37 inches in a meter and 3.28 feet in a meter. Round to the nearest hundredth.</div>
+  <table class="rt" style="width:100%"><tr><th></th><th>Meters</th><th>Inches</th><th>Feet</th></tr><tbody id="av"></tbody></table><button class="btn alt" id="avC" style="margin-top:6px">Check</button><div class="fb" id="avF"></div>
+ </div><div class="side">
+  <div class="q"><b class="n">3.</b>During cold conditions, pheasants fly 60 yards before taking to the ground for cover. In other parts of the year, they fly about 2 kilometers. When is the flight longer?<div class="row" data-q="ph" data-yes="Yes. 2 km = 2000 m ≈ 2180 yd, much more than 60 yd."><button class="opt">Cold conditions</button><button class="opt" data-ok="1">Other parts of the year</button></div><div class="fb"></div></div>
+  <div class="q"><b class="n">4.</b>Molly’s ostrich is 1.5 meters tall. Shawna’s is 5 feet tall. Molly says hers is taller. Who is correct?<div class="row" data-q="os" data-yes="Shawna. 1.5 m = 1.5 × 3.28 = 4.92 ft, just under 5 ft."><button class="opt">Molly</button><button class="opt" data-ok="1">Shawna</button></div><div class="fb"></div></div>
+  <div class="q"><b class="n">2d.</b>Explain to a classmate how many feet are in a meter. <span class="hint">A little over 3 feet: 39.37 in. is 3 ft (36 in.) with 3.37 in. left over.</span></div></div></div>
+</section>
+
+<section class="panel" id="a4" hidden>
+ <div class="acthead"><div class="n">ACTIVITY<b>2.4</b></div><div class="t">Solving Problems with Fractional Rates</div></div>
+ <div class="grid"><div>
+  <div class="sec">1. Tony needs a rate table for his tutoring jobs.</div>
+  <table class="rt" id="tony"></table><button class="btn alt" id="tonyC" style="margin-top:6px">Check</button><div class="fb" id="tonyF"></div>
+  <div class="q">b. How much would Tony charge for 7<span class="fr"><span>1</span><span>2</span></span> hours of tutoring? $<input class="ans sm" id="t1b"> <button class="btn alt" data-ck="t1b:187.5">Check</button><span class="fb"></span></div>
+  <div class="q">c. Tony made $212.50 last weekend. How long did he tutor? <input class="ans sm" id="t1c"> hours <button class="btn alt" data-ck="t1c:8.5">Check</button><span class="fb"></span></div>
+  <div class="q"><b class="n">2.</b>At Pepe’s Pizzas, a new deal gives you 1<span class="fr"><span>1</span><span>2</span></span> orders of wings for half the price of a single order. Without the deal, a single order costs $12. What is the cost of a single order with the deal? $<input class="ans sm" id="t2"> <button class="btn alt" data-ck="t2:4">Check</button><span class="fb"></span></div>
+  <div class="q"><b class="n">3.</b>Abby uses 3<span class="fr"><span>3</span><span>4</span></span> scoops of drink mix to make 10 cups of drink.<br>a. How much drink mix for 1 cup? <input class="ans sm" id="t3a"> scoop <button class="btn alt" data-ck="t3a:0.375">Check</button><span class="fb"></span><br>b. She has 11<span class="fr"><span>1</span><span>4</span></span> scoops left. How many cups can she make? <input class="ans sm" id="t3b"> cups <button class="btn alt" data-ck="t3b:30">Check</button><span class="fb"></span></div>
+ </div><div class="side"><h3>THE RATE TABLE</h3><div class="stage" style="margin-top:4px"><svg id="tg" viewBox="0 0 330 260"></svg></div><p class="foot" style="font-size:13px">Every pair in the table has the same unit rate. Halving the time halves the charge.</p></div></div>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const sv=(n,a,p)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',n);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+const tx=(p,x,y,t,o)=>{const e=sv('text',Object.assign({x,y,'text-anchor':'middle','font-size':15,'font-weight':700,fill:'#13213C'},o||{}),p);e.textContent=t;return e};
+const anim=(ms,f,done)=>{const t0=performance.now();const st=t=>{const k=Math.min(1,(t-t0)/ms),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;f(e);k<1?requestAnimationFrame(st):done&&done()};requestAnimationFrame(st)};
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const say=(id,t,c)=>{$(id).innerHTML=t?`<span class="${c||'hint'}">${t}</span>`:''};
+const frac=(n,d)=>`<span class="fr"><span>${n}</span><span>${d}</span></span>`;
+const near=(a,b)=>Math.abs(a-b)<1e-6;
+function num(v){v=String(v).trim().replace(/[$,\s]/g,'').replace('−','-');if(/^-?\d+\/\d+$/.test(v)){const[a,b]=v.split('/').map(Number);return b?a/b:NaN}return v===''?NaN:Number(v)}
+function tabs(){const bs=[...document.querySelectorAll('nav button')];bs.forEach(b=>b.onclick=()=>{bs.forEach(x=>x.setAttribute('aria-selected',x===b));bs.forEach(x=>$(x.dataset.p).hidden=x!==b);window.scrollTo(0,0)})}
+function opts(){document.querySelectorAll('[data-q]').forEach(r=>r.querySelectorAll('.opt').forEach(o=>o.onclick=()=>{r.querySelectorAll('.opt').forEach(x=>x.classList.remove('right','wrong'));o.classList.add(o.dataset.ok?'right':'wrong');const fb=r.parentElement.querySelector('.fb');if(fb)fb.innerHTML=o.dataset.ok?`<span class="ok">${r.dataset.yes||'Yes.'}</span>`:`<span class="no">${o.dataset.why||r.dataset.no||'Not quite. Look again.'}</span>`}))}
+function checkIn(inp,want,tol){const v=num(inp.value),ok=!isNaN(v)&&Math.abs(v-want)<=(tol??1e-6);inp.style.borderColor=ok?'#0B7A4B':'#B42318';inp.style.background=ok?'#F1FAF4':'#FFF6F5';return ok}
+
+tabs(); opts();
+const F=(n,d)=>frac(n,d);
+// Getting Started
+const GS=[['a. ½ inch of rain fell in 15 minutes.',`${F(1,2)} in.`,'15 minutes = ? hour',1,4,'h'],['b. Sam ran 3520 feet in 20 minutes.','3520 ft = ? mile','20 minutes = ? hour',[2,3],[1,3],'both'],['c. The baby gained 6 ounces every week.','6 ounces = ? pound','1 week',3,8,'lb'],['d. Gas costs $2.50 per gallon.','$2.50 = ? dollars','1 gallon',5,2,'$']];
+$('gsRows').innerHTML=GS.map((g,i)=>`<div class="q"><b>${g[0].replace('½',F(1,2))}</b><div class="row">${i===1?`3520 ft = <input class="ans sm" data-g="${i}a" placeholder="mi"> mi · 20 min = <input class="ans sm" data-g="${i}b" placeholder="h"> h`:i===0?`15 min = <input class="ans sm" data-g="${i}" placeholder="h"> hour`:i===2?`6 oz = <input class="ans sm" data-g="${i}" placeholder="lb"> lb`:`$2.50 = <input class="ans sm" data-g="${i}"> dollars (as a fraction)`}<button class="btn alt" data-gc="${i}">Build the complex ratio</button></div><div class="fb" id="gf${i}"></div></div>`).join('');
+const GW={'0':.25,'1a':2/3,'1b':1/3,'2':.375,'3':2.5};
+const GOUT=[`<span class="cx">${F(F(1,2)+' in.',F(1,4)+' h')}</span>`,`<span class="cx">${F(F(2,3)+' mi',F(1,3)+' h')}</span>`,`<span class="cx">${F(F(3,8)+' lb','1 week')}</span>`,`<span class="cx">${F(F(5,2)+' dollars','1 gallon')}</span>`];
+document.querySelectorAll('[data-gc]').forEach(b=>b.onclick=()=>{ const i=b.dataset.gc; let ok=true; document.querySelectorAll(`[data-g^="${i}"]`).forEach(inp=>{ ok=checkIn(inp,GW[inp.dataset.g],1e-3)&&ok; });
+ $('gf'+i).innerHTML=ok?`<span class="ok">Complex ratio: </span>${GOUT[i]}`:`<span class="no">${['15 minutes is a quarter of an hour.','There are 5280 feet in a mile and 60 minutes in an hour.','There are 16 ounces in a pound.','Write 2.50 as a fraction: 5 halves.'][i]} A fraction or a decimal works.</span>`; });
+// 2.2 birds
+const B=[['Ostrich','22 miles',`${F(1,2)} hour`,`${F('22 mi',F(1,2)+' h')}`,44],['Greater Roadrunner','300 yards',`${F(1,2)} minute`,`${F('300 yd',F(1,2)+' min')}`,20.5],['Quail','20 yards',`2${F(1,2)} seconds`,`${F('20 yd','2'+F(1,2)+' s')}`,16.4],['Pheasant','200 yards',`${F(5,6)} minute`,`${F('200 yd',F(5,6)+' min')}`,8.2]];
+let shown=new Set(); $('birdT').innerHTML=B.map((b,i)=>`<tr><td style="font-weight:800">${b[0]}</td><td>${b[1]}</td><td>${b[2]}</td><td><button class="btn alt" data-cr="${i}" style="padding:4px 8px;font-size:13px">Write it</button></td></tr>`).join('');
+document.querySelectorAll('[data-cr]').forEach(b=>b.onclick=()=>{ b.outerHTML=`<span class="cx" style="font-size:16px">${B[+b.dataset.cr][3]}</span>`; });
+let w1=0; $('wx1b').onclick=()=>{ w1=Math.min(w1+1,2); $('wx1').innerHTML= [`${F('distance','time')} : ${F('22 mi',F(1,2)+' h')} = ${F('?','1 h')}`,`${F('22 mi',F(1,2)+' h')} <span style="color:#E8574F">×${F(2,2)}</span> = ${F('44 mi','1 h')}`,`${F('22 mi',F(1,2)+' h')} <span style="color:#E8574F">×${F(2,2)}</span> = ${F('44 mi','1 h')} &nbsp;The ostrich’s speed is 44 miles per hour.`][w1]; };
+$('wx1').innerHTML=`${F('distance','time')} : ${F('22 mi',F(1,2)+' h')} = ${F('?','1 h')}`;
+let w2=0; const W2=[x=>`${F('300 yd',F(1,2)+' min')} · ${F('60 min','1 h')} · ${F('1 mi','1760 yd')}`,x=>`${F('300 <span class="x">yd</span>',F(1,2)+' <span class="x">min</span>')} · ${F('60 <span class="x">min</span>','1 h')} · ${F('1 mi','1760 <span class="x">yd</span>')}`,x=>`${F('300 · 60 · 1 mi',F(1,2)+' · 1760 h')} = ${F('18,000 mi','880 h')} ≈ ${F('20.5 mi','1 h')}`];
+$('wx2').innerHTML=W2[0](); $('wx2b').onclick=()=>{ w2=Math.min(w2+1,2); $('wx2').innerHTML=W2[w2](); };
+$('q4c').onclick=()=>{ const a=checkIn($('qq'),16.4,.051), b=checkIn($('qp'),8.2,.051); $('q4f').innerHTML=a&&b?'<span class="ok">Quail: 8 yd per second = 28,800 yd per hour ≈ 16.4 mi/h. Pheasant: 240 yd per minute = 14,400 yd per hour ≈ 8.2 mi/h.</span>':`<span class="no">${!a?'Quail: first scale to 1 second (20 ÷ 2${F(1,2)} = 8 yd/s), then convert seconds to hours and yards to miles. ':''}${!b?'Pheasant: scale to 1 minute (200 ÷ ${F(5,6)} = 240 yd/min), then convert.':''}</span>`; };
+function race(p){ const s=$('race'); s.innerHTML=''; B.forEach((b,i)=>{ const y=28+i*54; sv('line',{x1:20,y1:y+16,x2:310,y2:y+16,stroke:'#D5DEE8','stroke-width':2},s); sv('line',{x1:310,y1:y-8,x2:310,y2:y+20,stroke:'#13213C','stroke-width':2,'stroke-dasharray':'3 3'},s);
+ const x=20+Math.min(1,p*b[4]/44)*280; tx(s,x,y+10,'🐦',{'font-size':20}); tx(s,22,y-6,`${b[0]}${p>=1?' · '+b[4]+' mi/h':''}`,{'font-size':12,'text-anchor':'start'}); }); }
+race(0); $('go').onclick=()=>anim(2600,e=>race(e),()=>$('raceF').innerHTML='<span class="ok">Fastest to slowest: ostrich, Greater Roadrunner, quail, pheasant.</span>');
+// 2.3
+const CV=[['Length',['1 in. = 2.54 cm','1 cm = 0.39 in.','1 ft = 30.48 cm','1 m = 3.28 ft','1 mi = 1.61 km','1 km = 0.62 mi','1 m = 39.37 in.','1 m = 1.09 yd']],['Mass',['1 oz = 28.35 g','1 g = 0.035 oz','1 lb = 0.45 kg','1 kg = 2.2 lb']],['Capacity',['1 pt = 0.47 L','1 L = 2.11 pint','1 qt = 0.95 L','1 L = 1.06 qt','1 gal = 3.79 L','1 L = 0.26 gal']]];
+$('convT').innerHTML=CV.map(c=>`<div><b>${c[0]}</b>${c[1].join('<br>')}</div>`).join('');
+const MR=[['Short Distance',5,3.1,'mi'],['Medium Distance',10,6.2,'mi'],['Medium Distance',20,12.4,'mi'],['Half Marathon',21.1,13.1,'km'],['Ultramarathon',100,62,'mi'],['Ironman Triathlon Swim',3.9,2.4,'km'],['Ironman Triathlon Bike',180.6,112,'km']];
+$('mar').innerHTML=MR.map((r,i)=>`<tr><td style="text-align:left">${r[0]}</td><td>${r[3]==='km'?`<input data-mr="${i}">`:r[1]}</td><td>${r[3]==='mi'?`<input data-mr="${i}">`:r[2]}</td></tr>`).join('');
+$('marC').onclick=()=>{ let ok=0; document.querySelectorAll('[data-mr]').forEach(inp=>{ const r=MR[+inp.dataset.mr]; if(checkIn(inp,r[3]==='km'?r[1]:r[2],r[3]==='km'?.6:.15)) ok++; }); $('marF').innerHTML=ok===7?'<span class="ok">All seven correct. 1 km = 0.62 mi, and 1 mi = 1.61 km.</span>':`<span class="no">${ok} of 7. Multiply km by 0.62 to get miles, or miles by 1.61 to get km.</span>`; };
+const AV=[['Length',5],['Width',4],['Height',2.5]];
+$('av').innerHTML=AV.map((r,i)=>`<tr><td style="font-weight:800">${r[0]}</td><td>${r[1]}</td><td><input data-av="${i}" data-u="in"></td><td><input data-av="${i}" data-u="ft"></td></tr>`).join('');
+$('avC').onclick=()=>{ let ok=0; document.querySelectorAll('[data-av]').forEach(inp=>{ const m=AV[+inp.dataset.av][1]; if(checkIn(inp,inp.dataset.u==='in'?m*39.37:m*3.28,.03)) ok++; }); $('avF').innerHTML=ok===6?'<span class="ok">5 m = 196.85 in. = 16.40 ft · 4 m = 157.48 in. = 13.12 ft · 2.5 m = 98.43 in. = 8.20 ft.</span>':`<span class="no">${ok} of 6. Scale up the ratio 1 m : 39.37 in. or 1 m : 3.28 ft.</span>`; };
+// 2.4
+const TT=[[.5,12.5],[1,25],[1.5,37.5],[2,50],[3,75],[3.5,87.5],[4,100]], GIVEN=[2];
+const hr=v=>Number.isInteger(v)?v:(Math.floor(v)?Math.floor(v):'')+F(1,2);
+$('tony').innerHTML=`<tr><th>Time (Hours)</th>${TT.map(t=>`<td>${hr(t[0])}</td>`).join('')}</tr><tr><th>Charge ($)</th>${TT.map((t,i)=>`<td>${GIVEN.includes(i)?'37.50':`<input data-tt="${i}">`}</td>`).join('')}</tr>`;
+$('tonyC').onclick=()=>{ let ok=0; document.querySelectorAll('[data-tt]').forEach(inp=>{ if(checkIn(inp,TT[+inp.dataset.tt][1],.001)) ok++; }); $('tonyF').innerHTML=ok===6?'<span class="ok">The unit rate is $25.00 per hour.</span>':`<span class="no">${ok} of 6. Start from 1${F(1,2)} hours for $37.50. What is the charge for ${F(1,2)} hour? For 1 hour?</span>`; tg(); };
+document.querySelectorAll('[data-ck]').forEach(b=>b.onclick=()=>{ const [id,v]=b.dataset.ck.split(':'); const ok=checkIn($(id),+v,.001); b.nextElementSibling.innerHTML=ok?' <span class="ok">✓</span>':' <span class="no">Use the unit rate.</span>'; });
+function tg(){ const s=$('tg'); s.innerHTML=''; const X=v=>40+v*65, Y=v=>230-v*2; sv('line',{x1:X(0),y1:Y(0),x2:X(4.2),y2:Y(0),stroke:'#13213C','stroke-width':2},s); sv('line',{x1:X(0),y1:Y(0),x2:X(0),y2:Y(105),stroke:'#13213C','stroke-width':2},s);
+ for(let h=1;h<=4;h++) tx(s,X(h),Y(0)+16,h,{'font-size':11}); for(let c=25;c<=100;c+=25){ tx(s,X(0)-6,Y(c)+4,c,{'font-size':11,'text-anchor':'end'}); sv('line',{x1:X(0),y1:Y(c),x2:X(4.2),y2:Y(c),stroke:'#E3E8EF'},s); }
+ sv('line',{x1:X(0),y1:Y(0),x2:X(4),y2:Y(100),stroke:'#1A9C8F','stroke-width':2.5},s); TT.forEach(([h,c])=>sv('circle',{cx:X(h),cy:Y(c),r:4.5,fill:'#13213C'},s)); tx(s,X(2),255,'Time (hours)',{'font-size':12,fill:'#0E7A70'}); tx(s,X(0)+8,Y(105)+4,'Charge ($)',{'font-size':12,fill:'#0E7A70','text-anchor':'start'}); }
+tg();
+</script></body></html>

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tagging Sharks · Interactive · Tier 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,800&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#1A9C8F;--teal-d:#0E7A70;--tl:#E3F3F1;--ink:#1B2433;--mute:#5B6778;--line:#D5DEE8;--navy:#13213C;--gold:#F2B233;--coral:#E8574F;--bg:#F5F8FA}
+*{box-sizing:border-box}body{margin:0;font-family:'DM Sans',Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#fff;border-bottom:4px solid var(--teal);padding:12px 22px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.lnum{background:var(--teal);color:#fff;font-family:'Archivo Black';font-size:30px;width:54px;height:54px;border-radius:10px;display:grid;place-items:center}
+header h1{margin:0;font-size:22px;color:var(--navy)}header p{margin:0;color:var(--mute);font-size:13px}
+.src{margin-left:auto;font-size:12px;color:var(--mute);text-align:right}
+nav{display:flex;gap:6px;padding:12px 22px 0;flex-wrap:wrap}
+nav button{all:unset;cursor:pointer;padding:10px 16px;border-radius:10px 10px 0 0;background:#E6ECF2;font-weight:800;color:var(--mute);font-size:14px}
+nav button[aria-selected=true]{background:#fff;color:var(--teal-d);box-shadow:0 -3px 0 var(--teal) inset}
+nav button:focus-visible{outline:2px solid var(--teal)}
+main{padding:0 22px 26px}
+.panel{background:#fff;border:1.5px solid var(--line);border-radius:0 14px 14px 14px;padding:16px 18px}
+.acthead{display:flex;align-items:stretch;margin-bottom:12px}
+.acthead .n{background:var(--navy);color:#fff;padding:6px 10px;font-size:10px;font-weight:800;letter-spacing:.1em;text-align:center;line-height:1.1}
+.acthead .n b{display:block;font-family:'Archivo Black';font-size:24px;letter-spacing:0;font-weight:400}
+.acthead .t{background:var(--teal);color:#fff;font-weight:800;font-size:19px;padding:8px 16px;display:flex;align-items:center;border-radius:0 10px 10px 0;letter-spacing:.02em}
+.grid{display:grid;grid-template-columns:1fr 330px;gap:16px}@media(max-width:980px){.grid{grid-template-columns:1fr}}
+.rules{background:var(--tl);border-radius:12px;padding:10px 14px;font-size:14.5px;line-height:1.45}
+.rules ol{margin:4px 0 0 18px;padding:0}.rules li{margin:3px 0}
+.stage{position:relative;background:linear-gradient(#FBFDFE,#F2F6F9);border:1.5px solid var(--line);border-radius:14px;overflow:hidden;margin-top:12px}
+.stage svg{display:block;width:100%;height:auto}
+.prob{font-family:'Archivo Black';font-size:30px;color:var(--navy)}
+.ctrls{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+.btn{all:unset;cursor:pointer;background:var(--teal);color:#fff;font-weight:800;padding:10px 14px;border-radius:10px;font-size:14.5px;box-shadow:0 3px 0 var(--teal-d)}
+.btn.alt{background:#fff;color:var(--ink);border:2px solid var(--line);box-shadow:none;padding:8px 12px}
+.btn.gold{background:var(--gold);color:var(--navy);box-shadow:0 3px 0 #C58B00}
+.btn:disabled,.btn[disabled]{opacity:.4;cursor:not-allowed}
+.btn:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+.msg{min-height:26px;margin-top:10px;font-weight:700;font-size:15px}.ok{color:#0B7A4B}.no{color:#B42318}.hint{color:var(--mute)}
+table.q{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}
+table.q th{background:var(--tl);color:var(--teal-d);font-size:12px;padding:7px 6px;border:1.5px solid #BFE0DC}
+table.q td{border:1.5px solid var(--line);padding:7px 6px;text-align:center;height:38px}
+table.q td:first-child{font-weight:800;font-size:16px;cursor:pointer}
+table.q tr.cur td{background:#FFF8E5}
+table.q tr:hover td:first-child{color:var(--teal-d)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{all:unset;cursor:pointer;border:2px solid var(--line);border-radius:10px;padding:6px 10px;font-weight:800;font-size:14.5px;background:#fff}
+.chip.cur{border-color:var(--teal);background:var(--tl)}.chip.done{border-color:#9ED7B4;background:#F1FAF4}
+.chip:focus-visible{outline:2px solid var(--teal)}
+.side h3{margin:12px 0 4px;font-size:13px;letter-spacing:.08em;color:var(--mute)}
+.mode{display:inline-flex;border:2px solid var(--line);border-radius:10px;overflow:hidden}
+.mode button{all:unset;cursor:pointer;padding:6px 10px;font-weight:800;font-size:13px;color:var(--mute)}
+.mode button[aria-pressed=true]{background:var(--navy);color:#fff}
+.wex{border:2px solid var(--teal);border-radius:4px;padding:0;margin-top:4px}
+.wex .lab{display:inline-block;background:var(--teal);color:#fff;font-weight:800;font-size:12px;letter-spacing:.06em;padding:3px 10px}
+.wex .body{padding:10px 14px}
+.cap{font-size:15px;line-height:1.45;min-height:44px}
+input.ans{width:80px;font-size:20px;padding:6px 8px;border:2px solid var(--line);border-radius:8px;font-family:inherit;font-weight:700}
+.foot{margin-top:14px;font-size:12px;color:var(--mute)}
+#walker{transition:transform .5s linear}
+.leg{transform-origin:50% 4px}
+.walking .legA{animation:swingA .5s linear infinite}.walking .legB{animation:swingB .5s linear infinite}
+.walking .armA{animation:swingB .5s linear infinite}.walking .armB{animation:swingA .5s linear infinite}
+@keyframes swingA{0%,100%{transform:rotate(16deg)}50%{transform:rotate(-16deg)}}
+@keyframes swingB{0%,100%{transform:rotate(-16deg)}50%{transform:rotate(16deg)}}
+@media (prefers-reduced-motion:reduce){#walker{transition:none}.walking .legA,.walking .legB,.walking .armA,.walking .armB{animation:none}}
+
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-size:.78em;line-height:1;margin:0 2px}
+.fr span:first-child{border-bottom:2px solid currentColor;padding:0 3px 1px}.fr span:last-child{padding-top:1px}
+.q{border-top:1px solid #EEF2F6;padding:8px 0;font-size:14.5px;line-height:1.45}.q b.n{color:var(--teal-d);margin-right:4px}
+.q .row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:6px}
+.opt{border:2px solid var(--line);background:#fff;border-radius:9px;padding:5px 10px;font:700 14px 'DM Sans';cursor:pointer;color:var(--ink)}
+.opt.right{border-color:#9ED7B4;background:#F1FAF4;color:#0B7A4B}.opt.wrong{border-color:#F3B4AE;background:#FFF6F5}
+.fb{font-size:13.5px;font-weight:700;margin-top:4px}
+.tbl{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}.tbl td,.tbl th{border:1px solid #E3E8EF;padding:5px 7px;text-align:center}.tbl th{background:var(--tl);color:var(--teal-d)}
+input.sm{width:70px;font-size:15px;padding:4px 6px}
+select.sel{font:700 14px 'DM Sans';padding:5px 6px;border:2px solid var(--line);border-radius:8px;background:#fff}
+.sec{font-weight:800;color:var(--navy);margin:16px 0 2px;font-size:17px}
+.cardgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:8px}
+.card{border:2px dashed #B9C4D0;border-radius:10px;background:#fff;padding:6px;cursor:pointer;text-align:center;min-height:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800}
+.card.sel{border:2.5px solid var(--teal);background:var(--tl)}.card.done{border:2px solid #9ED7B4;background:#F4FBF7;cursor:default}.card.bad{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+
+.peek{display:inline-block;background:var(--gold);color:var(--navy);font-weight:800;font-size:11px;letter-spacing:.08em;border-radius:6px;padding:2px 8px;margin-left:8px;vertical-align:middle}
+.prop{font-family:'Archivo Black';font-size:22px;color:var(--navy);display:inline-flex;align-items:center;gap:8px}
+.slots{display:inline-flex;align-items:center;gap:8px;font-family:'Archivo Black';font-size:20px;color:var(--navy)}
+.slot{display:inline-flex;flex-direction:column;align-items:center;gap:3px}
+.slot span{min-width:150px;min-height:30px;border:2px dashed #B9C4D0;border-radius:8px;display:grid;place-items:center;font:800 13px 'DM Sans';padding:3px 6px;background:#fff;cursor:pointer}
+.slot hr{width:100%;border:0;border-top:3px solid var(--navy);margin:0}
+.tiles{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.tile{border:2px solid var(--teal);background:var(--tl);border-radius:8px;padding:5px 9px;font-weight:800;font-size:13px;cursor:pointer}.tile.used{opacity:.3;cursor:default}
+.made{font-size:14px;margin-top:6px}
+.me{font-family:'Archivo Black';font-size:30px;color:var(--navy);text-align:center;margin:10px 0}
+.me .m{color:#0E7A70;border-bottom:4px solid #9ED7CF}.me .e{color:#B42318;border-bottom:4px solid #F3B4AE}
+.wrk{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}@media(max-width:900px){.wrk{grid-template-columns:1fr}}
+.wrk>div{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;font-size:14.5px;line-height:1.6}
+</style></head><body>
+<header><div class="lnum">3</div><div><h1>Tagging Sharks · Means and Extremes <span class="peek">PROLOGUE · OPTIONAL SNEAK PEEK</span></h1><p>Interactive whole-group lesson · Activities 3.1 and 3.2</p></div>
+<div class="src">Adapted from Carnegie Learning, Grade 6 Accelerated<br>Module 5 · Topic 2 · Lesson 3 · Beat the Simulator Prologue 4 and 5</div></header>
+<nav role="tablist"><button role="tab" aria-selected="true" data-p="a1">Activity 3.1 · Maintaining Equality with Proportions</button><button role="tab" aria-selected="false" data-p="a2">Activity 3.2 · Means and Extremes</button></nav>
+<main>
+<section class="panel" id="a1">
+ <div class="acthead"><div class="n">ACTIVITY<b>3.1</b></div><div class="t">Maintaining Equality with Proportions</div></div>
+ <div class="rules">Because it is impossible to count each individual animal, marine biologists use the <b>capture-recapture method</b>. They randomly catch and tag a number of sharks. After a period of time, they recapture a second sample and count the total number of sharks as well as the number of recaptured tagged sharks. Then they use proportions to estimate the population. Biologists originally caught and tagged <b>24</b> sharks off the coast of Cape Cod, Massachusetts. The next month, they caught <b>80</b> sharks with <b>8</b> of them already tagged.</div>
+ <div class="stage"><svg id="bay" viewBox="0 0 900 320"></svg></div>
+ <div class="ctrls"><button class="btn" id="s1">1 · Tag 24 sharks</button><button class="btn" id="s2" disabled>2 · A month passes</button><button class="btn" id="s3" disabled>3 · Catch 80 sharks</button><span class="mode" id="smode"><button aria-pressed="true" data-m="book">Book data</button><button aria-pressed="false" data-m="sim">Random catch</button></span><button class="btn alt" id="s0">Start over</button></div>
+ <div class="msg" id="sMsg"></div>
+ <div class="grid"><div>
+  <div class="q">Biologists set up this proportion. Let <b>p</b> represent the total shark population off the coast of Cape Cod.<div class="row"><span class="prop">${'P0'}</span></div></div>
+  <div class="q"><b class="n">1.</b>Write three additional different proportions you could use. <span class="hint">Click a tile, then a box.</span>
+   <div class="row"><span class="slots"><span class="slot"><span data-s="0"></span><hr><span data-s="1"></span></span>=<span class="slot"><span data-s="2"></span><hr><span data-s="3"></span></span></span><button class="btn alt" id="pChk">Check</button><button class="btn alt" id="pClr">Clear</button></div>
+   <div class="tiles" id="tiles"></div><div class="fb" id="pFb"></div><div class="made" id="made"></div></div>
+  <div class="q"><b class="n">2.</b>Estimate the total shark population. p ≈ <input class="ans sm" id="pop"> sharks <button class="btn alt" id="popC">Check</button><div class="fb" id="popF"></div></div>
+  <div class="q"><b class="n">4.</b>Wildlife biologists originally tagged 240 deer. The next month, they observed 180 deer, of which 30 were tagged. Approximately how many deer are in the refuge? <input class="ans sm" id="deer"> deer <button class="btn alt" id="deerC">Check</button><div class="fb" id="deerF"></div></div>
+ </div><div class="side"><h3>5–6. REWRITE A PROPORTION</h3><p class="hint" style="font-size:13px;margin:2px 0">A proportion of the form <span class="fr"><span>a</span><span>b</span></span> = <span class="fr"><span>c</span><span>d</span></span> can be written in many different ways. Which of these maintain equality?</p><div id="rw"></div><div class="fb" id="rwF"></div>
+  <p class="foot" style="font-size:13px">3. Did any of the proportions seem more efficient than the others? Ask: which one puts p in a numerator?</p></div></div>
+</section>
+
+<section class="panel" id="a2" hidden>
+ <div class="acthead"><div class="n">ACTIVITY<b>3.2</b></div><div class="t">Solving Proportions with Means and Extremes</div></div>
+ <div class="rules">The Ready Steady Battery Company tests batteries and uses a proportion to predict how many might be defective. On Friday, the quality controller found that of the 320 batteries tested, 8 were defective. If the company shipped a total of 3200 batteries, how many might be defective?</div>
+ <div class="wrk" style="margin-top:10px" id="methods"></div>
+ <div class="ctrls"><button class="btn alt" id="mNext">Show the next method</button></div>
+ <div class="q"><b class="n">1–2.</b>How are Parker’s and John David’s methods similar? What did Nora do?<div class="row" data-q="m1" data-yes="Yes. Parker and John David both scaled up by 10. Nora scaled down to 1 : 40 first, then scaled up to 3200."><button class="opt" data-ok="1">Both scaled up by 10; Nora scaled down, then up</button><button class="opt" data-why="Look at the ×10 arrows in both methods.">They used different scale factors</button></div><div class="fb"></div></div>
+ <div class="grid"><div>
+  <div class="sec">Means and extremes</div>
+  <div class="rules">In a proportion written a : b = c : d, the product of the two values in the middle (the <b>means</b>) equals the product of the two values on the outside (the <b>extremes</b>): bc = ad, when b ≠ 0 and d ≠ 0. Multiplying the means and extremes is like “cross-multiplying.”</div>
+  <div class="ctrls" id="meChips"></div>
+  <div class="me" id="me"></div>
+  <div class="ctrls"><button class="btn alt" id="meM">Highlight the means</button><button class="btn alt" id="meE">Highlight the extremes</button><button class="btn" id="meP">Set the products equal</button></div>
+  <div class="msg" id="meMsg"></div>
+ </div><div class="side"><h3>4. SOLVE EACH PROPORTION</h3><div id="q4"></div>
+  <div class="q"><b class="n">5.</b>The equations 3 = <span class="fr"><span>(7)(6)</span><span>14</span></span>, 14 = <span class="fr"><span>(7)(6)</span><span>3</span></span>, 6 = <span class="fr"><span>(3)(14)</span><span>7</span></span> and 7 = <span class="fr"><span>(3)(14)</span><span>6</span></span> all come from 7 : 14 = 3 : 6. Why are they all true?<div class="row" data-q="b5" data-yes="Yes. Each one divides both sides of (14)(3) = (7)(6) by the same number, so the balance is maintained."><button class="opt" data-ok="1">Both sides divided by the same number</button><button class="opt" data-why="Start from 42 = 42. What was done to both sides?">Different operations on each side</button></div><div class="fb"></div></div></div></div>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const sv=(n,a,p)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',n);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+const tx=(p,x,y,t,o)=>{const e=sv('text',Object.assign({x,y,'text-anchor':'middle','font-size':15,'font-weight':700,fill:'#13213C'},o||{}),p);e.textContent=t;return e};
+const anim=(ms,f,done)=>{const t0=performance.now();const st=t=>{const k=Math.min(1,(t-t0)/ms),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;f(e);k<1?requestAnimationFrame(st):done&&done()};requestAnimationFrame(st)};
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const say=(id,t,c)=>{$(id).innerHTML=t?`<span class="${c||'hint'}">${t}</span>`:''};
+const frac=(n,d)=>`<span class="fr"><span>${n}</span><span>${d}</span></span>`;
+const near=(a,b)=>Math.abs(a-b)<1e-6;
+function num(v){v=String(v).trim().replace(/[$,\s]/g,'').replace('−','-');if(/^-?\d+\/\d+$/.test(v)){const[a,b]=v.split('/').map(Number);return b?a/b:NaN}return v===''?NaN:Number(v)}
+function tabs(){const bs=[...document.querySelectorAll('nav button')];bs.forEach(b=>b.onclick=()=>{bs.forEach(x=>x.setAttribute('aria-selected',x===b));bs.forEach(x=>$(x.dataset.p).hidden=x!==b);window.scrollTo(0,0)})}
+function opts(){document.querySelectorAll('[data-q]').forEach(r=>r.querySelectorAll('.opt').forEach(o=>o.onclick=()=>{r.querySelectorAll('.opt').forEach(x=>x.classList.remove('right','wrong'));o.classList.add(o.dataset.ok?'right':'wrong');const fb=r.parentElement.querySelector('.fb');if(fb)fb.innerHTML=o.dataset.ok?`<span class="ok">${r.dataset.yes||'Yes.'}</span>`:`<span class="no">${o.dataset.why||r.dataset.no||'Not quite. Look again.'}</span>`}))}
+function checkIn(inp,want,tol){const v=num(inp.value),ok=!isNaN(v)&&Math.abs(v-want)<=(tol??1e-6);inp.style.borderColor=ok?'#0B7A4B':'#B42318';inp.style.background=ok?'#F1FAF4':'#FFF6F5';return ok}
+
+tabs(); opts();
+// ---------- bay simulation ----------
+const N=240; let S, mode='book';
+function seed(){ let r=7; return ()=>{ r=(r*16807)%2147483647; return r/2147483647; }; }
+function reset(){ const R=seed(); S={stage:0,sh:Array.from({length:N},()=>({x:30+R()*840,y:40+R()*250,t:false,c:false,a:R()*6.28})),net:null}; $('s1').disabled=false; $('s2').disabled=$('s3').disabled=true; say('sMsg','The bay holds an unknown number of sharks. Can we count them all?'); draw(); }
+function shark(g,x,y,col,ang){ const e=sv('g',{transform:`translate(${x} ${y}) rotate(${Math.cos(ang)>0?0:180})`},g); sv('path',{d:'M-9 0 Q-2 -5 8 0 Q-2 5 -9 0 Z M-9 0 L-13 -4 L-13 4 Z M-1 -3 L2 -8 L4 -2 Z',fill:col},e); }
+function draw(){ const s=$('bay'); s.innerHTML=''; sv('rect',{x:0,y:0,width:900,height:320,fill:'#DCEFF7'},s); for(let i=0;i<6;i++) sv('path',{d:`M0 ${30+i*50} Q225 ${20+i*50} 450 ${30+i*50} T900 ${30+i*50}`,fill:'none',stroke:'#C4E2EE','stroke-width':2},s);
+ S.sh.filter(f=>!f.c).forEach(f=>shark(s,f.x,f.y,f.t?'#F2B233':'#6B8CA3',f.a));
+ if(S.net){ sv('rect',{x:S.net.x,y:S.net.y,width:S.net.w,height:S.net.h,fill:'rgba(255,255,255,.88)',stroke:'#13213C','stroke-width':3,'stroke-dasharray':'8 5',rx:10},s); tx(s,S.net.x+S.net.w/2,S.net.y+S.net.h+18,'second sample',{'font-size':13}); }
+ S.sh.filter(f=>f.c).forEach(f=>shark(s,f.x,f.y,f.t?'#E8574F':'#13213C',f.a));
+ const tg=S.sh.filter(f=>f.t).length, cc=S.sh.filter(f=>f.c).length, ct=S.sh.filter(f=>f.c&&f.t).length;
+ tx(s,890,24,`tagged: ${tg}${cc?` · caught: ${cc} · tagged in the catch: ${ct}`:''}`,{'text-anchor':'end',fill:'#13213C'}); }
+$('s1').onclick=()=>{ const idx=[...Array(N).keys()].sort((a,b)=>S.sh[a].x-S.sh[b].x).slice(0,24); idx.forEach(i=>S.sh[i].t=true); draw(); $('s1').disabled=true; $('s2').disabled=false; say('sMsg','24 sharks caught near the shore, tagged (gold) and released back into the bay.'); };
+$('s2').onclick=()=>{ const R=seed(); const from=S.sh.map(f=>({x:f.x,y:f.y})), to=S.sh.map((f,i)=>({x:30+Math.random()*840,y:40+Math.random()*250}));
+ anim(1800,e=>{ S.sh.forEach((f,i)=>{ f.x=from[i].x+(to[i].x-from[i].x)*e; f.y=from[i].y+(to[i].y-from[i].y)*e; }); draw(); },()=>{ $('s2').disabled=true; $('s3').disabled=false; say('sMsg','A month later, the tagged sharks have mixed in with the rest of the population.'); }); };
+$('s3').onclick=()=>{ $('s3').disabled=true; S.sh.forEach(f=>f.c=false);
+ if(mode==='book'){ const tg=S.sh.filter(f=>f.t), un=S.sh.filter(f=>!f.t); [...tg.slice(0,8),...un.slice(0,72)].forEach(f=>f.c=true); }
+ else { const sh=[...S.sh]; for(let i=sh.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [sh[i],sh[j]]=[sh[j],sh[i]]; } sh.length=80; sh.forEach(f=>f.c=true); }
+ const caught=S.sh.filter(f=>f.c); const net={x:520,y:60,w:340,h:220}; caught.forEach((f,i)=>{ f._x=f.x; f._y=f.y; f.tx=net.x+16+(i%16)*20; f.ty=net.y+24+Math.floor(i/16)*40; });
+ anim(1500,e=>{ S.net=net; caught.forEach(f=>{ f.x=f._x+(f.tx-f._x)*e; f.y=f._y+(f.ty-f._y)*e; }); draw(); },()=>{ const ct=caught.filter(f=>f.t).length;
+  say('sMsg',`Caught 80 sharks: ${ct} of them already tagged (red). ${mode==='sim'?`With this random catch, ${frac(24,'p')} = ${frac(ct,80)} gives p ≈ ${ct?Math.round(24*80/ct):'?'}. Try again: each catch gives a slightly different estimate.`:'Now set up a proportion.'}`,'ok'); }); };
+document.querySelectorAll('#smode button').forEach(b=>b.onclick=()=>{ document.querySelectorAll('#smode button').forEach(x=>x.setAttribute('aria-pressed',x===b)); mode=b.dataset.m; reset(); });
+$('s0').onclick=reset; reset();
+// ---------- proportion builder ----------
+const Q=['24 tagged sharks','p total sharks','8 recaptured tagged sharks','80 total sharks'];
+document.querySelector('.prop').innerHTML=`${frac(Q[0],Q[1])} = ${frac(Q[2],Q[3])}`;
+const V={0:24,1:'p',2:8,3:80}; let slots=[null,null,null,null], pick=null; const made=new Set();
+function tiles(){ $('tiles').innerHTML=Q.map((q,i)=>`<span class="tile ${slots.includes(i)?'used':''} ${pick===i?'sel':''}" data-t="${i}" style="${pick===i?'background:var(--gold)':''}">${q}</span>`).join('');
+ document.querySelectorAll('.tile').forEach(t=>t.onclick=()=>{ const i=+t.dataset.t; if(slots.includes(i)) return; pick=i; tiles(); });
+ document.querySelectorAll('[data-s]').forEach(sl=>{ const k=+sl.dataset.s; sl.textContent=slots[k]==null?'':Q[slots[k]]; sl.onclick=()=>{ if(slots[k]!=null){ slots[k]=null; } else if(pick!=null){ slots[k]=pick; pick=null; } tiles(); }; }); }
+// valid: a/b=c/d with a=24(tag),b=p,c=8,d=80 ; valid arrangements of (0,1,2,3)
+const VALID=['0,1,2,3','2,3,0,1','1,0,3,2','3,2,1,0','0,2,1,3','2,0,3,1','1,3,0,2','3,1,2,0'];
+$('pChk').onclick=()=>{ if(slots.includes(null)) return $('pFb').innerHTML='<span class="no">Fill all four boxes.</span>'; const key=slots.join(',');
+ if(!VALID.includes(key)) return $('pFb').innerHTML='<span class="no">That breaks the relationship. Tagged sharks compare to the total population the same way tagged sharks in the catch compare to the whole catch.</span>';
+ if(key==='0,1,2,3') return $('pFb').innerHTML='<span class="no">That is the biologists’ proportion. Write a different one.</span>';
+ made.add(key); $('made').innerHTML=[...made].map(k=>{ const a=k.split(',').map(Number); return `<div>${frac(Q[a[0]],Q[a[1]])} = ${frac(Q[a[2]],Q[a[3]])}</div>`; }).join('');
+ $('pFb').innerHTML=`<span class="ok">That proportion maintains equality. ${made.size>=3?'Three new proportions!':`${3-made.size} more to go.`}</span>`; slots=[null,null,null,null]; tiles(); };
+$('pClr').onclick=()=>{ slots=[null,null,null,null]; pick=null; tiles(); }; tiles();
+$('popC').onclick=()=>{ $('popF').innerHTML=checkIn($('pop'),240)?'<span class="ok">About 240 sharks off the coast of Cape Cod: 8 of 80 is one tenth, so 24 is one tenth of the population.</span>':'<span class="no">8 out of 80 is what fraction? Then 24 is that fraction of p.</span>'; };
+$('deerC').onclick=()=>{ $('deerF').innerHTML=checkIn($('deer'),1440)?`<span class="ok">${frac(240,'d')} = ${frac(30,180)}, so about 1440 deer.</span>`:'<span class="no">Set up tagged : total = tagged in sample : sample.</span>'; };
+const RW=[[`${frac('b','a')} = ${frac('d','c')}`,1],[`${frac('a','c')} = ${frac('b','d')}`,1],[`${frac('d','b')} = ${frac('c','a')}`,1],[`${frac('a','d')} = ${frac('c','b')}`,0],[`${frac('c','d')} = ${frac('a','b')}`,1],[`${frac('b','c')} = ${frac('a','d')}`,0]];
+$('rw').innerHTML=RW.map((r,i)=>`<div class="q" style="display:flex;align-items:center;gap:8px;padding:5px 0"><span class="prop" style="font-size:18px;min-width:110px">${r[0]}</span><button class="opt" data-rw="${i}" data-v="1">maintains equality</button><button class="opt" data-rw="${i}" data-v="0">does not</button></div>`).join('');
+document.querySelectorAll('[data-rw]').forEach(b=>b.onclick=()=>{ const r=RW[+b.dataset.rw], ok=(+b.dataset.v)===r[1]; document.querySelectorAll(`[data-rw="${b.dataset.rw}"]`).forEach(x=>x.classList.remove('right','wrong')); b.classList.add(ok?'right':'wrong');
+ $('rwF').innerHTML=ok?'<span class="ok">Right. Test it with numbers: 2/4 = 3/6.</span>'.replace('2/4 = 3/6',`${frac(2,4)} = ${frac(3,6)}`):`<span class="no">Test it with ${frac(2,4)} = ${frac(3,6)}: put a = 2, b = 4, c = 3, d = 6 and compare both sides.</span>`; });
+// ---------- 3.2 methods ----------
+const M=[['John David',`${frac('8 defective batteries','320 batteries')} = ${frac('d defective batteries','3200 batteries')}<br>×10 on top and bottom: ${frac(8,320)} = ${frac('d',3200)}, d = 80<br>So, 80 batteries might be defective.`],
+ ['Parker',`8 defective batteries : 320 batteries<br>×10 &nbsp;&nbsp;×10<br>d defective batteries : 3200 batteries<br>d = 80. About 80 batteries will probably be defective.`],
+ ['Nora',`${frac('8 defective batteries','320 batteries')} ÷8 → ${frac('1 defective battery','40 batteries')} ×80 → ${frac('80 defective batteries','3200 batteries')}`],
+ ['Natalie',`8 : 320 = 1 : 40 and 1 : 40 = 80 : 3200<br>(8)(40) = 320 and (320)(1) = 320 … the two middle numbers have the same product as the two outside numbers. So, I can solve any proportion by setting these two products equal to each other.`]];
+let mi=0; const showM=()=>$('methods').innerHTML=M.slice(0,mi).map(m=>`<div><b>${m[0]}</b><div>${m[1]}</div></div>`).join(''); $('mNext').onclick=()=>{ mi=Math.min(mi+1,4); showM(); };
+const ME=[{a:7,b:'14',c:3,d:6,u:['books','days']},{a:8,b:320,c:1,d:40},{a:8,b:320,c:'d',d:3200}]; let me=ME[0], hl='';
+function drawMe(){ const f=v=>`${v}`; $('me').innerHTML=`<span class="${hl==='e'?'e':''}">${me.a}</span> : <span class="${hl==='m'?'m':''}">${me.b}</span> = <span class="${hl==='m'?'m':''}">${me.c}</span> : <span class="${hl==='e'?'e':''}">${me.d}</span>`; }
+$('meChips').innerHTML=ME.map((m,i)=>`<button class="chip ${i?'':'cur'}" data-me="${i}">${m.a} : ${m.b} = ${m.c} : ${m.d}</button>`).join('');
+document.querySelectorAll('[data-me]').forEach(c=>c.onclick=()=>{ document.querySelectorAll('[data-me]').forEach(x=>x.classList.toggle('cur',x===c)); me=ME[+c.dataset.me]; hl=''; drawMe(); say('meMsg',''); });
+$('meM').onclick=()=>{ hl='m'; drawMe(); say('meMsg',`The means: ${me.b} and ${me.c}.`); }; $('meE').onclick=()=>{ hl='e'; drawMe(); say('meMsg',`The extremes: ${me.a} and ${me.d}.`); };
+$('meP').onclick=()=>{ const n=v=>typeof v==='number'?v:null; if(me.c==='d') say('meMsg',`(320)(d) = (8)(3200) → 320d = 25,600 → d = 25,600 ÷ 320 = 80.`,'ok'); else say('meMsg',`(${me.b})(${me.c}) = (${me.a})(${me.d}) → ${me.b*me.c} = ${me.a*me.d}. The products are equal, so it is a proportion.`,'ok'); };
+drawMe();
+const Q4=[[`a. ${frac('3 granola bars','420 calories')} = ${frac('g granola bars','140 calories')}`,'g',1],[`b. 8 correct : 15 questions = 24 correct : q questions`,'q',45],[`c. ${frac('$9','7.5 miles')} = ${frac('d dollars','5 miles')}`,'d',6]];
+$('q4').innerHTML=Q4.map((q,i)=>`<div class="q">${q[0]}<div class="row">${q[1]} = <input class="ans sm" id="q4_${i}"><button class="btn alt" data-q4="${i}">Check</button></div><div class="fb" id="q4f_${i}"></div></div>`).join('');
+document.querySelectorAll('[data-q4]').forEach(b=>b.onclick=()=>{ const i=+b.dataset.q4; $('q4f_'+i).innerHTML=checkIn($('q4_'+i),Q4[i][2])?'<span class="ok">Which method did you use? Explain it to a partner.</span>':'<span class="no">Try setting the product of the means equal to the product of the extremes.</span>'; });
+</script></body></html>
