@@ -103,10 +103,10 @@ function front(s){const o=overall(s);let rows="";
  WORLDS.forEach(w=>{const p=wpct(s,w.ses);
   rows+='<tr class="band"><td colspan="3" style="background:'+w.color+'">'+(w.id?w.short.toUpperCase()+': ':'PROLOGUE: ')+w.name.toUpperCase()+' · '+w.range+'</td><td class="r" colspan="2" style="background:'+w.color+'">'+(p==null?'Simulator ____%':'Simulator '+p+'% &nbsp;'+pill(p))+'</td></tr>';
   w.days.forEach(d=>{ if(d.boss){rows+='<tr class="boss"><td>'+d.date+'</td><td colspan="4"><b>'+esc(d.name)+'</b> &nbsp;&nbsp; My goal <span class="blank"></span>% &nbsp;&nbsp; My score <span class="blank"></span>% &nbsp;&nbsp; Beat the simulator? ☐ Yes ☐ Not yet</td></tr>';}
-   else rows+='<tr><td>'+d.date+'</td><td>'+(d.kind==="Side Quest"?'<i>Side Quest</i>':esc(d.name))+'</td><td>'+(d.et?'<span class="blank"></span> / 3':'')+'</td><td class="ses">'+(d.etses||[]).map(x=>'☐ '+x).join(' &nbsp;')+'</td><td><span class="blank"></span> XP</td></tr>';});
+   else rows+='<tr><td>'+d.date+'</td><td>'+(d.kind==="Side Quest"?'<i>Side Quest</i>':esc(d.name))+'</td><td>'+(d.et?'<span class="blank"></span> / 5':'')+'</td><td class="ses">'+(d.etses||[]).map(x=>'☐ '+x).join(' &nbsp;')+'</td><td><span class="blank"></span> XP</td></tr>';});
  });
  return '<div class="sheet">'+header(s,o,'Simulator Response · Mar 8 – Apr 16, 2027 · Math STAAR Apr 20')+
-  '<div class="how"><b>HOW TO TAKE YOUR EXIT TICKET</b><span><i>1</i>Open the Exit Ticket Hub on our class Google Site.</span><span><i>2</i>Type your Player ID: <b>'+esc(s["Player ID"])+'</b> (first time only).</span><span><i>3</i>Pick today\'s mission and answer the 3 questions.</span><span><i>4</i>Record your growth for each SE.</span><span><i>5</i>Write your score and XP below, and check each SE you grew.</span></div>'+
+  '<div class="how"><b>HOW TO TAKE YOUR EXIT TICKET</b><span><i>1</i>Open the Exit Ticket Hub on our class Google Site.</span><span><i>2</i>Type your Player ID: <b>'+esc(s["Player ID"])+'</b> (first time only).</span><span><i>3</i>Pick today\'s mission and answer the 3 questions (5 points).</span><span><i>4</i>Record your growth for each SE.</span><span><i>5</i>Copy the score, XP and SEs you grew from the yellow box on your screen.</span></div>'+
   '<div class="sec">YOUR QUEST LOG · BEAT YOUR SIMULATOR SCORE IN EVERY WORLD</div>'+
   '<table><tr><th style="width:14%">DATE</th><th>MISSION</th><th style="width:12%">EXIT TICKET</th><th style="width:22%">SEs I GREW</th><th style="width:10%">XP</th></tr>'+rows+'</table>'+
   goalBlock(s)+'<div class="foot"><span>Beat the Simulator · Know it. Show it. Beat it.</span><span>Player Card</span></div></div>'}
@@ -117,7 +117,7 @@ function back(s){const o=overall(s);let rows="";
    rows+='<tr><td><b>'+se+'</b></td><td>'+DESC[se]+'</td><td><span class="res '+cls+'">'+lab+(isNaN(v)?'':' · '+Math.round(v)+'%')+'</span></td><td></td><td></td><td class="star">☆</td></tr>';});
  });
  return '<div class="sheet">'+header(s,o,'Growth Tracker · your simulator result for every SE')+
-  '<div class="note">After each exit ticket and Boss Battle, write your score for the SE. Star every SE where you beat your simulator result, and record it on the online exit ticket: each recorded star is 10 XP for you and your squad.</div>'+
+  '<div class="note">After each exit ticket and Boss Battle, write your points for each SE (for example 1 / 2) from the yellow box on your screen. Star every SE where you beat your simulator result, and record it on the online exit ticket: each recorded star is 10 XP for you and your squad.</div>'+
   '<table class="bk"><tr><th style="width:9%">SE</th><th>SKILL</th><th style="width:19%">MY SIMULATOR RESULT</th><th style="width:13%">EXIT TICKET</th><th style="width:13%">BOSS BATTLE</th><th style="width:9%">GROWTH</th></tr>'+rows+'</table>'+
   '<div class="foot"><span>Beat the Simulator · Know it. Show it. Beat it.</span><span>Back: Growth Tracker</span></div></div>'}
 function assignIds(st){const internal=$("idmode").value==="internal";const seq={};
