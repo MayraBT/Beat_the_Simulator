@@ -1,0 +1,103 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Final Boss · Full Simulator Run</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,800&display=swap" rel="stylesheet"><style>
+:root{--teal:#1A9C8F;--teal-d:#0E7A70;--tl:#E3F3F1;--ink:#1B2433;--mute:#5B6778;--line:#D5DEE8;--navy:#13213C;--gold:#F2B233;--coral:#E8574F;--bg:#F5F8FA}
+*{box-sizing:border-box}body{margin:0;font-family:'DM Sans',Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#fff;border-bottom:4px solid var(--teal);padding:12px 22px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.lnum{background:var(--teal);color:#fff;font-family:'Archivo Black';font-size:30px;width:54px;height:54px;border-radius:10px;display:grid;place-items:center}
+header h1{margin:0;font-size:22px;color:var(--navy)}header p{margin:0;color:var(--mute);font-size:13px}
+.src{margin-left:auto;font-size:12px;color:var(--mute);text-align:right}
+nav{display:flex;gap:6px;padding:12px 22px 0;flex-wrap:wrap}
+nav button{all:unset;cursor:pointer;padding:10px 16px;border-radius:10px 10px 0 0;background:#E6ECF2;font-weight:800;color:var(--mute);font-size:14px}
+nav button[aria-selected=true]{background:#fff;color:var(--teal-d);box-shadow:0 -3px 0 var(--teal) inset}
+nav button:focus-visible{outline:2px solid var(--teal)}
+main{padding:0 22px 26px}
+.panel{background:#fff;border:1.5px solid var(--line);border-radius:0 14px 14px 14px;padding:16px 18px}
+.acthead{display:flex;align-items:stretch;margin-bottom:12px}
+.acthead .n{background:var(--navy);color:#fff;padding:6px 10px;font-size:10px;font-weight:800;letter-spacing:.1em;text-align:center;line-height:1.1}
+.acthead .n b{display:block;font-family:'Archivo Black';font-size:24px;letter-spacing:0;font-weight:400}
+.acthead .t{background:var(--teal);color:#fff;font-weight:800;font-size:19px;padding:8px 16px;display:flex;align-items:center;border-radius:0 10px 10px 0;letter-spacing:.02em}
+.grid{display:grid;grid-template-columns:1fr 330px;gap:16px}@media(max-width:980px){.grid{grid-template-columns:1fr}}
+.rules{background:var(--tl);border-radius:12px;padding:10px 14px;font-size:14.5px;line-height:1.45}
+.rules ol{margin:4px 0 0 18px;padding:0}.rules li{margin:3px 0}
+.stage{position:relative;background:linear-gradient(#FBFDFE,#F2F6F9);border:1.5px solid var(--line);border-radius:14px;overflow:hidden;margin-top:12px}
+.stage svg{display:block;width:100%;height:auto}
+.prob{font-family:'Archivo Black';font-size:30px;color:var(--navy)}
+.ctrls{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+.btn{all:unset;cursor:pointer;background:var(--teal);color:#fff;font-weight:800;padding:10px 14px;border-radius:10px;font-size:14.5px;box-shadow:0 3px 0 var(--teal-d)}
+.btn.alt{background:#fff;color:var(--ink);border:2px solid var(--line);box-shadow:none;padding:8px 12px}
+.btn.gold{background:var(--gold);color:var(--navy);box-shadow:0 3px 0 #C58B00}
+.btn:disabled,.btn[disabled]{opacity:.4;cursor:not-allowed}
+.btn:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+.msg{min-height:26px;margin-top:10px;font-weight:700;font-size:15px}.ok{color:#0B7A4B}.no{color:#B42318}.hint{color:var(--mute)}
+table.q{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}
+table.q th{background:var(--tl);color:var(--teal-d);font-size:12px;padding:7px 6px;border:1.5px solid #BFE0DC}
+table.q td{border:1.5px solid var(--line);padding:7px 6px;text-align:center;height:38px}
+table.q td:first-child{font-weight:800;font-size:16px;cursor:pointer}
+table.q tr.cur td{background:#FFF8E5}
+table.q tr:hover td:first-child{color:var(--teal-d)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{all:unset;cursor:pointer;border:2px solid var(--line);border-radius:10px;padding:6px 10px;font-weight:800;font-size:14.5px;background:#fff}
+.chip.cur{border-color:var(--teal);background:var(--tl)}.chip.done{border-color:#9ED7B4;background:#F1FAF4}
+.chip:focus-visible{outline:2px solid var(--teal)}
+.side h3{margin:12px 0 4px;font-size:13px;letter-spacing:.08em;color:var(--mute)}
+.mode{display:inline-flex;border:2px solid var(--line);border-radius:10px;overflow:hidden}
+.mode button{all:unset;cursor:pointer;padding:6px 10px;font-weight:800;font-size:13px;color:var(--mute)}
+.mode button[aria-pressed=true]{background:var(--navy);color:#fff}
+.wex{border:2px solid var(--teal);border-radius:4px;padding:0;margin-top:4px}
+.wex .lab{display:inline-block;background:var(--teal);color:#fff;font-weight:800;font-size:12px;letter-spacing:.06em;padding:3px 10px}
+.wex .body{padding:10px 14px}
+.cap{font-size:15px;line-height:1.45;min-height:44px}
+input.ans{width:80px;font-size:20px;padding:6px 8px;border:2px solid var(--line);border-radius:8px;font-family:inherit;font-weight:700}
+.foot{margin-top:14px;font-size:12px;color:var(--mute)}
+#walker{transition:transform .5s linear}
+.leg{transform-origin:50% 4px}
+.walking .legA{animation:swingA .5s linear infinite}.walking .legB{animation:swingB .5s linear infinite}
+.walking .armA{animation:swingB .5s linear infinite}.walking .armB{animation:swingA .5s linear infinite}
+@keyframes swingA{0%,100%{transform:rotate(16deg)}50%{transform:rotate(-16deg)}}
+@keyframes swingB{0%,100%{transform:rotate(-16deg)}50%{transform:rotate(16deg)}}
+@media (prefers-reduced-motion:reduce){#walker{transition:none}.walking .legA,.walking .legB,.walking .armA,.walking .armB{animation:none}}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-size:.78em;line-height:1;margin:0 2px}
+.fr span:first-child{border-bottom:2px solid currentColor;padding:0 3px 1px}.fr span:last-child{padding-top:1px}
+.q{border-top:1px solid #EEF2F6;padding:8px 0;font-size:14.5px;line-height:1.45}.q b.n{color:var(--teal-d);margin-right:4px}
+.q .row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:6px}
+.opt{border:2px solid var(--line);background:#fff;border-radius:9px;padding:5px 10px;font:700 14px 'DM Sans';cursor:pointer;color:var(--ink)}
+.opt.right{border-color:#9ED7B4;background:#F1FAF4;color:#0B7A4B}.opt.wrong{border-color:#F3B4AE;background:#FFF6F5}
+.fb{font-size:13.5px;font-weight:700;margin-top:4px}
+.tbl{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}.tbl td,.tbl th{border:1px solid #E3E8EF;padding:5px 7px;text-align:center}.tbl th{background:var(--tl);color:var(--teal-d)}
+input.sm{width:70px;font-size:15px;padding:4px 6px}
+select.sel{font:700 14px 'DM Sans';padding:5px 6px;border:2px solid var(--line);border-radius:8px;background:#fff}
+.sec{font-weight:800;color:var(--navy);margin:16px 0 2px;font-size:17px}
+.cardgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:8px}
+.card{border:2px dashed #B9C4D0;border-radius:10px;background:#fff;padding:6px;cursor:pointer;text-align:center;min-height:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800}
+.card.sel{border:2.5px solid var(--teal);background:var(--tl)}.card.done{border:2px solid #9ED7B4;background:#F4FBF7;cursor:default}.card.bad{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+
+.bar{display:flex;height:34px;border-radius:9px;overflow:hidden;margin:6px 0 2px;font-size:12px;font-weight:800;color:#fff}.bar div{display:flex;align-items:center;justify-content:center;padding:0 4px;text-align:center;line-height:1.1}
+.legend{font-size:12.5px;color:var(--mute);margin-bottom:8px}
+.secard{border:1.5px solid var(--line);border-radius:14px;margin-top:10px;background:#fff;overflow:hidden}
+.secard summary{cursor:pointer;padding:10px 14px;display:flex;align-items:center;gap:10px;font-weight:800;color:var(--navy);list-style:none}.secard summary::-webkit-details-marker{display:none}
+.secard summary .se{font-family:'Archivo Black';font-weight:400;color:var(--teal-d);min-width:58px}.secard summary .role{margin-left:auto;font-size:12px;border-radius:7px;padding:2px 8px}
+.role.r3{background:#FDECEA;color:#B42318}.role.r2{background:#FFF5DC;color:#7A5600}.role.r1{background:#E3F3F1;color:#0E7A70}
+.secard .in{padding:2px 16px 14px;display:grid;grid-template-columns:1.25fr 1fr;gap:14px}@media(max-width:900px){.secard .in{grid-template-columns:1fr}}
+.box{border:1.5px solid var(--line);border-radius:12px;padding:9px 12px;font-size:14px;line-height:1.5;margin-top:8px}.box h5{margin:0 0 4px;font-size:12px;letter-spacing:.08em;color:var(--mute)}
+.box ol{margin:0;padding-left:20px}.mis{border-color:#F3B4AE;background:#FFF6F5}.ftm{border-style:dashed;border-color:#E0A24B;background:#FFFBF2}
+.ans{color:#0B7A4B;font-weight:800;display:none}.show .ans{display:inline}.show .ftm .ans{display:block;margin-top:4px}
+.links a{display:inline-block;margin:3px 6px 0 0;font-size:13px;font-weight:800;text-decoration:none;border:1.5px solid #BFE0DC;background:var(--tl);color:var(--teal-d);border-radius:8px;padding:3px 9px}
+.pct{width:64px;font:700 14px 'DM Sans';padding:3px 6px;border:2px solid var(--line);border-radius:8px;text-align:center}
+.item{border-top:1px solid #EEF2F6;padding:8px 0;font-size:14.5px;line-height:1.45}.item .k{font-weight:800;color:var(--teal-d)}
+.item .why{font-size:13px;color:#7A3B35;margin-top:3px}
+.station{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff}.stations{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px;margin-top:8px}
+.btnrow a.btn{text-decoration:none;display:inline-block;margin:4px 6px 0 0}
+</style></head><body>
+<header><div class="lnum">🏆</div><div><h1>Final Boss · Full Simulator Run</h1><p>Fri Apr 16 · 22 items · every Grade 6 STAAR SE from the Prologue and all four Worlds</p></div><div class="src">Beat the Simulator · Grade 6 Advanced<br><a href="../" style="color:var(--teal-d);font-weight:800">← All kits</a></div></header>
+<main style="padding-top:14px"><section class="panel" style="border-radius:14px">
+ <div class="grid"><div>
+  <div class="rules"><b>The plan.</b> A full simulator run students can beat: 22 original items aligned to how STAAR assesses each SE. Every student compares today’s result with their simulator score, by SE, on the Player Card. The last 15–25 minutes turn the results into each student’s personal STAAR study plan.</div>
+  <div class="sec">Run of show</div><div class="bar"><div style="flex:5;background:#F2B233">Booster · 5</div><div style="flex:45;background:#B42318">Final Boss · 45</div><div style="flex:15;background:#0E7A70">Respawn preview · 15</div><div style="flex:10;background:#5B6778">Podium finale · 10</div></div><div class="legend">72–75-minute block</div><div class="bar"><div style="flex:5;background:#F2B233">Booster · 5</div><div style="flex:50;background:#B42318">Final Boss · 50</div><div style="flex:25;background:#0E7A70">Respawn preview · 25</div><div style="flex:10;background:#5B6778">Podium finale · 10</div></div><div class="legend">90-minute block</div>
+  <div class="box"><h5>1 · FINAL BOSS · 45–50 MIN</h5>Students choose <b>Final Boss</b> in the exit-ticket app. STAAR conditions: scratch paper and the STAAR reference materials.</div>
+  <div class="box"><h5>2 · RESPAWN PREVIEW · 15–25 MIN</h5>Each student circles their two lowest SEs on the Player Card and opens that World’s kit: they read the reteach model and try the two re-check items. This becomes their personal STAAR study list.</div>
+  <div class="box"><h5>3 · PODIUM FINALE · 10 MIN</h5>Final podium, Level Up bonuses for every SE where the Final Boss beat the simulator, and the story finale.</div>
+ </div><div class="side"><h3>RUN IT</h3><div class="btnrow"><a class="btn" href="https://mayrabt.github.io/Beat_the_Simulator/exit-tickets/" target="_blank">🏆 Open Final Boss in the app</a><a class="btn alt" id="pdfFB" target="_blank">🖨️ Booklet and key (PDF)</a></div>
+  <h3>RESPAWN BY WORLD</h3><div><a class="btn alt" href="../world-1/" style="text-decoration:none;margin:4px 6px 0 0;display:inline-block">World 1: Number Forge kit</a><a class="btn alt" href="../world-2/" style="text-decoration:none;margin:4px 6px 0 0;display:inline-block">World 2: Equation Engine kit</a><a class="btn alt" href="../world-3/" style="text-decoration:none;margin:4px 6px 0 0;display:inline-block">World 3: Shape Shifters kit</a><a class="btn alt" href="../world-4/" style="text-decoration:none;margin:4px 6px 0 0;display:inline-block">World 4: Data Vault kit</a></div></div></div>
+ <div class="sec">Answer key</div><div><div class="item"><span class="k">1 · 6.2D</span> Which number is greatest? −<span class="fr"><span>1</span><span>4</span></span>, −0.3, −<span class="fr"><span>2</span><span>5</span></span>, −0.2<div>Answer: <b>D. −0.2</b></div></div><div class="item"><span class="k">2 · 6.3D</span> −18 + 7 − (−5)<div>Answer: <b>-6</b></div></div><div class="item"><span class="k">3 · 6.3E</span> <span class="fr"><span>3</span><span>8</span></span> ÷ <span class="fr"><span>3</span><span>4</span></span><div>Answer: <b>0.5</b></div></div><div class="item"><span class="k">4 · 6.3B</span> Which product is less than 40?<div>Answer: <b>C. 40 × <span class="fr"><span>7</span><span>8</span></span></b></div></div><div class="item"><span class="k">5 · 6.7A</span> Evaluate 20 − 2 × 3²<div>Answer: <b>2</b></div></div><div class="item"><span class="k">6 · 6.7D</span> Which is equivalent to 5(3x − 2)?<div>Answer: <b>B. 15x − 10</b></div></div><div class="item"><span class="k">7 · 6.4B</span> Which is the better buy?<div>Answer: <b>B. 10 pens for $6.50</b></div></div><div class="item"><span class="k">8 · 6.4H</span> How many centimeters are in 2.4 meters?<div>Answer: <b>240 cm</b></div></div><div class="item"><span class="k">9 · 6.5B</span> 36 is 45% of what number?<div>Answer: <b>80</b></div></div><div class="item"><span class="k">10 · 6.4G</span> Which is equivalent to 0.35?<div>Answer: <b>A. <span class="fr"><span>7</span><span>20</span></span></b></div></div><div class="item"><span class="k">11 · 6.6C</span> Which equation matches: x: 1, 2, 3 · y: 8, 9, 10?<div>Answer: <b>B. y = x + 7</b></div></div><div class="item"><span class="k">12 · 6.9A</span> No more than 8 players are on the field. Players p?<div>Answer: <b>C. p ≤ 8</b></div></div><div class="item"><span class="k">13 · 6.10A</span> Solve 6.5 + m = 20<div>Answer: <b>13.5</b></div></div><div class="item"><span class="k">14 · 6.10A</span> Solve n ÷ 6 = 9<div>Answer: <b>54</b></div></div><div class="item"><span class="k">15 · 6.8A</span> Can 5 cm, 9 cm and 13 cm form a triangle?<div>Answer: <b>A. Yes</b></div></div><div class="item"><span class="k">16 · 6.8D</span> Area of a trapezoid with bases 9 m and 15 m and height 6 m<div>Answer: <b>72 square meters</b></div></div><div class="item"><span class="k">17 · 6.8D</span> Volume of a prism 1<span class="fr"><span>1</span><span>2</span></span> × 4 × 5<div>Answer: <b>30 cubic units</b></div></div><div class="item"><span class="k">18 · 6.11A</span> Which point is in Quadrant IV?<div>Answer: <b>B. (2, −3)</b></div></div><div class="item"><span class="k">19 · 6.12C</span> Mean of 7, 11, 15, 19<div>Answer: <b>13</b></div></div><div class="item"><span class="k">20 · 6.13A</span> In a box plot, what percent of the data is between the median and Q3?<div>Answer: <b>A. 25%</b></div></div><div class="item"><span class="k">21 · 6.14C</span> Balance $318.75, withdrawal $60.25, deposit $112.00. New balance?<div>Answer: <b>370.5 dollars</b></div></div><div class="item"><span class="k">22 · 6.14H</span> Which earns more over a lifetime: $48,000 for 47 years or $55,000 for 43 years?<div>Answer: <b>B. $55,000 for 43 years</b></div></div></div></section></main>
+<script>const u="https://drive.google.com/file/d/1yvJa0MAUpRgSv44MtELUny0cAako2Utm/view";const a=document.getElementById('pdfFB');if(u)a.href=u;else a.style.display='none'</script></body></html>
