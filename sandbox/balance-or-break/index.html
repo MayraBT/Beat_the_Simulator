@@ -75,10 +75,10 @@ table.t input{width:70px;font-size:17px;text-align:center;border:2px solid #C9D3
  <div class="fb" id="stFb"></div>
 </section>
 <section class="card" id="line" style="display:none">
- <h2>Inequality Line</h2><p class="sub">Graph the solutions. Tap the number line to place the circle, choose open or closed, then choose the direction.</p>
+ <style>.ilb.on{border-color:#14A89C!important;background:#E6F7F5!important;box-shadow:inset 0 0 0 1px #14A89C}</style><h2>Inequality Line</h2><p class="sub">Graph the solutions. Tap the number line to place the circle, choose open or closed, then choose the direction.</p>
  <div class="task" id="ilTask"></div>
  <svg id="il" viewBox="0 0 900 140" width="100%" style="cursor:crosshair"></svg>
- <div class="row"><button class="btn alt" onclick="ilSet('open',true)">Open circle ○</button><button class="btn alt" onclick="ilSet('open',false)">Closed circle ●</button><button class="btn alt" onclick="ilSet('dir',-1)">← Shade left</button><button class="btn alt" onclick="ilSet('dir',1)">Shade right →</button><button class="btn" onclick="checkIL()">Check</button><button class="btn alt" onclick="newIL()">New</button></div>
+ <div class="row"><button class="btn alt ilb" data-k="open" data-v="1" aria-pressed="false" onclick="ilSet('open',true)">Open circle ○</button><button class="btn alt ilb" data-k="open" data-v="0" aria-pressed="false" onclick="ilSet('open',false)">Closed circle ●</button><button class="btn alt ilb" data-k="dir" data-v="-1" aria-pressed="false" onclick="ilSet('dir',-1)">← Shade left</button><button class="btn alt ilb" data-k="dir" data-v="1" aria-pressed="false" onclick="ilSet('dir',1)">Shade right →</button><button class="btn" onclick="checkIL()">Check</button><button class="btn alt" onclick="newIL()">New</button></div>
  <div class="fb" id="ilFb"></div>
 </section>
 <section class="card" id="write" style="display:none">
@@ -136,13 +136,20 @@ function checkSt(){ if(num($("stAns").value)===S.ans){ say('stFb',S.v+' = '+S.an
 let I={}, IU={};
 const X=v=>450+v*36;
 function newIL(){ const n=R(-6,6), sym=['<','>','≤','≥'][R(0,3)], v=['x','y','n','a'][R(0,3)]; I={n,sym,v}; IU={p:null,open:null,dir:0}; $("ilTask").innerHTML=v+' '+sym+' '+neg(n); say('ilFb',''); drawIL() }
-function drawIL(){ const s=$("il"); s.innerHTML=''; sv('line',{x1:20,y1:70,x2:880,y2:70,stroke:'#13213C','stroke-width':3},s);
+function drawIL(){ const s=$("il"); s.innerHTML='';
+ sv('line',{x1:26,y1:70,x2:874,y2:70,stroke:'#13213C','stroke-width':3},s);
+ sv('path',{d:'M12 70 L30 60 L30 80 Z',fill:'#13213C'},s); sv('path',{d:'M888 70 L870 60 L870 80 Z',fill:'#13213C'},s);
  for(let v=-11;v<=11;v++){ sv('line',{x1:X(v),y1:62,x2:X(v),y2:78,stroke:'#13213C','stroke-width':2},s); tx(s,X(v),104,neg(v),{'font-size':14,'font-weight':500}) }
- if(IU.p!==null){ if(IU.dir) sv('line',{x1:X(IU.p),y1:70,x2:IU.dir>0?880:20,y2:70,stroke:'#14A89C','stroke-width':9,'stroke-linecap':'round'},s);
-  sv('circle',{cx:X(IU.p),cy:70,r:11,fill:IU.open===false?'#14A89C':'#fff',stroke:'#14A89C','stroke-width':4},s) }
+ if(IU.p!==null){
+  if(IU.dir){ const end=IU.dir>0?866:34; sv('line',{x1:X(IU.p),y1:70,x2:end,y2:70,stroke:'#14A89C','stroke-width':9},s);
+   sv('path',{d:IU.dir>0?'M892 70 L864 54 L864 86 Z':'M8 70 L36 54 L36 86 Z',fill:'#14A89C'},s) }
+  if(IU.open===null) sv('circle',{cx:X(IU.p),cy:70,r:11,fill:'#fff',stroke:'#8A97AA','stroke-width':3,'stroke-dasharray':'4 3'},s);
+  else sv('circle',{cx:X(IU.p),cy:70,r:11,fill:IU.open?'#fff':'#14A89C',stroke:'#14A89C','stroke-width':4},s) }
+ document.querySelectorAll('.ilb').forEach(b=>{const on=b.dataset.k==='open'?(IU.open!==null&&String(+IU.open)===b.dataset.v):String(IU.dir)===b.dataset.v;b.setAttribute('aria-pressed',on);b.classList.toggle('on',on)});
  s.onclick=e=>{ const r=s.getBoundingClientRect(); IU.p=Math.round(((e.clientX-r.left)/r.width*900-450)/36); IU.p=Math.max(-11,Math.min(11,IU.p)); drawIL() } }
 function ilSet(k,v){ IU[k]=v; drawIL() }
 function checkIL(){ if(IU.p===null) return say('ilFb','Tap the number line to place the circle.'); const wo=I.sym==='<'||I.sym==='>', wd=I.sym==='<'||I.sym==='≤'?-1:1;
+ if(IU.open===null) return say('ilFb','Choose Open circle or Closed circle.'); if(!IU.dir) return say('ilFb','Choose a direction to shade.');
  if(IU.p!==I.n) return say('ilFb','The boundary is at '+neg(I.n)+'.'); if(IU.open!==wo) return say('ilFb', wo?'Is '+neg(I.n)+' itself a solution? If not, use an open circle.':'The symbol includes “or equal to,” so '+neg(I.n)+' is a solution: closed circle.');
  if(IU.dir!==wd) return say('ilFb','Test a value: is '+neg(I.n+wd*3)+' a solution? Shade toward the solutions.'); say('ilFb','Graphed correctly!',true); win(); setTimeout(newIL,1500) }
 // ---- Write the Constraint
