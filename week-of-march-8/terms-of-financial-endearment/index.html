@@ -184,7 +184,7 @@ const frac=(n,d)=>`<span class="fr"><span>${n}</span><span>${d}</span></span>`;
 const near=(a,b)=>Math.abs(a-b)<1e-6;
 function num(v){v=String(v).trim().replace(/[$,\s]/g,'').replace('−','-');if(/^-?\d+\/\d+$/.test(v)){const[a,b]=v.split('/').map(Number);return b?a/b:NaN}return v===''?NaN:Number(v)}
 function tabs(){const bs=[...document.querySelectorAll('nav button')];bs.forEach(b=>b.onclick=()=>{bs.forEach(x=>x.setAttribute('aria-selected',x===b));bs.forEach(x=>$(x.dataset.p).hidden=x!==b);window.scrollTo(0,0)})}
-function opts(){document.querySelectorAll('[data-q]').forEach(r=>r.querySelectorAll('.opt').forEach(o=>o.onclick=()=>{r.querySelectorAll('.opt').forEach(x=>x.classList.remove('right','wrong'));o.classList.add(o.dataset.ok?'right':'wrong');const fb=r.parentElement.querySelector('.fb');if(fb)fb.innerHTML=o.dataset.ok?`<span class="ok">${r.dataset.yes||'Yes.'}</span>`:`<span class="no">${o.dataset.why||r.dataset.no||'Not quite. Look again.'}</span>`}))}
+function opts(){document.querySelectorAll('[data-q]').forEach(r=>r.querySelectorAll('.opt').forEach(o=>o.onclick=()=>{r.querySelectorAll('.opt').forEach(x=>x.classList.remove('right','wrong'));o.classList.add(o.dataset.ok?'right':'wrong');const ns=r.nextElementSibling,fb=ns&&ns.classList.contains('fb')?ns:r.parentElement.querySelector('.fb');if(fb)fb.innerHTML=o.dataset.ok?`<span class="ok">${r.dataset.yes||'Yes.'}</span>`:`<span class="no">${o.dataset.why||r.dataset.no||'Not quite. Look again.'}</span>`}))}
 function checkIn(inp,want,tol){const v=num(inp.value),ok=!isNaN(v)&&Math.abs(v-want)<=(tol??1e-6);inp.style.borderColor=ok?'#0B7A4B':'#B42318';inp.style.background=ok?'#F1FAF4':'#FFF6F5';return ok}
 
 addEventListener('load',()=>{const m=location.hash.match(/tab=(\d+)/);if(m){const b=document.querySelectorAll('nav button')[+m[1]];if(b)b.click()}});
@@ -270,4 +270,28 @@ const TT=[['Simple interest on $10,000 at 5% interest for 3 years','d','I = (10,
 $('ttT').innerHTML='<tr><th>#</th><th>Investment</th><th>Response</th><th></th></tr>'+TT.map((t,i)=>`<tr><td>${i+1}</td><td style="text-align:left">${t[0]}</td><td><select class="sel" id="tt${i}"><option value="">–</option>${'abcdef'.split('').map(c=>`<option>${c}</option>`).join('')}</select></td><td id="tw${i}" style="text-align:left;font-size:14.5px"></td></tr>`).join('');
 $('ttC').onclick=()=>{ let n=0; TT.forEach((t,i)=>{ const v=$('tt'+i).value, ok=v===t[1]; if(ok)n++; $('tt'+i).style.borderColor=v?(ok?'#0B7A4B':'#B42318'):''; $('tw'+i).innerHTML=v&&!ok?'<span class="no">Which formula? Then compute the total value.</span>':ok?`<span class="ok">${t[2]}</span>`:''; });
  $('ttF').innerHTML=n===6?'<span class="ok">All 6 correct. Response b and f are never used.</span>':`<span class="hint">${n} of 6 correct.</span>`; };
+</script><script>/* Completion note at the bottom of each activity: counts the activity's checked questions
+   and says when every one has been answered correctly. A question counts once it has been right. */
+(function(){
+ const css=document.createElement('style');css.textContent=`.donebar{margin-top:18px;border:2px dashed var(--line);border-radius:14px;padding:12px 16px;background:#fff;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.donebar .dt{font:800 16.5px 'DM Sans';color:var(--navy)}.donebar .track{display:block;flex:1 1 220px;height:12px;background:#E6ECF2;border-radius:8px;overflow:hidden}.donebar .fill{display:block;height:100%;background:var(--teal);width:0;transition:width .4s}
+.donebar.done{border:2.5px solid #0B7A4B;background:#F1FAF4}.donebar.done .dt{color:#0B7A4B;font-size:18px}.donebar .nx{display:none}.donebar.done .nx{display:inline-flex}
+nav button .ck{color:#0B7A4B;font-weight:800;margin-left:6px}`;document.head.appendChild(css);
+ const tabs=[...document.querySelectorAll('nav button')];
+ document.querySelectorAll('main .panel').forEach(panel=>{
+  const fbs=[...panel.querySelectorAll('.fb')]; if(!fbs.length) return;
+  const tab=tabs.find(b=>b.dataset.p===panel.id), ti=tabs.indexOf(tab), next=tabs[ti+1];
+  const name=(tab?tab.textContent:'this activity').split(' · ')[0].trim();
+  const bar=document.createElement('div');bar.className='donebar';bar.setAttribute('role','status');bar.setAttribute('aria-live','polite');
+  bar.innerHTML=`<span class="dt"></span><span class="track"><span class="fill"></span></span>`+(next?`<button class="btn nx">Next: ${next.textContent.replace('✓','').trim()} →</button>`:'');
+  panel.appendChild(bar); if(next) bar.querySelector('.nx').onclick=()=>{next.click();scrollTo({top:0,behavior:'smooth'})};
+  const got=new Set();
+  let last=-1;
+  const upd=()=>{ fbs.forEach((f,i)=>{ if(f.querySelector('.ok')) got.add(i); });
+   const n=got.size,t=fbs.length,done=n===t; if(n===last) return; last=n; bar.classList.toggle('done',done); bar.querySelector('.fill').style.width=(100*n/t)+'%';
+   bar.querySelector('.dt').textContent=done?`✅ You completed ${name}! Every question is answered correctly.`:`${name}: ${n} of ${t} question${t===1?"":"s"} answered correctly`;
+   if(tab&&done&&!tab.querySelector('.ck')) tab.insertAdjacentHTML('beforeend','<span class="ck" aria-label="completed">✓</span>'); };
+  new MutationObserver(ms=>{ if(ms.some(m=>!bar.contains(m.target))) upd(); }).observe(panel,{subtree:true,childList:true,characterData:true}); upd();
+ });
+})();
 </script></body></html>
