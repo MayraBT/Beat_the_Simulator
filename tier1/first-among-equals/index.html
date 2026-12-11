@@ -109,7 +109,7 @@ select.sel{font:700 16.5px 'DM Sans';padding:5px 6px;border:2px solid var(--line
   <div class="sw" id="swF"><h4>Fiona</h4>I can rewrite both expressions.<div class="eq">8 + 4 = ☐ + 1 + 4</div><div class="eq">7 + 1 + 4 = ☐ + 1 + 4</div>The unknown number is 7.</div>
  </div>
  <div class="ctrls"><span style="font-weight:800">Whose reasoning has an error?</span><button class="btn alt" data-v="R">Rylee</button><button class="btn alt" data-v="C">Clover</button><button class="btn alt" data-v="F">Fiona</button></div>
- <div class="msg" id="voteMsg" aria-live="polite"></div>
+ <div class="msg" id="voteMsg" data-task-ok aria-live="polite"></div>
  <div class="grid" style="margin-top:6px">
   <div>
    <h3 style="margin:10px 0 2px;color:var(--navy)">Rewrite until both sides match</h3>
@@ -120,7 +120,7 @@ select.sel{font:700 16.5px 'DM Sans';padding:5px 6px;border:2px solid var(--line
    <div class="ctrls"><label style="font-weight:800">☐ = <input class="ans" id="boxAns" inputmode="numeric"></label><button class="btn" id="boxCheck">Check</button></div>
    <div class="msg" id="bMsg" aria-live="polite"></div>
   </div>
-  <div class="side"><h3>QUESTIONS 1, 4 AND 5</h3><div class="chips" id="bq"></div>
+  <div class="side"><h3>QUESTIONS 1, 4 AND 5</h3><div class="chips" id="bq" data-task-chips></div>
    <p class="foot">Students should reason with number sense and properties, not inverse operations. Ask: “How can you check that your answer is correct?” (substitute it back in).</p></div>
  </div>
 </section>
@@ -139,7 +139,7 @@ select.sel{font:700 16.5px 'DM Sans';padding:5px 6px;border:2px solid var(--line
    <div class="ctrls"><label style="font-weight:800">c = <input class="ans" id="cVal" value="2" inputmode="decimal" style="width:70px"></label>
     <button class="btn" data-op="+">+ c to both sides</button><button class="btn" data-op="-">− c from both sides</button><button class="btn" data-op="*">× c on both sides</button><button class="btn" data-op="/">÷ c on both sides</button>
     <button class="btn alt" id="oneSide">+ c to the left side only</button><button class="btn alt" id="resetEq">Back to the start</button></div>
-   <div class="msg" id="sMsg" aria-live="polite"></div>
+   <div class="msg" id="sMsg" data-task-text="Every equation is true" aria-live="polite"></div>
   </div>
   <div class="side"><h3>START WITH</h3><div class="chips" id="starts"></div>
    <h3>EQUATIONS WITH THE SAME SOLUTION</h3><div class="cnt" id="cnt"></div><div class="list" id="made"></div>
@@ -217,4 +217,33 @@ $('subCheck').onclick=()=>{ if(!made.length){ $('sMsg').innerHTML='<span class="
  $('sMsg').innerHTML=`<span class="ok">Substitute ${E.sol} for x and simplify both sides. Every equation is true, so they all have the same solution.</span>`; };
 STARTS.forEach((s,i)=>{ const ch=document.createElement('button'); ch.className='chip'; ch.innerHTML=`Q${s.q}. ${lhs(s)} = ${s.rtxt}`; ch.onclick=()=>loadS(i,ch); $('starts').appendChild(ch); });
 loadS(0,$('starts').children[0]);
-</script><script>addEventListener('load',()=>{const m=location.hash.match(/tab=(\d+)/);if(m){const b=document.querySelectorAll('nav button')[+m[1]];if(b)b.click()}});</script></body></html>
+</script><script>addEventListener('load',()=>{const m=location.hash.match(/tab=(\d+)/);if(m){const b=document.querySelectorAll('nav button')[+m[1]];if(b)b.click()}});</script><script id="lesson-done">/* Completion note at the bottom of each activity: counts the activity's checked questions
+   and says when every one has been answered correctly. A question counts once it has been right. */
+(function(){
+ const css=document.createElement('style');css.textContent=`.donebar{margin-top:18px;border:2px dashed var(--line);border-radius:14px;padding:12px 16px;background:#fff;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.donebar .dt{font:800 16.5px 'DM Sans';color:var(--navy)}.donebar .track{display:block;flex:1 1 220px;height:12px;background:#E6ECF2;border-radius:8px;overflow:hidden}.donebar .fill{display:block;height:100%;background:var(--teal);width:0;transition:width .4s}
+.donebar.done{border:2.5px solid #0B7A4B;background:#F1FAF4}.donebar.done .dt{color:#0B7A4B;font-size:18px}.donebar .nx{display:none}.donebar.done .nx{display:inline-flex}
+nav button .ck{color:#0B7A4B;font-weight:800;margin-left:6px}`;document.head.appendChild(css);
+ const tabs=[...document.querySelectorAll('nav button')];
+ document.querySelectorAll('main .panel').forEach(panel=>{
+  /* tasks: .fb (correct once it shows .ok), [data-q] rows with no feedback box (correct once an answer is right),
+     [data-task-ok] (shows .ok), [data-task-text] (shows that text), [data-task-chips] (every chip marked done) */
+  const fbs=[...panel.querySelectorAll('.fb'),...[...panel.querySelectorAll('[data-q]')].filter(r=>!(r.nextElementSibling&&r.nextElementSibling.classList.contains('fb'))&&!r.parentElement.querySelector('.fb')),...panel.querySelectorAll('[data-task-ok],[data-task-text],[data-task-chips]')];
+  if(!fbs.length) return;
+  const isDone=f=>{ if(f.hasAttribute('data-q')) return !!f.querySelector('.opt.right'); if(f.hasAttribute('data-task-text')) return f.textContent.includes(f.dataset.taskText);
+   if(f.hasAttribute('data-task-chips')){ const c=f.querySelectorAll('.chip'); return c.length>0&&[...c].every(x=>x.classList.contains('done')); } return !!f.querySelector('.ok'); };
+  const tab=tabs.find(b=>b.dataset.p===panel.id), ti=tabs.indexOf(tab), next=tabs[ti+1];
+  let name=(tab?tab.textContent:'this activity').split(' · ')[0].trim(); if(/^\d/.test(name)) name='Activity '+name;
+  const bar=document.createElement('div');bar.className='donebar';bar.setAttribute('role','status');bar.setAttribute('aria-live','polite');
+  bar.innerHTML=`<span class="dt"></span><span class="track"><span class="fill"></span></span>`+(next?`<button class="btn nx">Next: ${next.textContent.replace('✓','').trim()} →</button>`:'');
+  panel.appendChild(bar); if(next) bar.querySelector('.nx').onclick=()=>{next.click();scrollTo({top:0,behavior:'smooth'})};
+  const got=new Set();
+  let last=-1;
+  const upd=()=>{ fbs.forEach((f,i)=>{ if(isDone(f)) got.add(i); });
+   const n=got.size,t=fbs.length,done=n===t; if(n===last) return; last=n; bar.classList.toggle('done',done); bar.querySelector('.fill').style.width=(100*n/t)+'%';
+   bar.querySelector('.dt').textContent=done?`✅ You completed ${name}! Every question is answered correctly.`:`${name}: ${n} of ${t} question${t===1?"":"s"} answered correctly`;
+   if(tab&&done&&!tab.querySelector('.ck')) tab.insertAdjacentHTML('beforeend','<span class="ck" aria-label="completed">✓</span>'); };
+  new MutationObserver(ms=>{ if(ms.some(m=>!bar.contains(m.target))) upd(); }).observe(panel,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['class']}); upd();
+ });
+})();
+</script></body></html>

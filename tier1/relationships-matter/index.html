@@ -101,7 +101,7 @@ select.sel{font:700 16.5px 'DM Sans';padding:5px 6px;border:2px solid var(--line
    <div class="ctrls" style="justify-content:center"><span class="hint" id="powAsk" style="font-weight:800"></span></div>
    <div class="msg" id="powMsg" style="text-align:center"></div>
   </div>
-  <div class="side"><h3>QUESTION 1 · IDENTIFY THE BASE AND EXPONENT</h3><div class="chips" id="powChips"></div>
+  <div class="side"><h3>QUESTION 1 · IDENTIFY THE BASE AND EXPONENT</h3><div class="chips" id="powChips" data-task-chips></div>
    <p class="foot">You can read 3<sup>4</sup> as “3 to the fourth power” or “3 raised to the fourth power.” Misconception to listen for: the exponent is not the power. The power is the base and the exponent together.</p></div>
  </div>
  <div class="grid" style="margin-top:14px">
@@ -114,8 +114,8 @@ select.sel{font:700 16.5px 'DM Sans';padding:5px 6px;border:2px solid var(--line
     <label style="font-weight:800" id="valQ">Area = <input class="ans" id="vIn" style="width:110px"> <span id="unit"></span></label><button class="btn gold" id="vChk">Check</button></div>
    <div class="msg" id="shMsg"></div>
   </div>
-  <div class="side"><h3>QUESTION 2 · SQUARES</h3><div class="chips" id="sqChips"></div>
-   <h3>QUESTION 3 · CUBES</h3><div class="chips" id="cuChips"></div>
+  <div class="side"><h3>QUESTION 2 · SQUARES</h3><div class="chips" id="sqChips" data-task-chips></div>
+   <h3>QUESTION 3 · CUBES</h3><div class="chips" id="cuChips" data-task-chips></div>
    <div class="q">A <b>perfect square</b> is the square of an integer: 3 × 3 = 3<sup>2</sup> = 9. A <b>perfect cube</b> is the cube of an integer: 6 × 6 × 6 = 6<sup>3</sup> = 216.</div>
    <div class="q"><b class="n">?</b>Which of these is a perfect square?<div class="row" data-q="ps" data-yes="Yes. 49 = 7 × 7 = 7&#178;, and 7 is an integer."><button class="opt" data-ok="1">49</button><button class="opt" data-why="7.5625 is 2.75&#178;, but 2.75 is not an integer.">7.5625</button><button class="opt" data-why="There is no integer that, multiplied by itself, gives 50.">50</button></div><div class="fb"></div></div>
    <p class="foot">Ask: Why are the units squared in area problems? Why are the units cubed in volume problems?</p></div>
@@ -127,7 +127,7 @@ select.sel{font:700 16.5px 'DM Sans';padding:5px 6px;border:2px solid var(--line
  <div class="rules">Previously, you may have thought about expressions as recipes: 2 + 2 meant “start with 2 and add 2 more.” But as a relationship, 2 + 2 means “2 combined with 2.” A <b>numeric expression</b> is a mathematical phrase that contains numbers and operations.</div>
  <div class="ctrls"><span class="mode" id="mode"><button aria-pressed="true" data-m="sort">1 · Sort</button><button aria-pressed="false" data-m="match">2 · Match</button></span>
   <span id="sortBtns"><button class="btn alt" data-s="dim">Sort models: flat or solid</button><button class="btn alt" data-s="parts">Sort models: one piece or more</button><button class="btn alt" data-s="exp">Sort expressions: exponents or not</button><button class="btn alt" data-s="par">Sort expressions: parentheses or not</button></span></div>
- <div class="msg" id="mMsg"></div>
+ <div class="msg" id="mMsg" data-task-text="All 11 pairs matched"></div>
  <div id="sortView"></div>
  <div id="matchView" hidden>
   <div class="grid"><div>
@@ -151,7 +151,7 @@ const frac=(n,d)=>`<span class="fr"><span>${n}</span><span>${d}</span></span>`;
 const near=(a,b)=>Math.abs(a-b)<1e-6;
 function num(v){v=String(v).trim().replace(/[$,\s]/g,'').replace('−','-');if(/^-?\d+\/\d+$/.test(v)){const[a,b]=v.split('/').map(Number);return b?a/b:NaN}return v===''?NaN:Number(v)}
 function tabs(){const bs=[...document.querySelectorAll('nav button')];bs.forEach(b=>b.onclick=()=>{bs.forEach(x=>x.setAttribute('aria-selected',x===b));bs.forEach(x=>$(x.dataset.p).hidden=x!==b);window.scrollTo(0,0)})}
-function opts(){document.querySelectorAll('[data-q]').forEach(r=>r.querySelectorAll('.opt').forEach(o=>o.onclick=()=>{r.querySelectorAll('.opt').forEach(x=>x.classList.remove('right','wrong'));o.classList.add(o.dataset.ok?'right':'wrong');const fb=r.parentElement.querySelector('.fb');if(fb)fb.innerHTML=o.dataset.ok?`<span class="ok">${r.dataset.yes||'Yes.'}</span>`:`<span class="no">${o.dataset.why||r.dataset.no||'Not quite. Look again.'}</span>`}))}
+function opts(){document.querySelectorAll('[data-q]').forEach(r=>r.querySelectorAll('.opt').forEach(o=>o.onclick=()=>{r.querySelectorAll('.opt').forEach(x=>x.classList.remove('right','wrong'));o.classList.add(o.dataset.ok?'right':'wrong');const ns=r.nextElementSibling,fb=ns&&ns.classList.contains('fb')?ns:r.parentElement.querySelector('.fb');if(fb)fb.innerHTML=o.dataset.ok?`<span class="ok">${r.dataset.yes||'Yes.'}</span>`:`<span class="no">${o.dataset.why||r.dataset.no||'Not quite. Look again.'}</span>`}))}
 function checkIn(inp,want,tol){const v=num(inp.value),ok=!isNaN(v)&&Math.abs(v-want)<=(tol??1e-6);inp.style.borderColor=ok?'#0B7A4B':'#B42318';inp.style.background=ok?'#F1FAF4':'#FFF6F5';return ok}
 
 addEventListener('load',()=>{const m=location.hash.match(/tab=(\d+)/);if(m){const b=document.querySelectorAll('nav button')[+m[1]];if(b)b.click()}});
@@ -264,4 +264,33 @@ function renderMatch(){ $('exCards').innerHTML=exOrder.map(p=>`<div class="card 
    say('mMsg',done.size===PAIRS.length?'All 11 pairs matched. Now try Question 3 with a partner.':`Match! ${p.why}`,'ok'); }
   else { c.classList.add('bad'); setTimeout(()=>c.classList.remove('bad'),400); say('mMsg','Not that one. What lengths do you see? Is it an area (flat) or a volume (solid)? Is it one shape or shapes combined?','no'); } }); }
 showAll(); renderMatch();
+</script><script id="lesson-done">/* Completion note at the bottom of each activity: counts the activity's checked questions
+   and says when every one has been answered correctly. A question counts once it has been right. */
+(function(){
+ const css=document.createElement('style');css.textContent=`.donebar{margin-top:18px;border:2px dashed var(--line);border-radius:14px;padding:12px 16px;background:#fff;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.donebar .dt{font:800 16.5px 'DM Sans';color:var(--navy)}.donebar .track{display:block;flex:1 1 220px;height:12px;background:#E6ECF2;border-radius:8px;overflow:hidden}.donebar .fill{display:block;height:100%;background:var(--teal);width:0;transition:width .4s}
+.donebar.done{border:2.5px solid #0B7A4B;background:#F1FAF4}.donebar.done .dt{color:#0B7A4B;font-size:18px}.donebar .nx{display:none}.donebar.done .nx{display:inline-flex}
+nav button .ck{color:#0B7A4B;font-weight:800;margin-left:6px}`;document.head.appendChild(css);
+ const tabs=[...document.querySelectorAll('nav button')];
+ document.querySelectorAll('main .panel').forEach(panel=>{
+  /* tasks: .fb (correct once it shows .ok), [data-q] rows with no feedback box (correct once an answer is right),
+     [data-task-ok] (shows .ok), [data-task-text] (shows that text), [data-task-chips] (every chip marked done) */
+  const fbs=[...panel.querySelectorAll('.fb'),...[...panel.querySelectorAll('[data-q]')].filter(r=>!(r.nextElementSibling&&r.nextElementSibling.classList.contains('fb'))&&!r.parentElement.querySelector('.fb')),...panel.querySelectorAll('[data-task-ok],[data-task-text],[data-task-chips]')];
+  if(!fbs.length) return;
+  const isDone=f=>{ if(f.hasAttribute('data-q')) return !!f.querySelector('.opt.right'); if(f.hasAttribute('data-task-text')) return f.textContent.includes(f.dataset.taskText);
+   if(f.hasAttribute('data-task-chips')){ const c=f.querySelectorAll('.chip'); return c.length>0&&[...c].every(x=>x.classList.contains('done')); } return !!f.querySelector('.ok'); };
+  const tab=tabs.find(b=>b.dataset.p===panel.id), ti=tabs.indexOf(tab), next=tabs[ti+1];
+  let name=(tab?tab.textContent:'this activity').split(' · ')[0].trim(); if(/^\d/.test(name)) name='Activity '+name;
+  const bar=document.createElement('div');bar.className='donebar';bar.setAttribute('role','status');bar.setAttribute('aria-live','polite');
+  bar.innerHTML=`<span class="dt"></span><span class="track"><span class="fill"></span></span>`+(next?`<button class="btn nx">Next: ${next.textContent.replace('✓','').trim()} →</button>`:'');
+  panel.appendChild(bar); if(next) bar.querySelector('.nx').onclick=()=>{next.click();scrollTo({top:0,behavior:'smooth'})};
+  const got=new Set();
+  let last=-1;
+  const upd=()=>{ fbs.forEach((f,i)=>{ if(isDone(f)) got.add(i); });
+   const n=got.size,t=fbs.length,done=n===t; if(n===last) return; last=n; bar.classList.toggle('done',done); bar.querySelector('.fill').style.width=(100*n/t)+'%';
+   bar.querySelector('.dt').textContent=done?`✅ You completed ${name}! Every question is answered correctly.`:`${name}: ${n} of ${t} question${t===1?"":"s"} answered correctly`;
+   if(tab&&done&&!tab.querySelector('.ck')) tab.insertAdjacentHTML('beforeend','<span class="ck" aria-label="completed">✓</span>'); };
+  new MutationObserver(ms=>{ if(ms.some(m=>!bar.contains(m.target))) upd(); }).observe(panel,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['class']}); upd();
+ });
+})();
 </script></body></html>

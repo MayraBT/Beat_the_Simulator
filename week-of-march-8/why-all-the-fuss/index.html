@@ -266,19 +266,24 @@ $('srcC').onclick=()=>{ const [m,e]=pickCheck('src',SRC); fbSet('srcF',!m&&!e,'Y
 nav button .ck{color:#0B7A4B;font-weight:800;margin-left:6px}`;document.head.appendChild(css);
  const tabs=[...document.querySelectorAll('nav button')];
  document.querySelectorAll('main .panel').forEach(panel=>{
-  const fbs=[...panel.querySelectorAll('.fb')]; if(!fbs.length) return;
+  /* tasks: .fb (correct once it shows .ok), [data-q] rows with no feedback box (correct once an answer is right),
+     [data-task-ok] (shows .ok), [data-task-text] (shows that text), [data-task-chips] (every chip marked done) */
+  const fbs=[...panel.querySelectorAll('.fb'),...[...panel.querySelectorAll('[data-q]')].filter(r=>!(r.nextElementSibling&&r.nextElementSibling.classList.contains('fb'))&&!r.parentElement.querySelector('.fb')),...panel.querySelectorAll('[data-task-ok],[data-task-text],[data-task-chips]')];
+  if(!fbs.length) return;
+  const isDone=f=>{ if(f.hasAttribute('data-q')) return !!f.querySelector('.opt.right'); if(f.hasAttribute('data-task-text')) return f.textContent.includes(f.dataset.taskText);
+   if(f.hasAttribute('data-task-chips')){ const c=f.querySelectorAll('.chip'); return c.length>0&&[...c].every(x=>x.classList.contains('done')); } return !!f.querySelector('.ok'); };
   const tab=tabs.find(b=>b.dataset.p===panel.id), ti=tabs.indexOf(tab), next=tabs[ti+1];
-  const name=(tab?tab.textContent:'this activity').split(' · ')[0].trim();
+  let name=(tab?tab.textContent:'this activity').split(' · ')[0].trim(); if(/^\d/.test(name)) name='Activity '+name;
   const bar=document.createElement('div');bar.className='donebar';bar.setAttribute('role','status');bar.setAttribute('aria-live','polite');
   bar.innerHTML=`<span class="dt"></span><span class="track"><span class="fill"></span></span>`+(next?`<button class="btn nx">Next: ${next.textContent.replace('✓','').trim()} →</button>`:'');
   panel.appendChild(bar); if(next) bar.querySelector('.nx').onclick=()=>{next.click();scrollTo({top:0,behavior:'smooth'})};
   const got=new Set();
   let last=-1;
-  const upd=()=>{ fbs.forEach((f,i)=>{ if(f.querySelector('.ok')) got.add(i); });
+  const upd=()=>{ fbs.forEach((f,i)=>{ if(isDone(f)) got.add(i); });
    const n=got.size,t=fbs.length,done=n===t; if(n===last) return; last=n; bar.classList.toggle('done',done); bar.querySelector('.fill').style.width=(100*n/t)+'%';
    bar.querySelector('.dt').textContent=done?`✅ You completed ${name}! Every question is answered correctly.`:`${name}: ${n} of ${t} question${t===1?"":"s"} answered correctly`;
    if(tab&&done&&!tab.querySelector('.ck')) tab.insertAdjacentHTML('beforeend','<span class="ck" aria-label="completed">✓</span>'); };
-  new MutationObserver(ms=>{ if(ms.some(m=>!bar.contains(m.target))) upd(); }).observe(panel,{subtree:true,childList:true,characterData:true}); upd();
+  new MutationObserver(ms=>{ if(ms.some(m=>!bar.contains(m.target))) upd(); }).observe(panel,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['class']}); upd();
  });
 })();
 </script></body></html>

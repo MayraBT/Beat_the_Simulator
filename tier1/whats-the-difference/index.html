@@ -92,7 +92,7 @@ input.ans{width:80px;font-size:20px;padding:6px 8px;border:2px solid var(--line)
    <h3>QUESTION 1 · COMPLETE THE TABLE</h3>
    <table class="q" id="q1"><tr><th>Problem</th><th>Where you start</th><th>Direction you face</th><th>Walk backward or forward</th><th>Final location</th></tr></table>
    <h3>QUESTION 4 · COMPLETE EACH NUMBER SENTENCE</h3>
-   <div class="chips" id="q4"></div>
+   <div class="chips" id="q4" data-task-chips></div>
    <h3>MAKE UP YOUR OWN</h3>
    <div style="display:flex;gap:6px;align-items:center"><input class="ans" id="ownA" value="5" aria-label="first number" style="width:60px"> − <input class="ans" id="ownB" value="-2" aria-label="second number" style="width:60px"><button class="btn alt" id="ownGo">Walk it</button></div>
    <p class="foot">Class drives: students tell the walker each move. Teacher demo: the walker plays the whole problem.</p>
@@ -117,7 +117,7 @@ input.ans{width:80px;font-size:20px;padding:6px 8px;border:2px solid var(--line)
    <div class="rules" style="font-size:16.5px"><span style="display:inline-flex;gap:6px;align-items:center"><svg width="26" height="26"><circle cx="13" cy="13" r="11" fill="#fff" stroke="#1B2433" stroke-width="1.6"/><text x="13" y="18" text-anchor="middle" font-size="15" font-weight="700">+</text></svg> + <svg width="26" height="26"><circle cx="13" cy="13" r="11" fill="#C9CED6" stroke="#1B2433" stroke-width="1.6"/><text x="13" y="18" text-anchor="middle" font-size="15" font-weight="700">−</text></svg> = 0</span>
     <div style="margin-top:4px">Together, a positive and a negative counter form a <b>zero pair</b>. You can add as many zero pairs as you need without changing the value.</div></div>
    <h3>WORKED EXAMPLES</h3><div class="chips" id="cEx1"></div>
-   <h3>QUESTION 4 · YOUR TURN</h3><div class="chips" id="cEx2"></div>
+   <h3>QUESTION 4 · YOUR TURN</h3><div class="chips" id="cEx2" data-task-chips></div>
    <p class="foot">Worked examples play step by step. In Your Turn, the class decides how many zero pairs to insert and what to take away.</p>
   </div>
  </div>
@@ -250,4 +250,33 @@ function renderYT(){ const {a,b,zp,taken}=Y; const sg=Math.sign(b);
 WEX.forEach(ex=>{ const c=document.createElement('button'); c.className='chip'; c.dataset.k='e'+ex.k; c.textContent=`Ex ${ex.k}: ${f(ex.a)} − ${p(ex.b)}`; c.onclick=()=>showEx(ex); $('cEx1').appendChild(c); });
 YT.forEach(([a,b],i)=>{ const c=document.createElement('button'); c.className='chip'; c.textContent=`${'abcd'[i]}. ${f(a)} − ${p(b)}`; c.onclick=()=>showYT(a,b,c); $('cEx2').appendChild(c); });
 showEx(WEX[2]);
-</script><script>addEventListener('load',()=>{const m=location.hash.match(/tab=(\d+)/);if(m){const b=document.querySelectorAll('nav button')[+m[1]];if(b)b.click()}});</script></body></html>
+</script><script>addEventListener('load',()=>{const m=location.hash.match(/tab=(\d+)/);if(m){const b=document.querySelectorAll('nav button')[+m[1]];if(b)b.click()}});</script><script id="lesson-done">/* Completion note at the bottom of each activity: counts the activity's checked questions
+   and says when every one has been answered correctly. A question counts once it has been right. */
+(function(){
+ const css=document.createElement('style');css.textContent=`.donebar{margin-top:18px;border:2px dashed var(--line);border-radius:14px;padding:12px 16px;background:#fff;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.donebar .dt{font:800 16.5px 'DM Sans';color:var(--navy)}.donebar .track{display:block;flex:1 1 220px;height:12px;background:#E6ECF2;border-radius:8px;overflow:hidden}.donebar .fill{display:block;height:100%;background:var(--teal);width:0;transition:width .4s}
+.donebar.done{border:2.5px solid #0B7A4B;background:#F1FAF4}.donebar.done .dt{color:#0B7A4B;font-size:18px}.donebar .nx{display:none}.donebar.done .nx{display:inline-flex}
+nav button .ck{color:#0B7A4B;font-weight:800;margin-left:6px}`;document.head.appendChild(css);
+ const tabs=[...document.querySelectorAll('nav button')];
+ document.querySelectorAll('main .panel').forEach(panel=>{
+  /* tasks: .fb (correct once it shows .ok), [data-q] rows with no feedback box (correct once an answer is right),
+     [data-task-ok] (shows .ok), [data-task-text] (shows that text), [data-task-chips] (every chip marked done) */
+  const fbs=[...panel.querySelectorAll('.fb'),...[...panel.querySelectorAll('[data-q]')].filter(r=>!(r.nextElementSibling&&r.nextElementSibling.classList.contains('fb'))&&!r.parentElement.querySelector('.fb')),...panel.querySelectorAll('[data-task-ok],[data-task-text],[data-task-chips]')];
+  if(!fbs.length) return;
+  const isDone=f=>{ if(f.hasAttribute('data-q')) return !!f.querySelector('.opt.right'); if(f.hasAttribute('data-task-text')) return f.textContent.includes(f.dataset.taskText);
+   if(f.hasAttribute('data-task-chips')){ const c=f.querySelectorAll('.chip'); return c.length>0&&[...c].every(x=>x.classList.contains('done')); } return !!f.querySelector('.ok'); };
+  const tab=tabs.find(b=>b.dataset.p===panel.id), ti=tabs.indexOf(tab), next=tabs[ti+1];
+  let name=(tab?tab.textContent:'this activity').split(' · ')[0].trim(); if(/^\d/.test(name)) name='Activity '+name;
+  const bar=document.createElement('div');bar.className='donebar';bar.setAttribute('role','status');bar.setAttribute('aria-live','polite');
+  bar.innerHTML=`<span class="dt"></span><span class="track"><span class="fill"></span></span>`+(next?`<button class="btn nx">Next: ${next.textContent.replace('✓','').trim()} →</button>`:'');
+  panel.appendChild(bar); if(next) bar.querySelector('.nx').onclick=()=>{next.click();scrollTo({top:0,behavior:'smooth'})};
+  const got=new Set();
+  let last=-1;
+  const upd=()=>{ fbs.forEach((f,i)=>{ if(isDone(f)) got.add(i); });
+   const n=got.size,t=fbs.length,done=n===t; if(n===last) return; last=n; bar.classList.toggle('done',done); bar.querySelector('.fill').style.width=(100*n/t)+'%';
+   bar.querySelector('.dt').textContent=done?`✅ You completed ${name}! Every question is answered correctly.`:`${name}: ${n} of ${t} question${t===1?"":"s"} answered correctly`;
+   if(tab&&done&&!tab.querySelector('.ck')) tab.insertAdjacentHTML('beforeend','<span class="ck" aria-label="completed">✓</span>'); };
+  new MutationObserver(ms=>{ if(ms.some(m=>!bar.contains(m.target))) upd(); }).observe(panel,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['class']}); upd();
+ });
+})();
+</script></body></html>

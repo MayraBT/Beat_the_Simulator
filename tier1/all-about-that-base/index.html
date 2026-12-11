@@ -98,9 +98,9 @@ select.sel{font:700 16.5px 'DM Sans';padding:5px 6px;border:2px solid var(--line
   <div>
    <div class="stage"><svg id="psvg" viewBox="0 0 900 340" aria-label="Parallelogram on a grid"></svg></div>
    <div class="ctrls"><button class="btn" id="pH">1 · Draw the height</button><button class="btn" id="pCut" disabled>2 · Cut along the height</button><button class="btn" id="pSlide" disabled>3 · Slide the piece</button><button class="btn alt" id="pLab">Label base and height</button><button class="btn alt" id="pReset">Start over</button></div>
-   <div class="msg" id="pMsg" aria-live="polite">Cut your parallelogram into pieces so that you can reassemble it to form a rectangle.</div>
+   <div class="msg" id="pMsg" data-task-ok aria-live="polite">Cut your parallelogram into pieces so that you can reassemble it to form a rectangle.</div>
   </div>
-  <div class="side"><h3>PARALLELOGRAM</h3><div class="chips" id="pChips"></div>
+  <div class="side"><h3>PARALLELOGRAM</h3><div class="chips" id="pChips" data-task-chips></div>
    <div class="q"><b class="n">3.</b>How does the height of the parallelogram relate to the height of the rectangle? The base?
     <div class="row" data-q="p3"><button class="opt" data-ok="1">They are the same</button><button class="opt">The rectangle's are longer</button><button class="opt">The parallelogram's are longer</button></div></div>
    <div class="q"><b class="n">4.</b>Area of the parallelogram: <input class="ans" id="pA" inputmode="numeric" style="width:64px"> square units <button class="btn alt" id="pAc">Check</button><div class="hint" id="pAm"></div></div>
@@ -118,7 +118,7 @@ select.sel{font:700 16.5px 'DM Sans';padding:5px 6px;border:2px solid var(--line
   <div>
    <div class="stage"><svg id="tsvg" viewBox="0 0 900 360" aria-label="Triangle on a grid"></svg></div>
    <div class="ctrls"><button class="btn" id="tTrace">Trace a copy</button><span style="font-weight:800" id="rotLab">Rotate 180° about the middle of side:</span><span id="rotBtns"></span><button class="btn alt" id="tLab">Label base and height</button><button class="btn alt" id="tReset">Start over</button></div>
-   <div class="msg" id="tMsg" aria-live="polite"></div>
+   <div class="msg" id="tMsg" data-task-ok aria-live="polite"></div>
   </div>
   <div class="side"><h3>TRIANGLE</h3><div class="chips" id="tChips"></div>
    <table class="tbl"><tr><th></th><th>Parallelogram area</th><th>Triangle area</th></tr><tbody id="tRows"></tbody></table>
@@ -232,4 +232,33 @@ function drawW(bi){ const s=$('wsvg'); s.innerHTML=''; const u=34, ox=10, oy=10;
  $('wF').innerHTML=`<div style="font-size:15px;color:var(--mute);font-family:'DM Sans';font-weight:700">base ${'ABC'[i]}${'ABC'[j]} ≈ ${b.toFixed(1)} · height ≈ ${h.toFixed(1)}</div>A = <span class="fr"><span>1</span><span>2</span></span>bh = 14<div style="font-size:16.5px;color:var(--mute);font-family:'DM Sans'">square units</div>`;
  document.querySelectorAll('[data-b]').forEach(x=>x.classList.toggle('gold',+x.dataset.b===bi)); }
 document.querySelectorAll('[data-b]').forEach(x=>x.onclick=()=>drawW(+x.dataset.b)); drawW(0);
-</script><script>addEventListener('load',()=>{const m=location.hash.match(/tab=(\d+)/);if(m){const b=document.querySelectorAll('nav button')[+m[1]];if(b)b.click()}});</script></body></html>
+</script><script>addEventListener('load',()=>{const m=location.hash.match(/tab=(\d+)/);if(m){const b=document.querySelectorAll('nav button')[+m[1]];if(b)b.click()}});</script><script id="lesson-done">/* Completion note at the bottom of each activity: counts the activity's checked questions
+   and says when every one has been answered correctly. A question counts once it has been right. */
+(function(){
+ const css=document.createElement('style');css.textContent=`.donebar{margin-top:18px;border:2px dashed var(--line);border-radius:14px;padding:12px 16px;background:#fff;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.donebar .dt{font:800 16.5px 'DM Sans';color:var(--navy)}.donebar .track{display:block;flex:1 1 220px;height:12px;background:#E6ECF2;border-radius:8px;overflow:hidden}.donebar .fill{display:block;height:100%;background:var(--teal);width:0;transition:width .4s}
+.donebar.done{border:2.5px solid #0B7A4B;background:#F1FAF4}.donebar.done .dt{color:#0B7A4B;font-size:18px}.donebar .nx{display:none}.donebar.done .nx{display:inline-flex}
+nav button .ck{color:#0B7A4B;font-weight:800;margin-left:6px}`;document.head.appendChild(css);
+ const tabs=[...document.querySelectorAll('nav button')];
+ document.querySelectorAll('main .panel').forEach(panel=>{
+  /* tasks: .fb (correct once it shows .ok), [data-q] rows with no feedback box (correct once an answer is right),
+     [data-task-ok] (shows .ok), [data-task-text] (shows that text), [data-task-chips] (every chip marked done) */
+  const fbs=[...panel.querySelectorAll('.fb'),...[...panel.querySelectorAll('[data-q]')].filter(r=>!(r.nextElementSibling&&r.nextElementSibling.classList.contains('fb'))&&!r.parentElement.querySelector('.fb')),...panel.querySelectorAll('[data-task-ok],[data-task-text],[data-task-chips]')];
+  if(!fbs.length) return;
+  const isDone=f=>{ if(f.hasAttribute('data-q')) return !!f.querySelector('.opt.right'); if(f.hasAttribute('data-task-text')) return f.textContent.includes(f.dataset.taskText);
+   if(f.hasAttribute('data-task-chips')){ const c=f.querySelectorAll('.chip'); return c.length>0&&[...c].every(x=>x.classList.contains('done')); } return !!f.querySelector('.ok'); };
+  const tab=tabs.find(b=>b.dataset.p===panel.id), ti=tabs.indexOf(tab), next=tabs[ti+1];
+  let name=(tab?tab.textContent:'this activity').split(' · ')[0].trim(); if(/^\d/.test(name)) name='Activity '+name;
+  const bar=document.createElement('div');bar.className='donebar';bar.setAttribute('role','status');bar.setAttribute('aria-live','polite');
+  bar.innerHTML=`<span class="dt"></span><span class="track"><span class="fill"></span></span>`+(next?`<button class="btn nx">Next: ${next.textContent.replace('✓','').trim()} →</button>`:'');
+  panel.appendChild(bar); if(next) bar.querySelector('.nx').onclick=()=>{next.click();scrollTo({top:0,behavior:'smooth'})};
+  const got=new Set();
+  let last=-1;
+  const upd=()=>{ fbs.forEach((f,i)=>{ if(isDone(f)) got.add(i); });
+   const n=got.size,t=fbs.length,done=n===t; if(n===last) return; last=n; bar.classList.toggle('done',done); bar.querySelector('.fill').style.width=(100*n/t)+'%';
+   bar.querySelector('.dt').textContent=done?`✅ You completed ${name}! Every question is answered correctly.`:`${name}: ${n} of ${t} question${t===1?"":"s"} answered correctly`;
+   if(tab&&done&&!tab.querySelector('.ck')) tab.insertAdjacentHTML('beforeend','<span class="ck" aria-label="completed">✓</span>'); };
+  new MutationObserver(ms=>{ if(ms.some(m=>!bar.contains(m.target))) upd(); }).observe(panel,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['class']}); upd();
+ });
+})();
+</script></body></html>
