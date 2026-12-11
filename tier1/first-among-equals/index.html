@@ -217,4 +217,4 @@ $('subCheck').onclick=()=>{ if(!made.length){ $('sMsg').innerHTML='<span class="
  $('sMsg').innerHTML=`<span class="ok">Substitute ${E.sol} for x and simplify both sides. Every equation is true, so they all have the same solution.</span>`; };
 STARTS.forEach((s,i)=>{ const ch=document.createElement('button'); ch.className='chip'; ch.innerHTML=`Q${s.q}. ${lhs(s)} = ${s.rtxt}`; ch.onclick=()=>loadS(i,ch); $('starts').appendChild(ch); });
 loadS(0,$('starts').children[0]);
-</script></body></html>
+</script><script>addEventListener('load',()=>{const m=location.hash.match(/tab=(\d+)/);if(m){const b=document.querySelectorAll('nav button')[+m[1]];if(b)b.click()}});</script></body></html>

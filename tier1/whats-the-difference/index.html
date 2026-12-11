@@ -250,4 +250,4 @@ function renderYT(){ const {a,b,zp,taken}=Y; const sg=Math.sign(b);
 WEX.forEach(ex=>{ const c=document.createElement('button'); c.className='chip'; c.dataset.k='e'+ex.k; c.textContent=`Ex ${ex.k}: ${f(ex.a)} − ${p(ex.b)}`; c.onclick=()=>showEx(ex); $('cEx1').appendChild(c); });
 YT.forEach(([a,b],i)=>{ const c=document.createElement('button'); c.className='chip'; c.textContent=`${'abcd'[i]}. ${f(a)} − ${p(b)}`; c.onclick=()=>showYT(a,b,c); $('cEx2').appendChild(c); });
 showEx(WEX[2]);
-</script></body></html>
+</script><script>addEventListener('load',()=>{const m=location.hash.match(/tab=(\d+)/);if(m){const b=document.querySelectorAll('nav button')[+m[1]];if(b)b.click()}});</script></body></html>

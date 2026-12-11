@@ -232,4 +232,4 @@ function drawW(bi){ const s=$('wsvg'); s.innerHTML=''; const u=34, ox=10, oy=10;
  $('wF').innerHTML=`<div style="font-size:15px;color:var(--mute);font-family:'DM Sans';font-weight:700">base ${'ABC'[i]}${'ABC'[j]} ≈ ${b.toFixed(1)} · height ≈ ${h.toFixed(1)}</div>A = <span class="fr"><span>1</span><span>2</span></span>bh = 14<div style="font-size:16.5px;color:var(--mute);font-family:'DM Sans'">square units</div>`;
  document.querySelectorAll('[data-b]').forEach(x=>x.classList.toggle('gold',+x.dataset.b===bi)); }
 document.querySelectorAll('[data-b]').forEach(x=>x.onclick=()=>drawW(+x.dataset.b)); drawW(0);
-</script></body></html>
+</script><script>addEventListener('load',()=>{const m=location.hash.match(/tab=(\d+)/);if(m){const b=document.querySelectorAll('nav button')[+m[1]];if(b)b.click()}});</script></body></html>
