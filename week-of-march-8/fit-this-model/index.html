@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fit This Model · Interactive</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,800&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#1A9C8F;--teal-d:#0E7A70;--tl:#E3F3F1;--ink:#1B2433;--mute:#5B6778;--line:#D5DEE8;--navy:#13213C;--gold:#F2B233;--coral:#E8574F;--bg:#F5F8FA}
+*{box-sizing:border-box}body{margin:0;font-family:'DM Sans',Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#fff;border-bottom:4px solid var(--teal);padding:12px 22px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.lnum{background:var(--teal);color:#fff;font-family:'Archivo Black';font-size:30px;width:54px;height:54px;border-radius:10px;display:grid;place-items:center}
+header h1{margin:0;font-size:22px;color:var(--navy)}header p{margin:0;color:var(--mute);font-size:15.5px}
+.src{margin-left:auto;font-size:14px;color:var(--mute);text-align:right}
+nav{display:flex;gap:6px;padding:12px 22px 0;flex-wrap:wrap}
+nav button{all:unset;cursor:pointer;padding:12px 18px;border-radius:10px 10px 0 0;background:#E6ECF2;font-weight:800;color:var(--mute);font-size:16.5px}
+nav button[aria-selected=true]{background:#fff;color:var(--teal-d);box-shadow:0 -3px 0 var(--teal) inset}
+nav button:focus-visible{outline:2px solid var(--teal)}
+main{padding:0 22px 26px}
+.panel{background:#fff;border:1.5px solid var(--line);border-radius:0 14px 14px 14px;padding:16px 18px}
+.acthead{display:flex;align-items:stretch;margin-bottom:12px}
+.acthead .n{background:var(--navy);color:#fff;padding:6px 10px;font-size:12px;font-weight:800;letter-spacing:.1em;text-align:center;line-height:1.1}
+.acthead .n b{display:block;font-family:'Archivo Black';font-size:24px;letter-spacing:0;font-weight:400}
+.acthead .t{background:var(--teal);color:#fff;font-weight:800;font-size:19px;padding:8px 16px;display:flex;align-items:center;border-radius:0 10px 10px 0;letter-spacing:.02em}
+.grid{display:grid;grid-template-columns:1fr 330px;gap:16px}@media(max-width:980px){.grid{grid-template-columns:1fr}}
+.rules{background:var(--tl);border-radius:12px;padding:10px 14px;font-size:17px;line-height:1.45}
+.rules ol{margin:4px 0 0 18px;padding:0}.rules li{margin:3px 0}
+.stage{position:relative;background:linear-gradient(#FBFDFE,#F2F6F9);border:1.5px solid var(--line);border-radius:14px;overflow:hidden;margin-top:12px}
+.stage svg{display:block;width:100%;height:auto}
+.prob{font-family:'Archivo Black';font-size:30px;color:var(--navy)}
+.ctrls{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+.btn{all:unset;cursor:pointer;background:var(--teal);color:#fff;font-weight:800;padding:12px 18px;border-radius:10px;font-size:17px;box-shadow:0 3px 0 var(--teal-d)}
+.btn.alt{background:#fff;color:var(--ink);border:2px solid var(--line);box-shadow:none;padding:8px 12px}
+.btn.gold{background:var(--gold);color:var(--navy);box-shadow:0 3px 0 #C58B00}
+.btn:disabled,.btn[disabled]{opacity:.4;cursor:not-allowed}
+.btn:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+.msg{min-height:26px;margin-top:10px;font-weight:700;font-size:15px}.ok{color:#0B7A4B}.no{color:#B42318}.hint{color:var(--mute)}
+table.q{width:100%;border-collapse:collapse;font-size:16.5px;margin-top:6px}
+table.q th{background:var(--tl);color:var(--teal-d);font-size:14px;padding:7px 6px;border:1.5px solid #BFE0DC}
+table.q td{border:1.5px solid var(--line);padding:7px 6px;text-align:center;height:38px}
+table.q td:first-child{font-weight:800;font-size:16px;cursor:pointer}
+table.q tr.cur td{background:#FFF8E5}
+table.q tr:hover td:first-child{color:var(--teal-d)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{all:unset;cursor:pointer;border:2px solid var(--line);border-radius:10px;padding:8px 13px;font-weight:800;font-size:17px;background:#fff}
+.chip.cur{border-color:var(--teal);background:var(--tl)}.chip.done{border-color:#9ED7B4;background:#F1FAF4}
+.chip:focus-visible{outline:2px solid var(--teal)}
+.side h3{margin:12px 0 4px;font-size:15.5px;letter-spacing:.08em;color:var(--mute)}
+.mode{display:inline-flex;border:2px solid var(--line);border-radius:10px;overflow:hidden}
+.mode button{all:unset;cursor:pointer;padding:6px 10px;font-weight:800;font-size:15.5px;color:var(--mute)}
+.mode button[aria-pressed=true]{background:var(--navy);color:#fff}
+.wex{border:2px solid var(--teal);border-radius:4px;padding:0;margin-top:4px}
+.wex .lab{display:inline-block;background:var(--teal);color:#fff;font-weight:800;font-size:14px;letter-spacing:.06em;padding:3px 10px}
+.wex .body{padding:10px 14px}
+.cap{font-size:15px;line-height:1.45;min-height:44px}
+input.ans{width:80px;font-size:20px;padding:6px 8px;border:2px solid var(--line);border-radius:8px;font-family:inherit;font-weight:700}
+.foot{margin-top:14px;font-size:14px;color:var(--mute)}
+#walker{transition:transform .5s linear}
+.leg{transform-origin:50% 4px}
+.walking .legA{animation:swingA .5s linear infinite}.walking .legB{animation:swingB .5s linear infinite}
+.walking .armA{animation:swingB .5s linear infinite}.walking .armB{animation:swingA .5s linear infinite}
+@keyframes swingA{0%,100%{transform:rotate(16deg)}50%{transform:rotate(-16deg)}}
+@keyframes swingB{0%,100%{transform:rotate(-16deg)}50%{transform:rotate(16deg)}}
+@media (prefers-reduced-motion:reduce){#walker{transition:none}.walking .legA,.walking .legB,.walking .armA,.walking .armB{animation:none}}
+
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-size:.78em;line-height:1;margin:0 2px}
+.fr span:first-child{border-bottom:2px solid currentColor;padding:0 3px 1px}.fr span:last-child{padding-top:1px}
+.q{border-top:1px solid #EEF2F6;padding:8px 0;font-size:17px;line-height:1.45}.q b.n{color:var(--teal-d);margin-right:4px}
+.q .row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:6px}
+.opt{border:2px solid var(--line);background:#fff;border-radius:9px;padding:8px 14px;font:700 16.5px 'DM Sans';cursor:pointer;color:var(--ink)}
+.opt.right{border-color:#9ED7B4;background:#F1FAF4;color:#0B7A4B}.opt.wrong{border-color:#F3B4AE;background:#FFF6F5}
+.fb{font-size:16px;font-weight:700;margin-top:4px}
+.tbl{width:100%;border-collapse:collapse;font-size:16.5px;margin-top:6px}.tbl td,.tbl th{border:1px solid #E3E8EF;padding:5px 7px;text-align:center}.tbl th{background:var(--tl);color:var(--teal-d)}
+input.sm{width:70px;font-size:15px;padding:4px 6px}
+select.sel{font:700 16.5px 'DM Sans';padding:5px 6px;border:2px solid var(--line);border-radius:8px;background:#fff}
+.sec{font-weight:800;color:var(--navy);margin:16px 0 2px;font-size:17px}
+.cardgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:8px}
+.card{border:2px dashed #B9C4D0;border-radius:10px;background:#fff;padding:6px;cursor:pointer;text-align:center;min-height:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800}
+.card.sel{border:2.5px solid var(--teal);background:var(--tl)}.card.done{border:2px solid #9ED7B4;background:#F4FBF7;cursor:default}.card.bad{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+
+.split2{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:900px){.split2{grid-template-columns:1fr}}
+.term{display:inline-block;border:2px solid var(--line);border-radius:10px;padding:7px 12px;margin:4px;background:#fff;font:700 16px 'DM Sans';cursor:pointer;text-align:left}
+.term.on{border-color:var(--teal);background:var(--tl)}.term.ok{border-color:#9ED7B4;background:#F1FAF4}.term.bad{border-color:#F3B4AE;background:#FFF6F5}
+.reg{border:2.5px solid var(--navy);border-radius:12px;overflow:hidden;background:#fff;margin-top:8px}.reg .top{background:var(--navy);color:#fff;padding:7px 12px;font:800 15.5px 'DM Sans';display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.reg .top button{font:700 14.5px 'DM Sans';border:0;border-radius:8px;padding:6px 10px;cursor:pointer;background:#2E4A7D;color:#fff}.reg .top button[aria-pressed=true]{background:var(--gold);color:var(--navy)}
+.reg .res{padding:8px 12px;font-size:17px;line-height:1.7}
+tr.hit td{background:#E3F3F1}
+</style></head><body>
+<header><div class="lnum">7</div><div><h1>Fit This Model · Using Quadratic Functions to Model Data</h1><p>Interactive whole-group lesson · Getting Started, Activity 7.1 and Talk the Talk</p></div>
+<div class="src">Adapted from Carnegie Learning, Algebra I<br>Module 4 · Topic 2 · Lesson 7<br><a href="../" style="color:var(--teal-d);font-weight:800">← Week of March 8</a></div></header>
+<nav role="tablist"><button role="tab" aria-selected="true" data-p="gs">Getting Started · That Might Be a Bad Idea . . .</button><button role="tab" aria-selected="false" data-p="a1">Activity 7.1 · Using Quadratic Functions to Model Data</button><button role="tab" aria-selected="false" data-p="tt">Talk the Talk · Celebrate the Centenarians!</button></nav>
+<main>
+<section class="panel" id="gs">
+ <div class="acthead"><div class="n">GETTING<b>GS</b></div><div class="t">That Might Be a Bad Idea . . .</div></div>
+ <div class="rules">A 12-ounce can of soda was put into a freezer. The table shows the volume of the soda in the can, measured at different temperatures. The first step of the modeling process is to notice and wonder. What do you notice about the data?</div>
+ <div class="grid">
+  <div><div class="stage"><svg id="sp" viewBox="0 0 600 380" style="cursor:crosshair"></svg></div>
+   <div class="ctrls"><button class="btn alt" id="spAll">Plot all points</button><button class="btn alt" id="spClr">Clear</button></div><div class="msg" id="spMsg">2. Create a scatter plot of the data. Tap the graph where each point belongs.</div></div>
+  <div class="side"><h3>THE DATA</h3><table class="tbl" id="sodaT"></table></div>
+ </div>
+ <div class="q"><b class="n">1.</b> Describe the data distribution.<div class="row" data-q="g1" data-yes="Yes. As the temperature decreases, the volume decreases and then increases."><button class="opt" data-why="Read the volume column from 68.0°F down to 14.0°F. Does it only go down?">As the temperature decreases, the volume keeps decreasing</button><button class="opt" data-ok="1">As the temperature decreases, the volume decreases and then increases</button><button class="opt" data-why="Compare 355.51 at 68.0°F with 354.88 at 39.2°F.">The volume stays the same</button></div><div class="fb"></div></div>
+</section>
+
+<section class="panel" id="a1" hidden>
+ <div class="acthead"><div class="n">ACTIVITY<b>7.1</b></div><div class="t">Using Quadratic Functions to Model Data</div></div>
+ <div class="rules">Let’s continue to analyze the data and make some predictions about the volume of soda at different temperatures. You can mathematize the data by modeling it with an appropriate regression equation.</div>
+ <div class="grid">
+  <div><div class="stage"><svg id="rg" viewBox="0 0 600 380"></svg></div></div>
+  <div class="side"><h3>1. REGRESSION</h3><div class="reg"><div class="top">Model type <button data-m="lin" aria-pressed="false">Linear</button><button data-m="quad" aria-pressed="false">Quadratic</button></div><div class="res" id="rgRes">Choose a model to fit the soda data.</div></div>
+   <div class="q"><b class="n">1.</b> Which regression equation best models the data?<div class="row" data-q="r1" data-yes="Yes. The parabola passes through almost all the points, and the r²-value for the quadratic regression fit is 0.994, which is very close to 1."><button class="opt" data-why="Look at how far the points are from the line and at its r²-value.">Linear</button><button class="opt" data-ok="1">Quadratic</button></div><div class="fb"></div></div></div>
+ </div>
+ <div class="q"><b class="n">2.</b> State the domain and range of your function. How do they compare to the domain and range of this problem situation?
+  <table class="tbl" style="max-width:760px"><tr><th></th><th>Domain</th><th>Range</th></tr>
+  <tr><td>The function</td><td><select class="sel" id="d1"><option value="">choose</option><option value="a">−∞ &lt; x &lt; ∞</option><option value="b">14 ≤ x ≤ 68</option><option value="c">x ≥ 0</option></select></td><td><select class="sel" id="r1"><option value="">choose</option><option value="a">y ≥ 354.88</option><option value="b">354.88 ≤ y ≤ 355.54</option><option value="c">y ≤ 354.88</option></select></td></tr>
+  <tr><td>The problem situation</td><td><select class="sel" id="d2"><option value="">choose</option><option value="a">−∞ &lt; x &lt; ∞</option><option value="b">14 ≤ x ≤ 68</option><option value="c">x ≥ 0</option></select></td><td><select class="sel" id="r2"><option value="">choose</option><option value="a">y ≥ 354.88</option><option value="b">354.88 ≤ y ≤ 355.54</option><option value="c">y ≤ 354.88</option></select></td></tr></table>
+  <div class="ctrls"><button class="btn alt" id="drK">Check</button></div><div class="fb" id="drF"></div></div>
+ <div class="sec">3. Use the regression equation to answer each question.</div>
+ <div class="q"><b class="n">a.</b> Determine the y-intercept and interpret its meaning in terms of this problem situation.<div class="row">y-intercept: (0, <input class="sm" id="yi" style="width:90px">)<button class="btn alt" id="yiK">Check</button></div><div class="fb" id="yiF"></div>
+  <div class="row" data-q="3a" data-yes="Yes. 356.35 cm³ is the volume of the soda when the temperature is 0°F."><button class="opt" data-ok="1">The volume of the soda when the temperature is 0°F</button><button class="opt" data-why="The y-intercept is where x = 0. What does x stand for?">The temperature when the volume is 0</button><button class="opt" data-why="The smallest volume is at the vertex, not at the y-intercept.">The smallest volume of the soda</button></div><div class="fb"></div></div>
+ <div class="q"><b class="n">b.</b> Determine the x-intercepts, and interpret the meaning of each in terms of this problem situation.<div class="row" data-q="3b" data-yes="Right. There are no x-intercepts. The volume of the soda will never be 0 cm³."><button class="opt" data-ok="1">There are no x-intercepts: the volume will never be 0 cm³</button><button class="opt" data-why="The minimum of the function is about 354.88. Can the graph reach y = 0?">There are two x-intercepts where the soda freezes</button></div><div class="fb"></div></div>
+ <div class="q"><b class="n">4.</b> Predict the volume of the soda can when the temperature is:<div class="row">a. 20°F: <input class="sm" id="p20" style="width:90px"> cm³ b. 60°F: <input class="sm" id="p60" style="width:90px"> cm³<button class="btn alt" id="pK">Check</button></div><div class="fb" id="pF"></div></div>
+ <div class="q"><b class="n">5.</b> Write a summary of the problem situation, your model of the solution, and any limitations of your model. Tap every statement that belongs in your summary.<div id="sum" style="margin-top:6px"></div><div class="ctrls"><button class="btn" id="sumK">Check</button></div><div class="fb" id="sumF"></div></div>
+</section>
+
+<section class="panel" id="tt" hidden>
+ <div class="acthead"><div class="n">TALK THE<b>TT</b></div><div class="t">Celebrate the Centenarians!</div></div>
+ <div class="rules">Using data from the US Census Bureau, the table lists the number of Americans, in thousands, who lived to be over 100 years old for the specified years.</div>
+ <div class="grid">
+  <div><div class="stage"><svg id="cg" viewBox="0 0 600 380"></svg></div></div>
+  <div class="side"><h3>THE DATA</h3><table class="tbl"><tr><th>Year</th><th>Years since 1980</th><th>Number of Americans (thousands)</th></tr><tr><td>1980</td><td>0</td><td>32</td></tr><tr><td>1990</td><td>10</td><td>37</td></tr><tr><td>2000</td><td>20</td><td>50</td></tr><tr><td>2010</td><td>30</td><td>53</td></tr><tr><td>2016</td><td>36</td><td>82</td></tr><tr><td>2020</td><td>40</td><td>92* projected</td></tr></table>
+   <div class="reg"><div class="top">Model type <button data-c="lin" aria-pressed="false">Linear</button><button data-c="quad" aria-pressed="false">Quadratic</button></div><div class="res" id="cgRes">Choose a model.</div></div></div>
+ </div>
+ <div class="q"><b class="n">1.</b> How would you predict how many Americans will live to be over 100 years old in the year 2030?<div class="row" data-q="t1" data-yes="Yes. Perform a regression and use the regression equation."><button class="opt" data-ok="1">Perform a regression and use the regression equation</button><button class="opt" data-why="Averages ignore the trend over time.">Find the mean of the numbers in the table</button><button class="opt" data-why="The amounts do not change by a constant amount, so guessing the next step is unreliable.">Add 10 thousand to the 2020 value</button></div><div class="fb"></div></div>
+ <div class="q"><b class="n">2.</b> Does the data appear to be linear or quadratic in nature?<div class="row" data-q="t2" data-yes="Yes. There is not a constant rate of change, so the data does not appear to be linear. The data appears to be quadratic in nature."><button class="opt" data-why="Compare how much the number grows from 1980 to 1990 and from 2010 to 2020.">Linear</button><button class="opt" data-ok="1">Quadratic</button></div><div class="fb"></div></div>
+ <div class="q"><b class="n">3.</b> Use a graphing calculator to determine the regression equation of best fit and calculate the correlation coefficient. Let x be the years since 1980. Round to the nearest thousandth.<div class="row">f(x) ≈ <input class="sm" id="ca" style="width:80px">x² + <input class="sm" id="cb" style="width:80px">x + <input class="sm" id="cc" style="width:80px"> r² ≈ <input class="sm" id="cr" style="width:80px"><button class="btn alt" id="cK">Check</button></div><div class="fb" id="cF"></div></div>
+ <div class="q"><b class="n">4.</b> Predict the number of Americans that will live to be over 100 years old in the year 2030.<div class="row">f(<input class="sm" id="cx" style="width:60px">) ≈ <input class="sm" id="cy" style="width:80px"> thousand<button class="btn alt" id="cyK">Check</button></div><div class="fb" id="cyF"></div></div>
+</section>
+</main>
+<script>const $=id=>document.getElementById(id);
+const sv=(n,a,p)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',n);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+const tx=(p,x,y,t,o)=>{const e=sv('text',Object.assign({x,y,'text-anchor':'middle','font-size':15,'font-weight':700,fill:'#13213C'},o||{}),p);e.textContent=t;return e};
+const anim=(ms,f,done)=>{const t0=performance.now();const st=t=>{const k=Math.min(1,(t-t0)/ms),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;f(e);k<1?requestAnimationFrame(st):done&&done()};requestAnimationFrame(st)};
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const say=(id,t,c)=>{$(id).innerHTML=t?`<span class="${c||'hint'}">${t}</span>`:''};
+const frac=(n,d)=>`<span class="fr"><span>${n}</span><span>${d}</span></span>`;
+const near=(a,b)=>Math.abs(a-b)<1e-6;
+function num(v){v=String(v).trim().replace(/[$,\s]/g,'').replace('−','-');if(/^-?\d+\/\d+$/.test(v)){const[a,b]=v.split('/').map(Number);return b?a/b:NaN}return v===''?NaN:Number(v)}
+function tabs(){const bs=[...document.querySelectorAll('nav button')];bs.forEach(b=>b.onclick=()=>{bs.forEach(x=>x.setAttribute('aria-selected',x===b));bs.forEach(x=>$(x.dataset.p).hidden=x!==b);window.scrollTo(0,0)})}
+function opts(){document.querySelectorAll('[data-q]').forEach(r=>r.querySelectorAll('.opt').forEach(o=>o.onclick=()=>{r.querySelectorAll('.opt').forEach(x=>x.classList.remove('right','wrong'));o.classList.add(o.dataset.ok?'right':'wrong');const fb=r.parentElement.querySelector('.fb');if(fb)fb.innerHTML=o.dataset.ok?`<span class="ok">${r.dataset.yes||'Yes.'}</span>`:`<span class="no">${o.dataset.why||r.dataset.no||'Not quite. Look again.'}</span>`}))}
+function checkIn(inp,want,tol){const v=num(inp.value),ok=!isNaN(v)&&Math.abs(v-want)<=(tol??1e-6);inp.style.borderColor=ok?'#0B7A4B':'#B42318';inp.style.background=ok?'#F1FAF4':'#FFF6F5';return ok}
+
+addEventListener('load',()=>{const m=location.hash.match(/tab=(\d+)/);if(m){const b=document.querySelectorAll('nav button')[+m[1]];if(b)b.click()}});
+
+tabs(); opts();
+const fbSet=(id,ok,y,n)=>$(id).innerHTML=ok?`<span class="ok">${y}</span>`:`<span class="no">${n}</span>`;
+const SODA=[[68.0,355.51],[50.0,354.98],[42.8,354.89],[39.2,354.88],[35.6,354.89],[32.0,354.93],[23.0,355.13],[14.0,355.54]];
+const CENT=[[0,32],[10,37],[20,50],[30,53],[36,82],[40,92]];
+/* least squares */
+function fit(pts,deg){ const n=pts.length, m=deg+1, A=Array.from({length:m},()=>Array(m+1).fill(0));
+ pts.forEach(([x,y])=>{ for(let i=0;i<m;i++){ for(let j=0;j<m;j++) A[i][j]+=Math.pow(x,i+j); A[i][m]+=y*Math.pow(x,i);} });
+ for(let i=0;i<m;i++){ let p=i; for(let k=i+1;k<m;k++) if(Math.abs(A[k][i])>Math.abs(A[p][i])) p=k; [A[i],A[p]]=[A[p],A[i]]; for(let k=0;k<m;k++) if(k!==i){ const f=A[k][i]/A[i][i]; for(let j=i;j<=m;j++) A[k][j]-=f*A[i][j]; } }
+ const c=A.map((r,i)=>r[m]/r[i]); const f=x=>c.reduce((s,ci,i)=>s+ci*Math.pow(x,i),0); const my=pts.reduce((s,p)=>s+p[1],0)/n;
+ const r2=1-pts.reduce((s,[x,y])=>s+(y-f(x))**2,0)/pts.reduce((s,[x,y])=>s+(y-my)**2,0); return {c,f,r2}; }
+function axes(svg,o){ const s=$(svg); s.innerHTML=''; const L=70,R=580,T=30,B=330, X=x=>L+(R-L)*(x-o.x0)/(o.x1-o.x0), Y=y=>B-(B-T)*(y-o.y0)/(o.y1-o.y0);
+ for(let x=o.x0;x<=o.x1+1e-9;x+=o.dx){ sv('line',{x1:X(x),y1:T,x2:X(x),y2:B,stroke:'#EEF2F6'},s); tx(s,X(x),B+18,String(+x.toFixed(2)),{'font-size':12,'font-weight':500}); }
+ for(let y=o.y0;y<=o.y1+1e-9;y+=o.dy){ sv('line',{x1:L,y1:Y(y),x2:R,y2:Y(y),stroke:'#EEF2F6'},s); tx(s,L-8,Y(y)+4,String(+y.toFixed(2)),{'font-size':12,'font-weight':500,'text-anchor':'end'}); }
+ sv('line',{x1:L,y1:B,x2:R,y2:B,stroke:'#13213C','stroke-width':2},s); sv('line',{x1:L,y1:B,x2:L,y2:T,stroke:'#13213C','stroke-width':2},s);
+ tx(s,(L+R)/2,B+40,o.xl,{'font-size':14}); const t=tx(s,18,(T+B)/2,o.yl,{'font-size':14}); t.setAttribute('transform',`rotate(-90 18 ${(T+B)/2})`); tx(s,(L+R)/2,18,o.title,{'font-size':15});
+ return {s,X,Y,L,R,T,B}; }
+const SO={x0:0,x1:90,dx:10,y0:353,y1:357,dy:0.5,xl:'Temperature of Can (°F)',yl:'Soda Volume (cm³)',title:'Temperature and Volume of a Soda Can in a Freezer'};
+/* ---------- Getting Started: tap to plot ---------- */
+$('sodaT').innerHTML='<tr><th>Temperature of Can (°F)</th><th>Soda Volume (cm³)</th></tr>'+SODA.map((p,i)=>`<tr id="sr${i}"><td>${p[0].toFixed(1)}</td><td>${p[1].toFixed(2)}</td></tr>`).join('');
+let plotted=new Set();
+function sp(){ const A=axes('sp',SO); plotted.forEach(i=>sv('circle',{cx:A.X(SODA[i][0]),cy:A.Y(SODA[i][1]),r:6,fill:'#1A9C8F',stroke:'#fff','stroke-width':2},A.s)); SODA.forEach((p,i)=>$('sr'+i).classList.toggle('hit',plotted.has(i)));
+ $('spMsg').innerHTML=plotted.size===8?'All 8 points plotted. The points dip down, then rise again.':`${plotted.size} of 8 points plotted. Tap the graph where each point belongs.`;
+ A.s.onclick=e=>{ const r=A.s.getBoundingClientRect(), vx=(e.clientX-r.left)*600/r.width, vy=(e.clientY-r.top)*380/r.height;
+  const x=SO.x0+(vx-A.L)/(A.R-A.L)*(SO.x1-SO.x0), y=SO.y0+(A.B-vy)/(A.B-A.T)*(SO.y1-SO.y0); let best=-1,bd=1e9;
+  SODA.forEach((p,i)=>{ if(plotted.has(i))return; const d=Math.hypot((p[0]-x)/4,(p[1]-y)/0.2); if(d<bd){bd=d;best=i;} });
+  if(best>=0&&bd<1){ plotted.add(best); sp(); } else say('spMsg','Not quite. Find the temperature on the x-axis first, then the volume on the y-axis.','no'); }; }
+$('spAll').onclick=()=>{ SODA.forEach((p,i)=>plotted.add(i)); sp(); }; $('spClr').onclick=()=>{ plotted.clear(); sp(); }; sp();
+/* ---------- Activity 7.1 ---------- */
+let rgMode=null;
+function rg(){ const A=axes('rg',SO); SODA.forEach(p=>sv('circle',{cx:A.X(p[0]),cy:A.Y(p[1]),r:6,fill:'#1A9C8F',stroke:'#fff','stroke-width':2},A.s));
+ document.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===rgMode)); if(!rgMode) return;
+ const F=fit(SODA,rgMode==='quad'?2:1); let d=''; for(let x=0;x<=90;x+=0.5){ const y=F.f(x); if(y<SO.y0||y>SO.y1){continue} d+=(d?'L':'M')+A.X(x).toFixed(1)+' '+A.Y(y).toFixed(1); }
+ sv('path',{d,fill:'none',stroke:'#B7841D','stroke-width':3},A.s);
+ $('rgRes').innerHTML=rgMode==='quad'?`y = ${F.c[2].toFixed(5)}x² − ${Math.abs(F.c[1]).toFixed(5)}x + ${F.c[0].toFixed(2)}<br>r² = ${F.r2.toFixed(3)}`:`y = ${F.c[1].toFixed(5)}x + ${F.c[0].toFixed(2)}<br>r² = ${F.r2.toFixed(3)}`; }
+document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{rgMode=b.dataset.m;rg()}); rg();
+$('drK').onclick=()=>{ const w={d1:'a',r1:'a',d2:'b',r2:'b'}; let ok=true; Object.entries(w).forEach(([id,v])=>{ const g=$(id).value===v; $(id).style.borderColor=$(id).value?(g?'#0B7A4B':'#B42318'):''; ok=ok&&g; });
+ fbSet('drF',ok,'Function: domain −∞ &lt; x &lt; ∞, range y ≥ 354.88. Problem situation: domain 14 ≤ x ≤ 68, range 354.88 ≤ y ≤ 355.54. The domain of the function is all possible values, and the range is all values greater than or equal to 354.88. The domain and range of the problem situation are restricted to the spread of the values in the table.','The function’s graph is a parabola that opens up with a minimum near 354.88. The problem situation only includes the temperatures and volumes in the table.'); };
+$('yiK').onclick=()=>fbSet('yiF',checkIn($('yi'),356.35,.011),'The y-intercept is (0, 356.35).','Substitute x = 0 into the regression equation, or read the constant term.');
+$('pK').onclick=()=>{ const a=checkIn($('p20'),355.26,.011),b=checkIn($('p60'),355.2,.011); fbSet('pF',a&&b,'At 20°F the volume is about 355.26 cm³, and at 60°F it is about 355.2 cm³.','Substitute each temperature for x in the quadratic regression equation. Round to the nearest hundredth.'); };
+const SUM=[['As the temperature decreased, the volume decreased until about 39.2°F, then began to increase.',1],['Because there is a minimum volume, the data appears quadratic.',1],['The regression equation is y = 0.00088x² − 0.07223x + 356.35, with an r²-value of 0.994.',1],['The can will never have a volume of 0 cm³, and it will not increase in volume forever.',1],['The model is only reliable for temperatures from 14°F to 68°F.',1],['The model can predict the volume at any temperature, even −200°F.',0],['The volume decreases at a constant rate.',0]];
+$('sum').innerHTML=SUM.map((t,i)=>`<button class="term" data-i="${i}">${t[0]}</button>`).join(''); $('sum').querySelectorAll('.term').forEach(b=>b.onclick=()=>{b.classList.toggle('on');b.classList.remove('ok','bad')});
+$('sumK').onclick=()=>{ let miss=0,extra=0; $('sum').querySelectorAll('.term').forEach(b=>{const i=+b.dataset.i,on=b.classList.contains('on'),want=SUM[i][0]&&SUM[i][1]; b.classList.remove('ok','bad'); if(on&&want)b.classList.add('ok'); else if(on&&!want){b.classList.add('bad');extra++} else if(!on&&want)miss++; });
+ fbSet('sumF',!miss&&!extra,'A complete summary describes the situation, names the model and how well it fits, and states its limits: without more data, the equation only works for the values in the table.',`${miss?'Your summary is missing '+miss+' part'+(miss>1?'s':'')+'. ':''}${extra?'Some statements you chose are not true for this model.':''}`); };
+/* ---------- Talk the Talk ---------- */
+const CO={x0:0,x1:55,dx:5,y0:0,y1:140,dy:20,xl:'Years since 1980',yl:'Americans over 100 (thousands)',title:'Americans Who Lived to Be Over 100'};
+let cMode=null;
+function cg(){ const A=axes('cg',CO); CENT.forEach((p,i)=>sv('circle',{cx:A.X(p[0]),cy:A.Y(p[1]),r:6,fill:i===5?'#fff':'#1A9C8F',stroke:'#1A9C8F','stroke-width':2.5},A.s));
+ document.querySelectorAll('[data-c]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===cMode)); if(!cMode) return;
+ const F=fit(CENT,cMode==='quad'?2:1); let d=''; for(let x=0;x<=55;x+=0.5){ const y=F.f(x); if(y<CO.y0||y>CO.y1){continue} d+=(d?'L':'M')+A.X(x).toFixed(1)+' '+A.Y(y).toFixed(1); }
+ sv('path',{d,fill:'none',stroke:'#B7841D','stroke-width':3},A.s); sv('line',{x1:A.X(50),y1:A.B,x2:A.X(50),y2:A.T,stroke:'#E8574F','stroke-dasharray':'5 5'},A.s); tx(A.s,A.X(50),A.T-4,'2030',{'font-size':12,fill:'#B42318'});
+ $('cgRes').innerHTML=cMode==='quad'?`f(x) ≈ ${F.c[2].toFixed(3)}x² − ${Math.abs(F.c[1]).toFixed(3)}x + ${F.c[0].toFixed(2)}<br>r² ≈ ${F.r2.toFixed(3)}`:`f(x) ≈ ${F.c[1].toFixed(3)}x + ${F.c[0].toFixed(2)}<br>r² ≈ ${F.r2.toFixed(3)}`; }
+document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{cMode=b.dataset.c;cg()}); cg();
+$('cK').onclick=()=>{ const a=checkIn($('ca'),0.043,.0011),b=checkIn($('cb'),-0.297,.0011),c=checkIn($('cc'),33.747,.01),r=checkIn($('cr'),0.947,.0011);
+ fbSet('cF',a&&b&&c&&r,'f(x) ≈ 0.043x² − 0.297x + 33.75, with r² ≈ 0.947.','Use the quadratic model. Enter b as a negative number.'); };
+$('cyK').onclick=()=>{ const x=checkIn($('cx'),50), y=checkIn($('cy'),126,1); fbSet('cyF',x&&y,'f(50) ≈ 126. In the year 2030, there will be approximately 126,000 Americans that will live to be over 100 years old.',`${!x?'2030 is how many years after 1980? ':''}${x&&!y?'Substitute x = 50 into the quadratic regression equation.':''}`); };
+</script></body></html>

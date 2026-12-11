@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ladies and Gents, Please Welcome the Quadratic Formula! · Interactive</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,800&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#1A9C8F;--teal-d:#0E7A70;--tl:#E3F3F1;--ink:#1B2433;--mute:#5B6778;--line:#D5DEE8;--navy:#13213C;--gold:#F2B233;--coral:#E8574F;--bg:#F5F8FA}
+*{box-sizing:border-box}body{margin:0;font-family:'DM Sans',Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#fff;border-bottom:4px solid var(--teal);padding:12px 22px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.lnum{background:var(--teal);color:#fff;font-family:'Archivo Black';font-size:30px;width:54px;height:54px;border-radius:10px;display:grid;place-items:center}
+header h1{margin:0;font-size:22px;color:var(--navy)}header p{margin:0;color:var(--mute);font-size:15.5px}
+.src{margin-left:auto;font-size:14px;color:var(--mute);text-align:right}
+nav{display:flex;gap:6px;padding:12px 22px 0;flex-wrap:wrap}
+nav button{all:unset;cursor:pointer;padding:12px 18px;border-radius:10px 10px 0 0;background:#E6ECF2;font-weight:800;color:var(--mute);font-size:16.5px}
+nav button[aria-selected=true]{background:#fff;color:var(--teal-d);box-shadow:0 -3px 0 var(--teal) inset}
+nav button:focus-visible{outline:2px solid var(--teal)}
+main{padding:0 22px 26px}
+.panel{background:#fff;border:1.5px solid var(--line);border-radius:0 14px 14px 14px;padding:16px 18px}
+.acthead{display:flex;align-items:stretch;margin-bottom:12px}
+.acthead .n{background:var(--navy);color:#fff;padding:6px 10px;font-size:12px;font-weight:800;letter-spacing:.1em;text-align:center;line-height:1.1}
+.acthead .n b{display:block;font-family:'Archivo Black';font-size:24px;letter-spacing:0;font-weight:400}
+.acthead .t{background:var(--teal);color:#fff;font-weight:800;font-size:19px;padding:8px 16px;display:flex;align-items:center;border-radius:0 10px 10px 0;letter-spacing:.02em}
+.grid{display:grid;grid-template-columns:1fr 330px;gap:16px}@media(max-width:980px){.grid{grid-template-columns:1fr}}
+.rules{background:var(--tl);border-radius:12px;padding:10px 14px;font-size:17px;line-height:1.45}
+.rules ol{margin:4px 0 0 18px;padding:0}.rules li{margin:3px 0}
+.stage{position:relative;background:linear-gradient(#FBFDFE,#F2F6F9);border:1.5px solid var(--line);border-radius:14px;overflow:hidden;margin-top:12px}
+.stage svg{display:block;width:100%;height:auto}
+.prob{font-family:'Archivo Black';font-size:30px;color:var(--navy)}
+.ctrls{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+.btn{all:unset;cursor:pointer;background:var(--teal);color:#fff;font-weight:800;padding:12px 18px;border-radius:10px;font-size:17px;box-shadow:0 3px 0 var(--teal-d)}
+.btn.alt{background:#fff;color:var(--ink);border:2px solid var(--line);box-shadow:none;padding:8px 12px}
+.btn.gold{background:var(--gold);color:var(--navy);box-shadow:0 3px 0 #C58B00}
+.btn:disabled,.btn[disabled]{opacity:.4;cursor:not-allowed}
+.btn:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+.msg{min-height:26px;margin-top:10px;font-weight:700;font-size:15px}.ok{color:#0B7A4B}.no{color:#B42318}.hint{color:var(--mute)}
+table.q{width:100%;border-collapse:collapse;font-size:16.5px;margin-top:6px}
+table.q th{background:var(--tl);color:var(--teal-d);font-size:14px;padding:7px 6px;border:1.5px solid #BFE0DC}
+table.q td{border:1.5px solid var(--line);padding:7px 6px;text-align:center;height:38px}
+table.q td:first-child{font-weight:800;font-size:16px;cursor:pointer}
+table.q tr.cur td{background:#FFF8E5}
+table.q tr:hover td:first-child{color:var(--teal-d)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{all:unset;cursor:pointer;border:2px solid var(--line);border-radius:10px;padding:8px 13px;font-weight:800;font-size:17px;background:#fff}
+.chip.cur{border-color:var(--teal);background:var(--tl)}.chip.done{border-color:#9ED7B4;background:#F1FAF4}
+.chip:focus-visible{outline:2px solid var(--teal)}
+.side h3{margin:12px 0 4px;font-size:15.5px;letter-spacing:.08em;color:var(--mute)}
+.mode{display:inline-flex;border:2px solid var(--line);border-radius:10px;overflow:hidden}
+.mode button{all:unset;cursor:pointer;padding:6px 10px;font-weight:800;font-size:15.5px;color:var(--mute)}
+.mode button[aria-pressed=true]{background:var(--navy);color:#fff}
+.wex{border:2px solid var(--teal);border-radius:4px;padding:0;margin-top:4px}
+.wex .lab{display:inline-block;background:var(--teal);color:#fff;font-weight:800;font-size:14px;letter-spacing:.06em;padding:3px 10px}
+.wex .body{padding:10px 14px}
+.cap{font-size:15px;line-height:1.45;min-height:44px}
+input.ans{width:80px;font-size:20px;padding:6px 8px;border:2px solid var(--line);border-radius:8px;font-family:inherit;font-weight:700}
+.foot{margin-top:14px;font-size:14px;color:var(--mute)}
+#walker{transition:transform .5s linear}
+.leg{transform-origin:50% 4px}
+.walking .legA{animation:swingA .5s linear infinite}.walking .legB{animation:swingB .5s linear infinite}
+.walking .armA{animation:swingB .5s linear infinite}.walking .armB{animation:swingA .5s linear infinite}
+@keyframes swingA{0%,100%{transform:rotate(16deg)}50%{transform:rotate(-16deg)}}
+@keyframes swingB{0%,100%{transform:rotate(-16deg)}50%{transform:rotate(16deg)}}
+@media (prefers-reduced-motion:reduce){#walker{transition:none}.walking .legA,.walking .legB,.walking .armA,.walking .armB{animation:none}}
+
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-size:.78em;line-height:1;margin:0 2px}
+.fr span:first-child{border-bottom:2px solid currentColor;padding:0 3px 1px}.fr span:last-child{padding-top:1px}
+.q{border-top:1px solid #EEF2F6;padding:8px 0;font-size:17px;line-height:1.45}.q b.n{color:var(--teal-d);margin-right:4px}
+.q .row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:6px}
+.opt{border:2px solid var(--line);background:#fff;border-radius:9px;padding:8px 14px;font:700 16.5px 'DM Sans';cursor:pointer;color:var(--ink)}
+.opt.right{border-color:#9ED7B4;background:#F1FAF4;color:#0B7A4B}.opt.wrong{border-color:#F3B4AE;background:#FFF6F5}
+.fb{font-size:16px;font-weight:700;margin-top:4px}
+.tbl{width:100%;border-collapse:collapse;font-size:16.5px;margin-top:6px}.tbl td,.tbl th{border:1px solid #E3E8EF;padding:5px 7px;text-align:center}.tbl th{background:var(--tl);color:var(--teal-d)}
+input.sm{width:70px;font-size:15px;padding:4px 6px}
+select.sel{font:700 16.5px 'DM Sans';padding:5px 6px;border:2px solid var(--line);border-radius:8px;background:#fff}
+.sec{font-weight:800;color:var(--navy);margin:16px 0 2px;font-size:17px}
+.cardgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:8px}
+.card{border:2px dashed #B9C4D0;border-radius:10px;background:#fff;padding:6px;cursor:pointer;text-align:center;min-height:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800}
+.card.sel{border:2.5px solid var(--teal);background:var(--tl)}.card.done{border:2px solid #9ED7B4;background:#F4FBF7;cursor:default}.card.bad{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+
+.split2{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:900px){.split2{grid-template-columns:1fr}}
+.work{font-family:'Comic Sans MS','Segoe Print',cursive;font-size:17.5px;line-height:1.9;background:#FFFDF6;border:1.5px solid #E8DFC6;border-radius:10px;padding:10px 14px;position:relative}
+.work h4{margin:0 0 4px;font-family:'DM Sans';color:var(--navy)}.work .thumb{position:absolute;top:8px;right:12px;font-size:22px}
+.rad{border-top:2px solid currentColor;padding:0 2px;margin-left:1px}.rad::before{content:'√';margin-right:1px}
+.qf{font-size:19px}.work .fr,.steps .fr,.opt .fr,.qf .fr,.eqcard .fr,.fb .fr{font-size:.95em}.work .fr span:first-child,.steps .fr span:first-child,.opt .fr span:first-child,.qf .fr span:first-child{padding-bottom:4px}.fr .rad,.rad{display:inline-block;line-height:1.15;padding:1px 2px 0!important;border-bottom:0!important}.work{line-height:2.2!important}.work .fr,.steps .fr{margin:7px 2px}.steps{line-height:2.5!important}.math{font-size:18.5px}
+.machine{border:2.5px solid var(--navy);border-radius:14px;background:#fff;overflow:hidden;margin:8px 0}
+.machine .top{background:var(--navy);color:#fff;padding:8px 14px;font:800 16px 'DM Sans'}
+.machine .body{display:grid;grid-template-columns:270px 1fr;gap:12px;padding:12px}@media(max-width:900px){.machine .body{grid-template-columns:1fr}}
+.machine label{display:inline-block;font-weight:800;margin:4px 8px 4px 0}.machine input{width:70px;font:700 17px 'DM Sans';padding:5px 7px;border:2px solid var(--line);border-radius:8px}
+.steps{font-size:18px;line-height:2.1}.steps .lab{font:800 13px 'DM Sans';color:var(--teal-d);display:block;line-height:1.2;margin-top:4px}
+.disc{display:inline-block;border-radius:8px;padding:2px 8px;font-weight:800}.disc.p{background:#E3F3F1;color:#0E7A70}.disc.z{background:#FFF5DC;color:#8A5E00}.disc.n{background:#FFF0EE;color:#B42318}
+.eqgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}@media(max-width:900px){.eqgrid{grid-template-columns:1fr}}
+.eqcard{border:1.5px solid var(--line);border-radius:12px;padding:8px 10px;background:#fff}.eqcard h4{margin:0 0 4px;color:var(--navy);font-size:17.5px}
+</style></head><body>
+<header><div class="lnum">6</div><div><h1>Ladies and Gents, Please Welcome the Quadratic Formula!</h1><p>Interactive whole-group lesson · Activities 6.3 and 6.4</p></div>
+<div class="src">Adapted from Carnegie Learning, Algebra I<br>Module 4 · Topic 2 · Lesson 6<br><a href="../" style="color:var(--teal-d);font-weight:800">← Week of March 8</a></div></header>
+<nav role="tablist"><button role="tab" aria-selected="true" data-p="a3">Activity 6.3 · Using the Quadratic Formula</button><button role="tab" aria-selected="false" data-p="a4">Activity 6.4 · Making Sense of the Discriminant</button></nav>
+<main>
+<section class="panel" id="a3">
+ <div class="acthead"><div class="n">ACTIVITY<b>6.3</b></div><div class="t">Using the Quadratic Formula</div></div>
+ <div class="rules">Let’s analyze the structure of the Quadratic Formula and examine common student mistakes. For f(x) = ax<sup>2</sup> + bx + c, the zeros are <span class="qf">x = <span id="qfShow"></span></span></div>
+ <div class="machine"><div class="top">🔧 Quadratic Formula Machine · watch each step</div><div class="body">
+  <div><div><label>a <input id="ma" value="1"></label><label>b <input id="mb" value="-14"></label><label>c <input id="mc" value="19"></label></div>
+   <div class="ctrls"><button class="btn" id="mGo">Step through</button><button class="btn alt" id="mAll">Show all steps</button></div><div class="note" style="font-size:14px;color:#5B6778">Use it to check your work after you try each problem.</div></div>
+  <div class="steps" id="mSteps"></div></div></div>
+ <div class="sec">1. Javier is determining the exact zeros for f(x) = x<sup>2</sup> − 14x + 19. His work is shown.</div>
+ <div class="split2"><div class="work" id="jav"></div>
+  <div><div class="q"><b class="n">a.</b> Identify the error Javier made when determining the zeros.<div class="row" data-q="1a" data-yes="Yes. Javier divided only one term of the numerator by 2. The term 2√30 should also have been divided by 2."><button class="opt" data-why="Check his substitution: a = 1, b = −14, c = 19. It is correct.">He substituted the wrong values for a, b, and c</button><button class="opt" data-why="196 − 76 = 120, and √120 = 2√30. That part is correct.">He simplified √120 incorrectly</button><button class="opt" data-ok="1">He divided only 14 by 2, not 2√30</button></div><div class="fb"></div></div>
+  <div class="q"><b class="n">b.</b> Determine the correct zeros of the function.<div class="row" id="j1b" data-q="1b" data-yes="Yes. Both terms of the numerator are divided by 2: x = 7 ± √30."></div><div class="fb"></div></div></div></div>
+ <div class="q"><b class="n">2.</b> Use the Quadratic Formula to determine the zeros for each function given. Leave the solutions in exact form and classify them as rational or irrational. “Leave the solutions in exact form” means not to estimate any radical values with rounded decimals.
+  <div class="split2" style="margin-top:6px">
+   <div class="eqcard"><h4>a. f(x) = −2x<sup>2</sup> − 3x + 7</h4><div class="row" id="q2a" data-q="2a" data-yes="Yes. a = −2, b = −3, c = 7, so b² − 4ac = 9 + 56 = 65."></div><div class="fb"></div><div class="row" data-q="2ac" data-yes="Irrational: 65 is not a perfect square."><button class="opt" data-why="Is 65 a perfect square?">Rational</button><button class="opt" data-ok="1">Irrational</button></div><div class="fb"></div></div>
+   <div class="eqcard"><h4>b. r(x) = −3x<sup>2</sup> + 19x − 7</h4><div class="row" id="q2b" data-q="2b" data-yes="Yes. a = −3, b = 19, c = −7, so b² − 4ac = 361 − 84 = 277."></div><div class="fb"></div><div class="row" data-q="2bc" data-yes="Irrational: 277 is not a perfect square."><button class="opt" data-why="Is 277 a perfect square?">Rational</button><button class="opt" data-ok="1">Irrational</button></div><div class="fb"></div></div>
+  </div></div>
+ <div class="sec">3. Lauren is solving the quadratic equation x<sup>2</sup> − 7x − 8 = 3. Her work is shown.</div>
+ <div class="split2"><div class="work" id="lau"></div>
+  <div><div class="q"><b class="n">a.</b> Identify Lauren’s error.<div class="row" data-q="3a" data-yes="Yes. Lauren determined the roots of y = x² − 7x − 8, not y = x² − 7x − 11. To determine the roots using the Quadratic Formula, the equation must be set equal to 0."><button class="opt" data-ok="1">She did not set the equation equal to 0 first</button><button class="opt" data-why="49 + 32 = 81 is correct for the values she used. Which values should she have used?">She added 49 and 32 incorrectly</button><button class="opt" data-why="(7 + 9) ÷ 2 = 8 and (7 − 9) ÷ 2 = −1 are correct for her numbers.">She divided by 2 incorrectly</button></div><div class="fb"></div></div>
+  <div class="q"><b class="n">b.</b> Use the Quadratic Formula correctly to determine the solution to Lauren’s quadratic equation. Round to the nearest hundredth.<div class="row">x ≈ <input class="sm" id="l1" style="width:80px"> and x ≈ <input class="sm" id="l2" style="width:80px"><button class="btn alt" id="lK">Check</button></div><div class="fb" id="lF"></div>
+   <div class="row" data-q="3bc" data-yes="Irrational: 93 is not a perfect square."><button class="opt" data-why="Is 93 a perfect square?">Rational</button><button class="opt" data-ok="1">Irrational</button></div><div class="fb"></div></div></div></div>
+ <div class="q"><b class="n">c–d.</b> Use technology to graph each side of the original equation, then the equation rewritten so one side is 0. Interpret the meaning of the intersection points.
+  <div class="grid"><div><div class="stage"><svg id="lg" viewBox="0 0 560 360"></svg></div>
+   <div class="ctrls"><button class="btn alt" id="gC" aria-pressed="true">c. y = x² − 7x − 8 and y = 3</button><button class="btn alt" id="gD" aria-pressed="false">d. y = x² − 7x − 11 and y = 0</button></div></div>
+   <div class="side"><h3>WHAT DO THE POINTS MEAN?</h3><div class="row" data-q="3cd" data-yes="Yes. In part (c), the x-values where the graphs intersect are the solutions. In part (d), the x-values where the graph crosses the x-axis are the solutions."><button class="opt" data-ok="1">Their x-values are the solutions to the equation</button><button class="opt" data-why="The equation asks for x-values. Which coordinate do the solutions come from?">Their y-values are the solutions</button></div><div class="fb"></div>
+   <div class="q"><b class="n">e.</b> Compare the x-values of the intersection points from parts (c) and (d) and the solutions using the Quadratic Formula.<div class="row" data-q="3e" data-yes="Yes. The values are all the same: x ≈ 8.32 and x ≈ −1.32."><button class="opt" data-ok="1">They are all the same</button><button class="opt" data-why="Toggle between the two graphs. Do the x-values change?">They are all different</button></div><div class="fb"></div></div></div></div></div>
+ <div class="q"><b class="n">4.</b> Use the Quadratic Formula to determine the zeros for each function. Round the solutions to the nearest hundredth and classify them as either rational or irrational.
+  <div class="split2" style="margin-top:6px">
+   <div class="eqcard"><h4>a. f(x) = 2x<sup>2</sup> + 10x − 1.02</h4><div class="row">x = <input class="sm" id="f1" style="width:80px"> and x = <input class="sm" id="f2" style="width:80px"></div><div class="row"><select class="sel" id="fC"><option value="">classify</option><option>rational</option><option>irrational</option></select></div></div>
+   <div class="eqcard"><h4>b. h(x) = 3x<sup>2</sup> − 11x − 2</h4><div class="row">x ≈ <input class="sm" id="h1" style="width:80px"> and x ≈ <input class="sm" id="h2" style="width:80px"></div><div class="row"><select class="sel" id="hC"><option value="">classify</option><option>rational</option><option>irrational</option></select></div></div>
+  </div><div class="ctrls"><button class="btn alt" id="q4K">Check</button></div><div class="fb" id="q4F"></div></div>
+ <div class="sec">5. Reflect on the different quadratic equations you have solved so far in this lesson.</div>
+ <div class="q"><b class="n">a.</b> How many real roots does each quadratic equation in this lesson have?<div class="row" data-q="5a" data-yes="Yes. Each equation had two real roots."><button class="opt" data-why="Count the ± answers in each problem.">One</button><button class="opt" data-ok="1">Two</button><button class="opt" data-why="Count the ± answers in each problem.">Zero</button></div><div class="fb"></div></div>
+ <div class="q"><b class="n">b.</b> Do all quadratic equations have two real roots?<div class="row" data-q="5b" data-yes="Right. All quadratic equations have two roots, but they may not be real."><button class="opt" data-why="Picture a parabola that never touches the x-axis.">Yes</button><button class="opt" data-ok="1">No</button></div><div class="fb"></div></div>
+ <div class="q"><b class="n">c.</b> Do you think that a quadratic function could have no real roots?<div class="row" data-q="5c" data-yes="Yes. A quadratic function has no real roots if it is translated above the x-axis and has a positive a-value, or translated below the x-axis and has a negative a-value."><button class="opt" data-ok="1">Yes</button><button class="opt" data-why="Try y = x² + 1 on the machine’s graph in Activity 6.4.">No</button></div><div class="fb"></div></div>
+ <div class="q"><b class="n">d.</b> Could a quadratic equation have more than two real roots?<div class="row" data-q="5d" data-yes="Right. All quadratic equations have two roots. Each root corresponds to a zero of the equation."><button class="opt" data-why="How many times can a parabola cross a horizontal line?">Yes</button><button class="opt" data-ok="1">No</button></div><div class="fb"></div></div>
+</section>
+
+<section class="panel" id="a4" hidden>
+ <div class="acthead"><div class="n">ACTIVITY<b>6.4</b></div><div class="t">Making Sense of the Discriminant</div></div>
+ <div class="rules">A quadratic function can have one unique real zero, two real zeros, or at times, no real zeros. Let’s investigate how the Quadratic Formula can inform you about different types of zeros. Consider three quadratic equations and their graphs.</div>
+ <div class="eqgrid" id="three"></div>
+ <div class="q"><b class="n">1.</b> Use the Quadratic Formula to solve each quadratic equation. Tap each card’s <b>Solve</b> button after you try it.</div>
+ <div class="q"><b class="n">2.</b> What do you notice about the relationship between the number of real roots, the graph, and the results of substituting the values of a, b, and c into the radicand of the Quadratic Formula?<div class="row" data-q="2" data-yes="Yes. The radicand indicates the number of real zeros. If b² − 4ac = 0, there is 1 unique real zero and the parabola touches the x-axis at one point. If it is positive, there are 2 real zeros and the parabola crosses the x-axis at two points. If it is negative, there are no real zeros and the parabola does not cross the x-axis."><button class="opt" data-ok="1">The sign of the radicand tells how many times the graph meets the x-axis</button><button class="opt" data-why="Compare y = x² and y = x² − 1. Both have a = 1.">The value of a tells the number of real roots</button><button class="opt" data-why="Compare the radicands 0, 4, and −4 with the graphs.">The radicand has nothing to do with the graph</button></div><div class="fb"></div></div>
+ <div class="wex"><span class="lab">DEFINITION</span><div class="body">Because this portion of the formula “discriminates” the number of real zeros, or roots, it is called the <b>discriminant</b>: b<sup>2</sup> − 4ac.</div></div>
+ <div class="grid">
+  <div><div class="stage"><svg id="dx" viewBox="0 0 560 360"></svg></div>
+   <div class="ctrls"><label style="font-weight:800">a <input type="range" id="sa" min="-3" max="3" step="0.5" value="1" style="width:110px"> <span id="saO"></span></label><label style="font-weight:800">b <input type="range" id="sb" min="-8" max="8" step="1" value="0" style="width:110px"> <span id="sbO"></span></label><label style="font-weight:800">c <input type="range" id="sc" min="-8" max="8" step="1" value="-1" style="width:110px"> <span id="scO"></span></label></div></div>
+  <div class="side"><h3>DISCRIMINANT EXPLORER</h3><div id="dxInfo" style="font-size:17px;line-height:1.7"></div></div>
+ </div>
+ <div class="q"><b class="n">3.</b> Using the discriminant, write an inequality to describe when a quadratic function has each solution.
+  <table class="tbl" style="max-width:600px"><tr><td>a. no real roots/zeros</td><td>b<sup>2</sup> − 4ac <select class="sel" id="i0"><option value="">?</option><option>&lt;</option><option>=</option><option>&gt;</option></select> 0</td></tr><tr><td>b. one unique real root/zero</td><td>b<sup>2</sup> − 4ac <select class="sel" id="i1"><option value="">?</option><option>&lt;</option><option>=</option><option>&gt;</option></select> 0</td></tr><tr><td>c. two unique real roots/zeros</td><td>b<sup>2</sup> − 4ac <select class="sel" id="i2"><option value="">?</option><option>&lt;</option><option>=</option><option>&gt;</option></select> 0</td></tr></table>
+  <div class="ctrls"><button class="btn alt" id="iK">Check</button></div><div class="fb" id="iF"></div></div>
+ <div class="rules">Every quadratic equation with real coefficients has either 2 real roots or 0 real roots. However, if a graph of a quadratic equation has 1 x-intercept, the equation <i>still</i> has 2 real roots. In this case, the 2 real roots are considered a <b>double root</b>.</div>
+ <div class="q"><b class="n">4.</b> Use the discriminant to determine the number of real roots for each equation. Then, solve for the roots/zeros. Write fractions like 5/3; they display stacked.
+  <table class="tbl" id="q4t"></table><div class="ctrls"><button class="btn alt" id="q4b">Check</button></div><div class="fb" id="q4bF"></div></div>
+</section>
+</main>
+<script>const $=id=>document.getElementById(id);
+const sv=(n,a,p)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',n);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+const tx=(p,x,y,t,o)=>{const e=sv('text',Object.assign({x,y,'text-anchor':'middle','font-size':15,'font-weight':700,fill:'#13213C'},o||{}),p);e.textContent=t;return e};
+const anim=(ms,f,done)=>{const t0=performance.now();const st=t=>{const k=Math.min(1,(t-t0)/ms),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;f(e);k<1?requestAnimationFrame(st):done&&done()};requestAnimationFrame(st)};
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const say=(id,t,c)=>{$(id).innerHTML=t?`<span class="${c||'hint'}">${t}</span>`:''};
+const frac=(n,d)=>`<span class="fr"><span>${n}</span><span>${d}</span></span>`;
+const near=(a,b)=>Math.abs(a-b)<1e-6;
+function num(v){v=String(v).trim().replace(/[$,\s]/g,'').replace('−','-');if(/^-?\d+\/\d+$/.test(v)){const[a,b]=v.split('/').map(Number);return b?a/b:NaN}return v===''?NaN:Number(v)}
+function tabs(){const bs=[...document.querySelectorAll('nav button')];bs.forEach(b=>b.onclick=()=>{bs.forEach(x=>x.setAttribute('aria-selected',x===b));bs.forEach(x=>$(x.dataset.p).hidden=x!==b);window.scrollTo(0,0)})}
+function opts(){document.querySelectorAll('[data-q]').forEach(r=>r.querySelectorAll('.opt').forEach(o=>o.onclick=()=>{r.querySelectorAll('.opt').forEach(x=>x.classList.remove('right','wrong'));o.classList.add(o.dataset.ok?'right':'wrong');const fb=r.parentElement.querySelector('.fb');if(fb)fb.innerHTML=o.dataset.ok?`<span class="ok">${r.dataset.yes||'Yes.'}</span>`:`<span class="no">${o.dataset.why||r.dataset.no||'Not quite. Look again.'}</span>`}))}
+function checkIn(inp,want,tol){const v=num(inp.value),ok=!isNaN(v)&&Math.abs(v-want)<=(tol??1e-6);inp.style.borderColor=ok?'#0B7A4B':'#B42318';inp.style.background=ok?'#F1FAF4':'#FFF6F5';return ok}
+
+addEventListener('load',()=>{const m=location.hash.match(/tab=(\d+)/);if(m){const b=document.querySelectorAll('nav button')[+m[1]];if(b)b.click()}});
+
+tabs();
+const R=n=>`<span class="rad">${n}</span>`, pm='±';
+$('qfShow').innerHTML=frac(`−b ${pm} ${R('b<sup>2</sup> − 4ac')}`,'2a');
+/* exact-form helpers */
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a};
+function sqrtSimp(n){ let k=1,m=n; for(let f=2;f*f<=m;f++){ while(m%(f*f)===0){m/=f*f;k*=f;} } return [k,m]; }
+const sgn=v=>v<0?'−'+Math.abs(v):String(v), neg=v=>v<0?`(${sgn(v)})`:String(v);
+function exactHTML(a,b,c){ const D=b*b-4*a*c, den=2*a; if(D<0) return 'no real zeros';
+ const [k,m]=sqrtSimp(D);
+ if(m===1){ const r1=(-b+k)/den, r2=(-b-k)/den; const show=v=>{ const n=(-b)+v, g=gcd(n,den)||1; let p=n/g,q=den/g; if(q<0){p=-p;q=-q} return q===1?sgn(p):(p<0?'−':'')+frac(Math.abs(p),q); }; return D===0?`x = ${show(0)}`:`x = ${show(k)} and x = ${show(-k)}`; }
+ let g=gcd(gcd(b,k),den); let B=-b/g,K=k/g,Dn=den/g; const rad=(K===1?'':K)+R(m);
+ const top=B===0?`${pm}${rad}`:`${sgn(B)} ${pm} ${rad}`; return Dn===1?`x = ${top}`:Dn===-1?`x = ${B===0?'':sgn(-B)+' '}${pm} ${rad}`:`x = ${frac(top,sgn(Dn))}`; }
+/* machine */
+let mi=0, mlist=[];
+function mBuild(){ const a=num($('ma').value),b=num($('mb').value),c=num($('mc').value);
+ if([a,b,c].some(isNaN)||a===0) return ['Enter numbers for a, b, and c (a cannot be 0).'];
+ const D=b*b-4*a*c, cls=D>0?'p':D===0?'z':'n', int=[a,b,c].every(Number.isInteger);
+ const out=[`<span class="lab">SUBSTITUTE</span>x = ${frac(`−${neg(b)} ${pm} ${R(`${neg(b)}<sup>2</sup> − 4(${sgn(a)})(${sgn(c)})`)}`,`2(${sgn(a)})`)}`,
+  `<span class="lab">SIMPLIFY THE RADICAND</span>x = ${frac(`${sgn(-b)} ${pm} ${R(`${+(b*b).toFixed(4)} ${-4*a*c<0?'−':'+'} ${+Math.abs(4*a*c).toFixed(4)}`)}`,sgn(2*a))} = ${frac(`${sgn(-b)} ${pm} ${R(sgn(+D.toFixed(4)))}`,sgn(2*a))}`,
+  `<span class="lab">DISCRIMINANT</span><span class="disc ${cls}">b² − 4ac = ${sgn(+D.toFixed(4))}</span> ${D>0?'→ 2 real zeros':D===0?'→ 1 unique real zero':'→ no real zeros'}`];
+ if(D>=0){ if(int) out.push(`<span class="lab">EXACT FORM</span>${exactHTML(a,b,c)}`);
+  const r1=(-b+Math.sqrt(D))/(2*a), r2=(-b-Math.sqrt(D))/(2*a), sq=Number.isInteger(Math.sqrt(D))||Math.abs(Math.sqrt(D)-Math.round(Math.sqrt(D)*100)/100)<1e-9;
+  out.push(`<span class="lab">ROUNDED TO THE NEAREST HUNDREDTH</span>x ≈ ${r1.toFixed(2).replace('-','−')}${D>0?` and x ≈ ${r2.toFixed(2).replace('-','−')}`:''} · ${sq?'rational':'irrational'}`); }
+ return out; }
+const mShow=()=>{ $('mSteps').innerHTML=mlist.slice(0,mi).map(s=>`<div>${s}</div>`).join(''); };
+$('mGo').onclick=()=>{ if(mi===0||mi>=mlist.length){ mlist=mBuild(); mi=0; } mi++; mShow(); };
+$('mAll').onclick=()=>{ mlist=mBuild(); mi=mlist.length; mShow(); };
+['ma','mb','mc'].forEach(id=>$(id).oninput=()=>{mi=0;$('mSteps').innerHTML='';});
+/* Javier / Lauren work */
+$('jav').innerHTML=`<h4>Javier</h4><span class="thumb">👎</span>f(x) = x² − 14x + 19<br>a = 1, b = −14, c = 19<br>x = ${frac(`−(−14) ± ${R('(−14)² − 4(1)(19)')}`,'2(1)')}<br>x = ${frac(`14 ± ${R('196 − 76')}`,'2')}<br>x = ${frac(`14 ± ${R('120')}`,'2')}<br>x = ${frac(`14 ± ${R('30 · 4')}`,'2')}<br>x = ${frac(`14 ± 2${R('30')}`,'2')}<br>x = 7 ± 2${R('30')}`;
+$('lau').innerHTML=`<h4>Lauren</h4><span class="thumb">👎</span>x² − 7x − 8 = 3<br>a = 1, b = −7, c = −8<br>x = ${frac(`−(−7) ± ${R('(−7)² − 4(1)(−8)')}`,'2(1)')}<br>x = ${frac(`7 ± ${R('49 + 32')}`,'2')}<br>x = ${frac(`7 ± ${R('81')}`,'2')} = ${frac('7 ± 9','2')}<br>x = ${frac('16','2')} = 8 or x = ${frac('−2','2')} = −1<br>The roots are 8 and −1.`;
+const mk=(host,list)=>{ $(host).innerHTML=list.map(([h,ok,why])=>`<button class="opt" ${ok?'data-ok="1"':`data-why="${why}"`}>${h}</button>`).join(''); };
+mk('j1b',[[`x = 7 ${pm} 2${R(30)}`,0,'This is Javier’s answer. Divide every term of the numerator by 2.'],[`x = 7 ${pm} ${R(30)}`,1],[`x = 14 ${pm} ${R(30)}`,0,'Divide 14 by 2 as well.'],[`x = 7 ${pm} ${R(120)}`,0,'√120 = 2√30, and 2√30 ÷ 2 = √30.']]);
+mk('q2a',[[`x = ${frac(`3 ${pm} ${R(65)}`,'−4')}`,1],[`x = ${frac(`−3 ${pm} ${R(65)}`,'−4')}`,0,'−b = −(−3) = 3.'],[`x = ${frac(`3 ${pm} ${R('−47')}`,'−4')}`,0,'b² − 4ac = 9 − 4(−2)(7) = 9 + 56.'],[`x = ${frac(`3 ${pm} ${R(65)}`,'4')}`,0,'2a = 2(−2) = −4.']]);
+mk('q2b',[[`x = ${frac(`−19 ${pm} ${R(277)}`,'−6')}`,1],[`x = ${frac(`19 ${pm} ${R(277)}`,'−6')}`,0,'−b = −19.'],[`x = ${frac(`−19 ${pm} ${R(445)}`,'−6')}`,0,'4ac = 4(−3)(−7) = 84, so b² − 4ac = 361 − 84.'],[`x = ${frac(`−19 ${pm} ${R(277)}`,'6')}`,0,'2a = 2(−3) = −6.']]);
+opts();
+$('lK').onclick=()=>{ const v=[num($('l1').value),num($('l2').value)].sort((a,b)=>b-a), ok=Math.abs(v[0]-8.32)<.006&&Math.abs(v[1]+1.32)<.006; [$('l1'),$('l2')].forEach(i=>{i.style.borderColor=ok?'#0B7A4B':'#B42318'});
+ $('lF').innerHTML=ok?`<span class="ok">x² − 7x − 11 = 0, so a = 1, b = −7, c = −11. x = ${frac(`7 ${pm} ${R(93)}`,'2')}, so x ≈ 8.32 and x ≈ −1.32.</span>`:'<span class="no">First subtract 3 from both sides so the equation equals 0. Then c = −11.</span>'; };
+/* graph */
+function plot(svg,fs,opt){ const s=$(svg); s.innerHTML=''; const W=560,H=360,{x0,x1,y0,y1}=opt, X=x=>40+(W-60)*(x-x0)/(x1-x0), Y=y=>H-30-(H-50)*(y-y0)/(y1-y0);
+ for(let x=Math.ceil(x0);x<=x1;x++) sv('line',{x1:X(x),y1:Y(y0),x2:X(x),y2:Y(y1),stroke:'#EEF2F6'},s);
+ for(let y=Math.ceil(y0/opt.dy)*opt.dy;y<=y1;y+=opt.dy) sv('line',{x1:X(x0),y1:Y(y),x2:X(x1),y2:Y(y),stroke:'#EEF2F6'},s);
+ sv('line',{x1:X(x0),y1:Y(0),x2:X(x1),y2:Y(0),stroke:'#13213C','stroke-width':2},s); sv('line',{x1:X(0),y1:Y(y0),x2:X(0),y2:Y(y1),stroke:'#13213C','stroke-width':2},s);
+ for(let x=Math.ceil(x0/opt.dx)*opt.dx;x<=x1;x+=opt.dx) if(x) tx(s,X(x),Y(0)+16,String(x).replace('-','−'),{'font-size':11,'font-weight':500});
+ for(let y=Math.ceil(y0/opt.dy)*opt.dy;y<=y1;y+=opt.dy) if(y) tx(s,X(0)-6,Y(y)+4,String(y).replace('-','−'),{'font-size':11,'font-weight':500,'text-anchor':'end'});
+ fs.forEach(([f,col,lab])=>{ let d=''; for(let x=x0;x<=x1;x+=(x1-x0)/300){ const y=f(x); if(y<y0-50||y>y1+50){continue} d+=(d?'L':'M')+X(x).toFixed(1)+' '+Y(Math.max(y0-5,Math.min(y1+5,y))).toFixed(1); } sv('path',{d,fill:'none',stroke:col,'stroke-width':3.2},s); if(lab) tx(s,lab[0],lab[1],lab[2],{fill:col,'font-size':14,'text-anchor':'start'}); });
+ s.setAttribute('clip-path',''); return {X,Y,s}; }
+let gMode='c';
+function lg(){ const c=gMode==='c'; const f=c?(x=>x*x-7*x-8):(x=>x*x-7*x-11), g=c?(x=>3):(x=>0);
+ const P=plot('lg',[[f,'#1A9C8F',[60,30,c?'y = x² − 7x − 8':'y = x² − 7x − 11']],[g,'#B7841D',[60,52,c?'y = 3':'y = 0']]],{x0:-4,x1:11,y0:-25,y1:15,dx:2,dy:5});
+ [(7+Math.sqrt(93))/2,(7-Math.sqrt(93))/2].forEach(x=>{ const y=c?3:0; sv('circle',{cx:P.X(x),cy:P.Y(y),r:6,fill:'#E8574F',stroke:'#fff','stroke-width':2},P.s); tx(P.s,P.X(x),P.Y(y)-12,`(${x.toFixed(2)}, ${y})`.replace('-','−'),{'font-size':13,fill:'#B42318'}); });
+ $('gC').setAttribute('aria-pressed',c); $('gD').setAttribute('aria-pressed',!c); }
+$('gC').onclick=()=>{gMode='c';lg()}; $('gD').onclick=()=>{gMode='d';lg()}; lg();
+$('q4K').onclick=()=>{ const ck=(i1,i2,r1,r2)=>{ const v=[num($(i1).value),num($(i2).value)].sort((a,b)=>b-a), ok=Math.abs(v[0]-r1)<.006&&Math.abs(v[1]-r2)<.006; [$(i1),$(i2)].forEach(i=>{i.style.borderColor=ok?'#0B7A4B':'#B42318'}); return ok; };
+ const a=ck('f1','f2',0.10,-5.10), b=ck('h1','h2',3.84,-0.17), ac=$('fC').value==='rational', bc=$('hC').value==='irrational';
+ $('fC').style.borderColor=$('fC').value?(ac?'#0B7A4B':'#B42318'):''; $('hC').style.borderColor=$('hC').value?(bc?'#0B7A4B':'#B42318'):'';
+ $('q4F').innerHTML=a&&b&&ac&&bc?'<span class="ok">a. b² − 4ac = 100 + 8.16 = 108.16, and √108.16 = 10.4, so x = −5.10 and x = 0.10; rational. b. b² − 4ac = 121 + 24 = 145, so x ≈ 3.84 and x ≈ −0.17; irrational.</span>':`<span class="no">${!a||!b?'Use the machine to check your substitution. ':''}${(!ac||!bc)?'Is the discriminant a perfect square? √108.16 = 10.4 exactly.':''}</span>`; };
+/* ---------- Activity 6.4 ---------- */
+const THREE=[['y = x²',1,0,0],['y = x² − 1',1,0,-1],['y = x² + 1',1,0,1]];
+$('three').innerHTML=THREE.map((t,i)=>`<div class="eqcard"><h4>${t[0]}</h4><svg id="tg${i}" viewBox="0 0 560 360" style="width:100%"></svg><div class="ctrls"><button class="btn alt" data-solve="${i}">Solve</button></div><div class="steps" id="ts${i}" style="font-size:16.5px"></div></div>`).join('');
+THREE.forEach((t,i)=>{ const P=plot('tg'+i,[[x=>t[1]*x*x+t[2]*x+t[3],'#1A9C8F']],{x0:-5,x1:5,y0:-4,y1:8,dx:1,dy:2}); });
+document.querySelectorAll('[data-solve]').forEach(b=>b.onclick=()=>{ const i=+b.dataset.solve,[e,a,bb,c]=THREE[i],D=bb*bb-4*a*c;
+ $('ts'+i).innerHTML=`x = ${frac(`−0 ${pm} ${R(`0² − 4(1)(${sgn(c)})`)}`,'2(1)')}<br>x = ${frac(`0 ${pm} ${R(sgn(D))}`,'2')}<br>`+(D>0?'x = −1 and x = 1 · <b>2 real zeros</b>':D===0?'x = 0 · <b>1 unique real zero</b>':'<b>no real zeros</b>'); });
+function dx(){ const a=+$('sa').value,b=+$('sb').value,c=+$('sc').value; $('saO').textContent=sgn(a); $('sbO').textContent=sgn(b); $('scO').textContent=sgn(c);
+ if(a===0){ $('dxInfo').innerHTML='<b>a cannot be 0.</b> With a = 0 the function is not quadratic.'; plot('dx',[[x=>b*x+c,'#8A97AA']],{x0:-8,x1:8,y0:-10,y1:10,dx:2,dy:2}); return; }
+ const D=b*b-4*a*c, cls=D>0?'p':D===0?'z':'n';
+ const P=plot('dx',[[x=>a*x*x+b*x+c,'#1A9C8F']],{x0:-8,x1:8,y0:-10,y1:10,dx:2,dy:2});
+ if(D>=0) [(-b+Math.sqrt(D))/(2*a),(-b-Math.sqrt(D))/(2*a)].forEach(x=>sv('circle',{cx:P.X(x),cy:P.Y(0),r:6,fill:'#E8574F',stroke:'#fff','stroke-width':2},P.s));
+ const ax=a===1?'':a===-1?'−':sgn(a); $('dxInfo').innerHTML=`y = ${ax}x² ${b<0?'−':'+'} ${Math.abs(b)}x ${c<0?'−':'+'} ${Math.abs(c)}<br>b² − 4ac = ${neg(b)}² − 4(${sgn(a)})(${sgn(c)})<br><span class="disc ${cls}" style="font-size:19px">= ${sgn(D)}</span><br>${D>0?'Positive: the parabola crosses the x-axis at <b>two</b> points.':D===0?'Zero: the parabola touches the x-axis at <b>one</b> point.':'Negative: the parabola does <b>not</b> cross the x-axis.'}`; }
+['sa','sb','sc'].forEach(id=>$(id).oninput=dx); dx();
+$('iK').onclick=()=>{ const want=['<','=','>']; let ok=true; want.forEach((w,i)=>{ const g=$('i'+i).value===w; $('i'+i).style.borderColor=$('i'+i).value?(g?'#0B7A4B':'#B42318'):''; ok=ok&&g; });
+ $('iF').innerHTML=ok?'<span class="ok">No real zeros: b² − 4ac &lt; 0. One unique real zero: b² − 4ac = 0. Two real zeros: b² − 4ac &gt; 0.</span>':'<span class="no">Use the explorer: what is the sign of the discriminant when the graph misses, touches, or crosses the x-axis?</span>'; };
+const Q4=[['a. y = 2x² + 12x − 2',160,2,[0.162,-6.162],'(0.162, 0), (−6.162, 0)'],['b. 0 = 2x² + 12x + 20',-16,0,[],'no real roots'],['c. y = x² + 12x + 36',0,1,[-6],'(−6, 0)'],['d. y = 3x² + 7x − 20',289,2,[5/3,-4],`(−4, 0), (${frac(5,3)}, 0)`],['e. y = 4x² − 9',144,2,[1.5,-1.5],`(${frac('−3',2)}, 0), (${frac(3,2)}, 0)`],['f. 0 = 9x² + 12x + 4',0,1,[-2/3],`(${frac('−2',3)}, 0)`]];
+$('q4t').innerHTML='<tr><th>Equation</th><th>b² − 4ac</th><th>Number of real roots</th><th>Roots/zeros</th></tr>'+Q4.map((q,i)=>`<tr><td style="text-align:left">${q[0]}</td><td><input class="sm" id="d${i}" style="width:80px"></td><td><select class="sel" id="n${i}"><option value="">?</option><option>0</option><option>1</option><option>2</option></select></td><td><input class="sm" id="r${i}a" style="width:90px"> <input class="sm" id="r${i}b" style="width:90px"></td></tr>`).join('');
+$('q4b').onclick=()=>{ let all=true; const notes=[]; Q4.forEach((q,i)=>{ const d=checkIn($('d'+i),q[1]); const n=$('n'+i).value===String(q[2]); $('n'+i).style.borderColor=$('n'+i).value?(n?'#0B7A4B':'#B42318'):'';
+  const ins=[$('r'+i+'a'),$('r'+i+'b')], vals=ins.map(x=>num(x.value)).filter(v=>!isNaN(v)); let r;
+  if(q[2]===0) r=vals.length===0; else { const want=[...q[3]].sort((a,b)=>b-a), got=[...vals].sort((a,b)=>b-a); r=got.length===want.length&&want.every((w,j)=>Math.abs(w-got[j])<0.006); }
+  ins.forEach(x=>{ if(x.value!==''||q[2]>0){ x.style.borderColor=r?'#0B7A4B':'#B42318'; x.style.background=r?'#F1FAF4':'#FFF6F5'; } });
+  if(!(d&&n&&r)) all=false; else notes.push(q[0].slice(0,2)+' '+q[4]); });
+ $('q4bF').innerHTML=all?`<span class="ok">All correct. ${Q4.map(q=>q[0].slice(0,2)+' '+q[4]).join(' · ')}</span>`:'<span class="no">Compute b² − 4ac first. Its sign tells you how many roots to find. Leave both root boxes empty when there are no real roots; use one box for a single root. Round decimals to the nearest thousandth.</span>'; };
+</script></body></html>

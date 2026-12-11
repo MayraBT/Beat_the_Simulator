@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Terms of Financial Endearment · Interactive</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,800&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#1A9C8F;--teal-d:#0E7A70;--tl:#E3F3F1;--ink:#1B2433;--mute:#5B6778;--line:#D5DEE8;--navy:#13213C;--gold:#F2B233;--coral:#E8574F;--bg:#F5F8FA}
+*{box-sizing:border-box}body{margin:0;font-family:'DM Sans',Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#fff;border-bottom:4px solid var(--teal);padding:12px 22px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.lnum{background:var(--teal);color:#fff;font-family:'Archivo Black';font-size:30px;width:54px;height:54px;border-radius:10px;display:grid;place-items:center}
+header h1{margin:0;font-size:22px;color:var(--navy)}header p{margin:0;color:var(--mute);font-size:15.5px}
+.src{margin-left:auto;font-size:14px;color:var(--mute);text-align:right}
+nav{display:flex;gap:6px;padding:12px 22px 0;flex-wrap:wrap}
+nav button{all:unset;cursor:pointer;padding:12px 18px;border-radius:10px 10px 0 0;background:#E6ECF2;font-weight:800;color:var(--mute);font-size:16.5px}
+nav button[aria-selected=true]{background:#fff;color:var(--teal-d);box-shadow:0 -3px 0 var(--teal) inset}
+nav button:focus-visible{outline:2px solid var(--teal)}
+main{padding:0 22px 26px}
+.panel{background:#fff;border:1.5px solid var(--line);border-radius:0 14px 14px 14px;padding:16px 18px}
+.acthead{display:flex;align-items:stretch;margin-bottom:12px}
+.acthead .n{background:var(--navy);color:#fff;padding:6px 10px;font-size:12px;font-weight:800;letter-spacing:.1em;text-align:center;line-height:1.1}
+.acthead .n b{display:block;font-family:'Archivo Black';font-size:24px;letter-spacing:0;font-weight:400}
+.acthead .t{background:var(--teal);color:#fff;font-weight:800;font-size:19px;padding:8px 16px;display:flex;align-items:center;border-radius:0 10px 10px 0;letter-spacing:.02em}
+.grid{display:grid;grid-template-columns:1fr 330px;gap:16px}@media(max-width:980px){.grid{grid-template-columns:1fr}}
+.rules{background:var(--tl);border-radius:12px;padding:10px 14px;font-size:17px;line-height:1.45}
+.rules ol{margin:4px 0 0 18px;padding:0}.rules li{margin:3px 0}
+.stage{position:relative;background:linear-gradient(#FBFDFE,#F2F6F9);border:1.5px solid var(--line);border-radius:14px;overflow:hidden;margin-top:12px}
+.stage svg{display:block;width:100%;height:auto}
+.prob{font-family:'Archivo Black';font-size:30px;color:var(--navy)}
+.ctrls{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+.btn{all:unset;cursor:pointer;background:var(--teal);color:#fff;font-weight:800;padding:12px 18px;border-radius:10px;font-size:17px;box-shadow:0 3px 0 var(--teal-d)}
+.btn.alt{background:#fff;color:var(--ink);border:2px solid var(--line);box-shadow:none;padding:8px 12px}
+.btn.gold{background:var(--gold);color:var(--navy);box-shadow:0 3px 0 #C58B00}
+.btn:disabled,.btn[disabled]{opacity:.4;cursor:not-allowed}
+.btn:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+.msg{min-height:26px;margin-top:10px;font-weight:700;font-size:15px}.ok{color:#0B7A4B}.no{color:#B42318}.hint{color:var(--mute)}
+table.q{width:100%;border-collapse:collapse;font-size:16.5px;margin-top:6px}
+table.q th{background:var(--tl);color:var(--teal-d);font-size:14px;padding:7px 6px;border:1.5px solid #BFE0DC}
+table.q td{border:1.5px solid var(--line);padding:7px 6px;text-align:center;height:38px}
+table.q td:first-child{font-weight:800;font-size:16px;cursor:pointer}
+table.q tr.cur td{background:#FFF8E5}
+table.q tr:hover td:first-child{color:var(--teal-d)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{all:unset;cursor:pointer;border:2px solid var(--line);border-radius:10px;padding:8px 13px;font-weight:800;font-size:17px;background:#fff}
+.chip.cur{border-color:var(--teal);background:var(--tl)}.chip.done{border-color:#9ED7B4;background:#F1FAF4}
+.chip:focus-visible{outline:2px solid var(--teal)}
+.side h3{margin:12px 0 4px;font-size:15.5px;letter-spacing:.08em;color:var(--mute)}
+.mode{display:inline-flex;border:2px solid var(--line);border-radius:10px;overflow:hidden}
+.mode button{all:unset;cursor:pointer;padding:6px 10px;font-weight:800;font-size:15.5px;color:var(--mute)}
+.mode button[aria-pressed=true]{background:var(--navy);color:#fff}
+.wex{border:2px solid var(--teal);border-radius:4px;padding:0;margin-top:4px}
+.wex .lab{display:inline-block;background:var(--teal);color:#fff;font-weight:800;font-size:14px;letter-spacing:.06em;padding:3px 10px}
+.wex .body{padding:10px 14px}
+.cap{font-size:15px;line-height:1.45;min-height:44px}
+input.ans{width:80px;font-size:20px;padding:6px 8px;border:2px solid var(--line);border-radius:8px;font-family:inherit;font-weight:700}
+.foot{margin-top:14px;font-size:14px;color:var(--mute)}
+#walker{transition:transform .5s linear}
+.leg{transform-origin:50% 4px}
+.walking .legA{animation:swingA .5s linear infinite}.walking .legB{animation:swingB .5s linear infinite}
+.walking .armA{animation:swingB .5s linear infinite}.walking .armB{animation:swingA .5s linear infinite}
+@keyframes swingA{0%,100%{transform:rotate(16deg)}50%{transform:rotate(-16deg)}}
+@keyframes swingB{0%,100%{transform:rotate(-16deg)}50%{transform:rotate(16deg)}}
+@media (prefers-reduced-motion:reduce){#walker{transition:none}.walking .legA,.walking .legB,.walking .armA,.walking .armB{animation:none}}
+
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-size:.78em;line-height:1;margin:0 2px}
+.fr span:first-child{border-bottom:2px solid currentColor;padding:0 3px 1px}.fr span:last-child{padding-top:1px}
+.q{border-top:1px solid #EEF2F6;padding:8px 0;font-size:17px;line-height:1.45}.q b.n{color:var(--teal-d);margin-right:4px}
+.q .row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:6px}
+.opt{border:2px solid var(--line);background:#fff;border-radius:9px;padding:8px 14px;font:700 16.5px 'DM Sans';cursor:pointer;color:var(--ink)}
+.opt.right{border-color:#9ED7B4;background:#F1FAF4;color:#0B7A4B}.opt.wrong{border-color:#F3B4AE;background:#FFF6F5}
+.fb{font-size:16px;font-weight:700;margin-top:4px}
+.tbl{width:100%;border-collapse:collapse;font-size:16.5px;margin-top:6px}.tbl td,.tbl th{border:1px solid #E3E8EF;padding:5px 7px;text-align:center}.tbl th{background:var(--tl);color:var(--teal-d)}
+input.sm{width:70px;font-size:15px;padding:4px 6px}
+select.sel{font:700 16.5px 'DM Sans';padding:5px 6px;border:2px solid var(--line);border-radius:8px;background:#fff}
+.sec{font-weight:800;color:var(--navy);margin:16px 0 2px;font-size:17px}
+.cardgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:8px}
+.card{border:2px dashed #B9C4D0;border-radius:10px;background:#fff;padding:6px;cursor:pointer;text-align:center;min-height:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800}
+.card.sel{border:2.5px solid var(--teal);background:var(--tl)}.card.done{border:2px solid #9ED7B4;background:#F4FBF7;cursor:default}.card.bad{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+
+.split2{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:900px){.split2{grid-template-columns:1fr}}
+.opt2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}@media(max-width:700px){.opt2{grid-template-columns:1fr}}
+.optcard{border:2px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff}.optcard h4{margin:0 0 4px;color:var(--navy);font-size:17px}
+.optcard .big{font-family:'Archivo Black';font-size:26px;color:var(--teal-d)}.optcard.lead{border-color:var(--teal);box-shadow:0 0 0 3px var(--tl)}
+.daytbl{width:100%;border-collapse:collapse;font-size:15.5px}.daytbl td,.daytbl th{border:1px solid #E3E8EF;padding:3px 6px;text-align:right;font-variant-numeric:tabular-nums}
+.daytbl th{background:var(--tl);color:var(--teal-d);text-align:center}.daytbl tr.wk td{background:#FFF8E5;font-weight:800}.daytbl tr.now td{outline:2px solid var(--gold)}
+.tblwrap{max-height:330px;overflow:auto;border:1.5px solid var(--line);border-radius:10px;margin-top:8px}
+.fn{display:inline-block;border:2px solid var(--line);border-radius:10px;padding:8px 12px;margin:4px;background:#fff;font:700 17px 'DM Sans';cursor:pointer}
+.fn.s{border-color:#1A9C8F;background:#E3F3F1}.fn.c{border-color:#B7841D;background:#FFF5DC}.fn.bad{border-color:#F3B4AE;background:#FFF6F5}
+.tag{display:inline-block;font-size:12px;font-weight:800;border-radius:5px;padding:1px 6px;margin-left:6px}.tag.s{background:#1A9C8F;color:#fff}.tag.c{background:#B7841D;color:#fff}
+.rep{border:1.5px solid var(--line);border-radius:12px;padding:10px;background:#fff}.rep .row{margin-top:8px}
+table.tt td{padding:6px 8px}
+</style></head><body>
+<header><div class="lnum">1</div><div><h1>Terms of Financial Endearment · Simple and Compound Interest</h1><p>Interactive whole-group lesson · Getting Started, Activity 1.1 and Talk the Talk</p></div>
+<div class="src">Adapted from Carnegie Learning, Grade 7 Accelerated<br>Module 5 · Topic 4 · Lesson 1 (Grade 8: M5 · T3 · L1)<br><a href="../" style="color:var(--teal-d);font-weight:800">← Week of March 8</a></div></header>
+<nav role="tablist"><button role="tab" aria-selected="true" data-p="gs">Getting Started · A Penny Saved</button><button role="tab" aria-selected="false" data-p="a1">Activity 1.1 · Terms of an Investment</button><button role="tab" aria-selected="false" data-p="tt">Talk the Talk · Could I B of Interest to You?</button></nav>
+<main>
+<section class="panel" id="gs">
+ <div class="acthead"><div class="n">GETTING<b>GS</b></div><div class="t">A Penny Saved</div></div>
+ <div class="rules">Suppose you are given two different earnings options for 4 weeks, or 28 days.<ol><li><b>Option 1:</b> You earn $100,000 per week, paid at the end of each week, or 7 days.</li><li><b>Option 2:</b> A penny is placed in a jar on the first day. Each day the jar contains twice as many pennies as the day before. You get all the pennies in the jar at the end of 4 weeks, or 28 days.</li></ol></div>
+ <div class="q"><b class="n">Predict.</b> Before you calculate: which option will earn you more money?<div class="row" data-q="p" data-yes="Let’s test it. Watch both options day by day."><button class="opt" data-ok="1">Option 1</button><button class="opt" data-ok="1">Option 2</button><button class="opt" data-ok="1">They earn about the same</button></div><div class="fb"></div></div>
+ <div class="opt2">
+  <div class="optcard" id="o1"><h4>Option 1 · $100,000 per week</h4><div class="big" id="o1v">$0</div><div class="cap" id="o1c">Paid at the end of each week</div></div>
+  <div class="optcard" id="o2"><h4>Option 2 · Penny jar</h4><div class="big" id="o2v">$0.00</div><div class="cap" id="o2c">Day 0</div></div>
+ </div>
+ <div class="stage"><svg id="jar" viewBox="0 0 900 230"></svg></div>
+ <div class="ctrls"><button class="btn" id="d1">Next day</button><button class="btn alt" id="d7">Next week</button><button class="btn alt" id="dPlay">Play all 28 days</button><button class="btn alt" id="d0">Start over</button></div>
+ <div class="msg" id="gsMsg"></div>
+ <div class="split2">
+  <div class="tblwrap"><table class="daytbl"><thead><tr><th>Day</th><th>Pennies in the jar</th><th>Value of the jar</th><th>Option 1 paid so far</th></tr></thead><tbody id="days"></tbody></table></div>
+  <div>
+   <div class="q"><b class="n">Check.</b> How much money is in the jar on Day 8?<div class="row">$ <input class="sm" id="g8" style="width:110px"><button class="btn alt" id="g8c">Check</button></div><div class="fb" id="g8f"></div></div>
+   <div class="q"><b class="n">1.</b> Which option will earn you more money?<div class="row" data-q="g1" data-yes="Yes. Option 1 is far ahead after 3 weeks ($300,000 compared to a little over $10,000), but the jar doubles so fast that by Day 28 it holds over $1.3 million, compared to $400,000. For 3 weeks or less, Option 1 earns more."><button class="opt" data-why="Look at the end of Week 4: $400,000 compared to the jar.">Option 1, every time</button><button class="opt" data-ok="1">Option 2, for a month or more</button><button class="opt" data-why="Compare the totals at the end of Week 3 and at the end of Week 4.">They end up the same</button></div><div class="fb"></div></div>
+   <div class="q"><b class="n">Think.</b> On what day would you switch from Option 1 being the better choice to Option 2?<div class="row" data-q="g3" data-yes="Yes. The jar first passes the amount Option 1 has paid on Day 26: $335,544.32 compared to $300,000 paid by the end of Week 3."><button class="opt" data-why="On Day 21 the jar holds $10,485.76.">Day 21</button><button class="opt" data-why="On Day 25 the jar holds $167,772.16, still less than $300,000.">Day 25</button><button class="opt" data-ok="1">Day 26</button><button class="opt" data-why="On Day 28 Option 2 is far ahead, but it passed Option 1 earlier.">Day 28</button></div><div class="fb"></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="panel" id="a1" hidden>
+ <div class="acthead"><div class="n">ACTIVITY<b>1.1</b></div><div class="t">Terms of an Investment</div></div>
+ <div class="rules">The <b>terms of an investment</b> include the type of loan, amount of money invested, and the length of the investment. <b>Simple interest</b> is a percentage paid only on the original principal, while <b>compound interest</b> is a percentage paid on the principal and interest after each time period.</div>
+ <div class="sec">1. In order to save for retirement, Beth plans to invest $5000. The tables show the total values of a $5000 investment in a simple interest account and in a compound interest account at the same rate.</div>
+ <div class="grid">
+  <div>
+   <div class="stage"><svg id="beth" viewBox="0 0 640 330"></svg></div>
+   <div class="ctrls"><label style="font-weight:800">Years: <input type="range" id="yrs" min="0" max="30" value="10" style="vertical-align:middle;width:220px"> <span id="yrsOut">10</span></label><button class="btn alt" id="showS" aria-pressed="true">Simple</button><button class="btn alt" id="showC" aria-pressed="true">Compound</button></div>
+   <div class="cap" id="bethCap"></div>
+  </div>
+  <div class="side"><h3>THE TABLES</h3>
+   <table class="tbl"><tr><th>Time (years)</th><th>Simple ($)</th><th>Compound ($)</th></tr><tr><td>0</td><td>5000</td><td>5000</td></tr><tr><td>1</td><td>5150</td><td>5150</td></tr><tr><td>2</td><td>5300</td><td>5304.50</td></tr><tr><td>3</td><td>5450</td><td>5463.64</td></tr><tr><td>5</td><td>5750</td><td>5796.37</td></tr><tr><td>10</td><td>6500</td><td>6719.58</td></tr></table>
+  </div>
+ </div>
+ <div class="q"><b class="n">a.</b> Describe the rate of increase for each investment option.<div class="row" data-q="1a" data-yes="Yes. Simple interest grows by $150, or 3% of the original principal, each year. Each compound value is about 3% more than the previous value."><button class="opt" data-ok="1">Simple grows by the same amount each year; compound grows by more each year</button><button class="opt" data-why="Compare Year 1 to Year 2 in each table: 5150 → 5300 and 5150 → 5304.50.">Both grow by $150 each year</button><button class="opt" data-why="Look at the differences in the compound table: 150, 154.50, 159.14…">Compound grows by the same amount each year</button></div><div class="fb"></div></div>
+ <div class="q"><b class="n">b.</b> Describe the shape of each graph if the total value is plotted as a function of time.<div class="row" data-q="1b" data-yes="Yes. A constant rate of change makes a straight line. The compound account increases at a greater rate each year, so it curves upward."><button class="opt" data-ok="1">Simple: a straight line. Compound: curves upward</button><button class="opt" data-why="Is the simple interest account changing by the same amount each year?">Both are curves</button><button class="opt" data-why="Is the compound account changing by the same amount each year?">Both are straight lines</button></div><div class="fb"></div></div>
+ <div class="q"><b class="n">c.</b> Will the simple interest account ever be a better investment option?<div class="row" data-q="1c" data-yes="Right. Simple interest keeps increasing at the same rate, while compound interest increases at a greater rate every year. Slide to 30 years to see the gap grow."><button class="opt" data-ok="1">No</button><button class="opt" data-why="Drag the slider to 30 years. Does the simple line ever catch up?">Yes, after many years</button></div><div class="fb"></div></div>
+ <div class="q"><b class="n">d.</b> Choose the function that represents each investment option. Tap a function, then tap <b>Simple</b> or <b>Compound</b>.
+  <div id="fns" style="margin-top:6px"></div>
+  <div class="ctrls" style="margin-top:4px"><button class="btn alt" id="asS">Simple interest</button><button class="btn alt" id="asC">Compound interest</button><button class="btn" id="fnChk">Check</button></div><div class="fb" id="fnF"></div></div>
+ <div class="q"><b class="n">e.</b> Complete each table to represent the total value of each investment after 20 and 30 years.
+  <table class="tbl" style="max-width:560px"><tr><th>Time (years)</th><th>Simple ($)</th><th>Compound ($)</th></tr><tr><td>20</td><td><input class="sm" id="e1"></td><td><input class="sm" id="e3"></td></tr><tr><td>30</td><td><input class="sm" id="e2"></td><td><input class="sm" id="e4"></td></tr></table>
+  <div class="ctrls"><button class="btn" id="eChk">Check</button></div><div class="fb" id="eF"></div></div>
+ <div class="wex"><span class="lab">REMEMBER</span><div class="body">Simple interest accounts pay the same amount over each time period, while compound interest accounts calculate the interest earned according to the balance after each year. The formula for compound interest is <b>B = P<sub>0</sub>(1 + r)<sup>t</sup></b>, where B is the account balance, P<sub>0</sub> is the original amount invested, r is the interest rate, and t is the time invested in years.</div></div>
+ <div class="q"><b class="n">2.</b> Identify the principal and rate of the compound interest equation you selected in part (d).<div class="row">P<sub>0</sub> = <input class="sm" id="p0" style="width:90px"> r = <input class="sm" id="rr" style="width:90px"><button class="btn alt" id="q2c">Check</button></div><div class="fb" id="q2f"></div></div>
+ <div class="sec">3. Determine whether each representation is an investment made in a simple or compound interest account.</div>
+ <div class="split2" id="reps">
+  <div class="rep"><b>a.</b> y = 1000 + 20x<div class="row" data-q="3a" data-yes="This function is linear, so it represents simple interest."><button class="opt" data-ok="1">Simple</button><button class="opt" data-why="Is 1000 + 20x linear?">Compound</button></div><div class="fb"></div></div>
+  <div class="rep"><b>b.</b><table class="tbl" style="font-size:15px"><tr><th>Time (years)</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr><tr><th>Total ($)</th><td>500</td><td>510</td><td>520.20</td><td>530.60</td><td>541.22</td><td>552.04</td></tr></table><div class="row" data-q="3b" data-yes="The totals are not growing by a constant amount each year (10, 10.20, 10.40…), so it is compound interest."><button class="opt" data-why="Find the differences: 510 − 500, then 520.20 − 510.">Simple</button><button class="opt" data-ok="1">Compound</button></div><div class="fb"></div></div>
+  <div class="rep"><b>c.</b> “My investment account earns $50.00 each year.”<div class="row" data-q="3c" data-yes="The same amount every year describes simple interest."><button class="opt" data-ok="1">Simple</button><button class="opt" data-why="Does the amount earned change from year to year?">Compound</button></div><div class="fb"></div></div>
+  <div class="rep"><b>d.</b><svg viewBox="0 0 220 120" style="width:220px;display:block"><line x1="20" y1="105" x2="210" y2="105" stroke="#13213C" stroke-width="2"/><line x1="20" y1="105" x2="20" y2="8" stroke="#13213C" stroke-width="2"/><path d="M20 92 Q130 88 200 14" fill="none" stroke="#B7841D" stroke-width="3.5"/><text x="212" y="118" font-size="13">x</text><text x="8" y="14" font-size="13">y</text><text x="12" y="118" font-size="12">0</text></svg><div class="row" data-q="3d" data-yes="The graph is not increasing at a constant rate; it is not linear. This graph represents compound interest."><button class="opt" data-why="Is the graph a straight line?">Simple</button><button class="opt" data-ok="1">Compound</button></div><div class="fb"></div></div>
+ </div>
+ <div class="sec">4. Monique calculates the total value of $400 invested at 3% for 4 years with simple interest.</div>
+ <div class="wex"><span class="lab">MONIQUE</span><div class="body" style="font-size:18px">I = Prt<br>I = (400)(0.03)(4)<br>I = 48<br>The total value is $400 + $48 = $448.</div></div>
+ <div class="q">Why does Monique add $400 at the end?<div class="row" data-q="4" data-yes="Yes. I = Prt gives only the interest earned. The total value is the principal plus the interest."><button class="opt" data-ok="1">She is adding the interest earned to the principal</button><button class="opt" data-why="Is $400 the interest or the amount she started with?">The interest is $400</button><button class="opt" data-why="I = Prt already used all 4 years.">To include the 4th year</button></div><div class="fb"></div></div>
+ <div class="q"><b class="n">5.</b> José is saving for his son’s college education. Calculate the interest earned from $9000 invested for 18 years in an account that earns 3% simple interest.<div class="row">I = $ <input class="sm" id="q5" style="width:110px"><button class="btn alt" id="q5c">Check</button></div><div class="fb" id="q5f"></div></div>
+ <div class="q"><b class="n">6.</b> Complete the table to determine the total value of $400 invested at 3% for 4 years in a compound interest account. Each year’s balance becomes the next year’s principal.
+  <table class="tbl"><tr><th>Time</th><th>Principal Invested ($)</th><th>Interest Earned ($)</th><th>Balance ($)</th></tr>
+  <tr><td>1 year</td><td>400.00</td><td>I = (400.00)(0.03)(1) = 12.00</td><td>400.00 + 12.00 = 412.00</td></tr>
+  <tr><td>2 years</td><td>412.00</td><td>I = (412.00)(0.03)(1) = 12.36</td><td>412.00 + 12.36 = 424.36</td></tr>
+  <tr><td>3 years</td><td><input class="sm" id="t3p"></td><td><input class="sm" id="t3i"></td><td><input class="sm" id="t3b"></td></tr>
+  <tr><td>4 years</td><td><input class="sm" id="t4p"></td><td><input class="sm" id="t4i"></td><td><input class="sm" id="t4b"></td></tr></table>
+  <div class="ctrls"><button class="btn" id="q6c">Check</button><button class="btn alt" id="q6s">Show the next row</button></div><div class="fb" id="q6f"></div></div>
+ <div class="q"><b class="n">7.</b> You wish to invest $50,000 to save for retirement. How much more money is made from $50,000 invested in a 3% compound interest account over 30 years, compared to investing the money in a simple interest account?
+  <div class="row">Simple interest earned: $ <input class="sm" id="q7a" style="width:120px"></div>
+  <div class="row">Compound interest earned: $ <input class="sm" id="q7b" style="width:120px"></div>
+  <div class="row">Difference: $ <input class="sm" id="q7c" style="width:120px"><button class="btn alt" id="q7k">Check</button></div><div class="fb" id="q7f"></div></div>
+</section>
+
+<section class="panel" id="tt" hidden>
+ <div class="acthead"><div class="n">TALK THE<b>TT</b></div><div class="t">Could I B of Interest to You?</div></div>
+ <div class="rules">Calculate the total investment value using simple or compound interest for each given principal, rate, and time. Choose the letter of the correct response. All responses may not be used, and you may use a response more than once.</div>
+ <div class="grid">
+  <table class="tbl tt" id="ttT"></table>
+  <div class="side"><h3>RESPONSES</h3><div style="font-size:18px;line-height:1.8">a. $11,576.25<br>b. $11,586.10<br>c. $11,592.74<br>d. $11,500.00<br>e. $11,536.00<br>f. $11,555.00</div>
+   <div class="ctrls"><button class="btn" id="ttC">Check</button></div><div class="fb" id="ttF"></div></div>
+ </div>
+</section>
+</main>
+<script>const $=id=>document.getElementById(id);
+const sv=(n,a,p)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',n);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+const tx=(p,x,y,t,o)=>{const e=sv('text',Object.assign({x,y,'text-anchor':'middle','font-size':15,'font-weight':700,fill:'#13213C'},o||{}),p);e.textContent=t;return e};
+const anim=(ms,f,done)=>{const t0=performance.now();const st=t=>{const k=Math.min(1,(t-t0)/ms),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;f(e);k<1?requestAnimationFrame(st):done&&done()};requestAnimationFrame(st)};
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const say=(id,t,c)=>{$(id).innerHTML=t?`<span class="${c||'hint'}">${t}</span>`:''};
+const frac=(n,d)=>`<span class="fr"><span>${n}</span><span>${d}</span></span>`;
+const near=(a,b)=>Math.abs(a-b)<1e-6;
+function num(v){v=String(v).trim().replace(/[$,\s]/g,'').replace('−','-');if(/^-?\d+\/\d+$/.test(v)){const[a,b]=v.split('/').map(Number);return b?a/b:NaN}return v===''?NaN:Number(v)}
+function tabs(){const bs=[...document.querySelectorAll('nav button')];bs.forEach(b=>b.onclick=()=>{bs.forEach(x=>x.setAttribute('aria-selected',x===b));bs.forEach(x=>$(x.dataset.p).hidden=x!==b);window.scrollTo(0,0)})}
+function opts(){document.querySelectorAll('[data-q]').forEach(r=>r.querySelectorAll('.opt').forEach(o=>o.onclick=()=>{r.querySelectorAll('.opt').forEach(x=>x.classList.remove('right','wrong'));o.classList.add(o.dataset.ok?'right':'wrong');const fb=r.parentElement.querySelector('.fb');if(fb)fb.innerHTML=o.dataset.ok?`<span class="ok">${r.dataset.yes||'Yes.'}</span>`:`<span class="no">${o.dataset.why||r.dataset.no||'Not quite. Look again.'}</span>`}))}
+function checkIn(inp,want,tol){const v=num(inp.value),ok=!isNaN(v)&&Math.abs(v-want)<=(tol??1e-6);inp.style.borderColor=ok?'#0B7A4B':'#B42318';inp.style.background=ok?'#F1FAF4':'#FFF6F5';return ok}
+
+addEventListener('load',()=>{const m=location.hash.match(/tab=(\d+)/);if(m){const b=document.querySelectorAll('nav button')[+m[1]];if(b)b.click()}});
+
+const money=v=>v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+tabs(); opts();
+/* ---------- Getting Started ---------- */
+let D=0, playing=false;
+const jarVal=d=>d<1?0:Math.pow(2,d-1)/100, paid=d=>Math.floor(d/7)*100000;
+function drawJar(){ const s=$('jar'); s.innerHTML='';
+ sv('rect',{x:0,y:0,width:900,height:230,fill:'none'},s);
+ // timeline of 28 days
+ for(let d=1;d<=28;d++){ const x=40+(d-1)*30; const on=d<=D;
+  sv('rect',{x:x,y:160,width:26,height:26,rx:5,fill:on?(d%7===0?'#F2B233':'#1A9C8F'):'#E6ECF2'},s); tx(s,x+13,178,String(d),{'font-size':12,fill:on?'#fff':'#8A97AA'}); }
+ [7,14,21,28].forEach((d,i)=>tx(s,40+(d-1)*30+13,206,'Week '+(i+1),{'font-size':12,fill:'#5B6778'}));
+ // jar
+ const jx=60,jy=10,jh=110,jw=120; sv('rect',{x:jx,y:jy,width:jw,height:jh,rx:16,fill:'#F7FBFF',stroke:'#8FB3C9','stroke-width':3},s);
+ const v=jarVal(D), lv=D?Math.log10(v*100+1)/Math.log10(Math.pow(2,27)+1):0, h=Math.max(0,lv*(jh-10));
+ sv('rect',{x:jx+6,y:jy+jh-5-h,width:jw-12,height:h,rx:10,fill:'#C98A3B'},s);
+ tx(s,jx+jw/2,jy+jh+18,'The jar',{'font-size':11,fill:'#5B6778','font-weight':500});
+ // bars comparing
+ const mx=Math.max(1342177.28,400000), bx=250, bw=400;
+ const b1=bw*paid(D)/mx, b2=bw*v/mx;
+ tx(s,bx,40,'Option 1 paid',{'text-anchor':'start','font-size':14}); sv('rect',{x:bx+110,y:26,width:Math.max(2,b1),height:22,rx:5,fill:'#2E4A7D'},s); tx(s,bx+118+b1,42,'$'+paid(D).toLocaleString(),{'text-anchor':'start','font-size':14});
+ tx(s,bx,90,'Option 2 jar',{'text-anchor':'start','font-size':14}); sv('rect',{x:bx+110,y:76,width:Math.max(2,b2),height:22,rx:5,fill:'#C98A3B'},s); tx(s,bx+118+b2,92,'$'+money(v),{'text-anchor':'start','font-size':14});
+ $('o1v').textContent='$'+paid(D).toLocaleString(); $('o2v').textContent='$'+money(v); $('o2c').textContent='Day '+D+' · '+(D?Math.pow(2,D-1).toLocaleString():0)+' pennies';
+ $('o1c').textContent=D<7?'Paid at the end of each week':'After '+Math.floor(D/7)+' week'+(D>=14?'s':'');
+ $('o1').classList.toggle('lead',paid(D)>v); $('o2').classList.toggle('lead',v>paid(D)&&D>0);
+ $('days').innerHTML=Array.from({length:D},(_,i)=>i+1).map(d=>`<tr class="${d%7===0?'wk':''} ${d===D?'now':''}"><td>${d}</td><td>${Math.pow(2,d-1).toLocaleString()}</td><td>$${money(jarVal(d))}</td><td>$${paid(d).toLocaleString()}</td></tr>`).join('');
+ const t=$('days').querySelector('tr.now'); if(t) t.scrollIntoView({block:'nearest'});
+ if(D===8) say('gsMsg','Day 8: 128 pennies. Careful: 128 pennies is $1.28, not $128.','hint');
+ else if(D===21) say('gsMsg','End of Week 3: Option 1 has paid $300,000. The jar holds a little over $10,000.','hint');
+ else if(D===26) say('gsMsg','Day 26: the jar ($335,544.32) passes what Option 1 has paid so far ($300,000).','hint');
+ else if(D===28) say('gsMsg','Day 28: the jar holds $1,342,177.28, compared to $400,000 for Option 1.','ok');
+ else say('gsMsg','');
+}
+const step=n=>{D=Math.min(28,D+n);drawJar()};
+$('d1').onclick=()=>step(1); $('d7').onclick=()=>step(7); $('d0').onclick=()=>{D=0;drawJar()};
+$('dPlay').onclick=async()=>{ if(playing)return; playing=true; if(D>=28)D=0; while(D<28){ step(1); await sleep(260); } playing=false; };
+$('g8c').onclick=()=>{ $('g8f').innerHTML=checkIn($('g8'),1.28,.001)?'<span class="ok">Yes. Doubling from 1 penny on Day 1 gives 128 pennies on Day 8, or $1.28.</span>':'<span class="no">Count the pennies first (1, 2, 4, …). Then convert pennies to dollars.</span>'; };
+drawJar();
+/* ---------- Activity 1.1 ---------- */
+let showS=true, showC=true;
+function beth(){ const Y=+$('yrs').value; $('yrsOut').textContent=Y; const s=$('beth'); s.innerHTML='';
+ const L=70,R=620,T=20,B=290, X=t=>L+(R-L)*t/30, Yv=v=>B-(B-T)*(v-5000)/(13000-5000);
+ for(let v=5000;v<=13000;v+=1000){ sv('line',{x1:L,y1:Yv(v),x2:R,y2:Yv(v),stroke:'#E3E8EF'},s); tx(s,L-8,Yv(v)+5,'$'+v.toLocaleString(),{'text-anchor':'end','font-size':12,'font-weight':500}); }
+ for(let t=0;t<=30;t+=5){ tx(s,X(t),B+18,String(t),{'font-size':12,'font-weight':500}); }
+ sv('line',{x1:L,y1:B,x2:R,y2:B,stroke:'#13213C','stroke-width':2},s); sv('line',{x1:L,y1:B,x2:L,y2:T,stroke:'#13213C','stroke-width':2},s);
+ tx(s,(L+R)/2,B+36,'Time (years)',{'font-size':13});
+ const path=(f)=>{let d='';for(let t=0;t<=Y;t+=.25)d+=(t?'L':'M')+X(t)+' '+Yv(f(t));return d};
+ const fs=t=>5000+150*t, fc=t=>5000*Math.pow(1.03,t);
+ if(showS){ sv('path',{d:path(fs),fill:'none',stroke:'#1A9C8F','stroke-width':3.5},s); for(let t=0;t<=Y;t++) if([0,1,2,3,5,10,20,30].includes(t)) sv('circle',{cx:X(t),cy:Yv(fs(t)),r:4,fill:'#1A9C8F'},s); }
+ if(showC){ sv('path',{d:path(fc),fill:'none',stroke:'#B7841D','stroke-width':3.5},s); for(let t=0;t<=Y;t++) if([0,1,2,3,5,10,20,30].includes(t)) sv('circle',{cx:X(t),cy:Yv(fc(t)),r:4,fill:'#B7841D'},s); }
+ tx(s,R-110,40,'— Simple',{fill:'#1A9C8F','text-anchor':'start','font-size':14}); tx(s,R-110,60,'— Compound',{fill:'#B7841D','text-anchor':'start','font-size':14});
+ $('bethCap').innerHTML=`After <b>${Y}</b> years: simple <b>$${money(fs(Y))}</b> · compound <b>$${money(fc(Y))}</b> · difference <b>$${money(fc(Y)-fs(Y))}</b>`;
+}
+$('yrs').oninput=beth; $('showS').onclick=()=>{showS=!showS;$('showS').setAttribute('aria-pressed',showS);beth()}; $('showC').onclick=()=>{showC=!showC;$('showC').setAttribute('aria-pressed',showC);beth()}; beth();
+const FNS=['y₁ = 150x','y₂ = 5000(150x)','y₃ = 5000 + 150x','y₄ = 5000 + 150<sup>x</sup>','y₅ = 5000(1 + 0.03)<sup>x</sup>','y₆ = 5000(0.03)<sup>x</sup>'];
+let fnSel=null; const fnTag={};
+$('fns').innerHTML=FNS.map((f,i)=>`<button class="fn" data-i="${i}">${f}</button>`).join('');
+const fnDraw=()=>document.querySelectorAll('.fn').forEach(b=>{const i=+b.dataset.i;b.className='fn'+(fnTag[i]==='s'?' s':fnTag[i]==='c'?' c':'');b.style.outline=fnSel===i?'3px solid #F2B233':'';b.innerHTML=FNS[i]+(fnTag[i]?`<span class="tag ${fnTag[i]}">${fnTag[i]==='s'?'Simple':'Compound'}</span>`:'')});
+document.querySelectorAll('.fn').forEach(b=>b.onclick=()=>{fnSel=+b.dataset.i;fnDraw()});
+const tagAs=k=>{ if(fnSel===null)return; Object.keys(fnTag).forEach(i=>{if(fnTag[i]===k)delete fnTag[i]}); fnTag[fnSel]=k; fnSel=null; fnDraw(); };
+$('asS').onclick=()=>tagAs('s'); $('asC').onclick=()=>tagAs('c');
+$('fnChk').onclick=()=>{ const s=Object.keys(fnTag).find(i=>fnTag[i]==='s'), c=Object.keys(fnTag).find(i=>fnTag[i]==='c');
+ if(s===undefined||c===undefined) return $('fnF').innerHTML='<span class="no">Choose one function for each account.</span>';
+ const msg=[]; if(+s!==2) msg.push(+s===0?'y₁ = 150x gives only the interest, not the total value. Where is the $5000?':+s===3?'y₄ raises 150 to the power x, so it does not grow by $150 each year.':'Substitute x = 1. Does the simple function give 5150?');
+ if(+c!==4) msg.push(+c===5?'y₆ multiplies by 0.03 each year, so the value shrinks. Compound interest multiplies by 1 + 0.03.':'Substitute x = 2. Does the compound function give 5304.50?');
+ $('fnF').innerHTML=msg.length?`<span class="no">${msg.join(' ')}</span>`:'<span class="ok">Yes. Simple: y₃ = 5000 + 150x. Compound: y₅ = 5000(1 + 0.03)<sup>x</sup>. Substitute values from the table to check.</span>'; };
+$('eChk').onclick=()=>{ const a=checkIn($('e1'),8000,.01),b=checkIn($('e2'),9500,.01),c=checkIn($('e3'),9030.56,.01),d=checkIn($('e4'),12136.31,.01);
+ $('eF').innerHTML=a&&b&&c&&d?'<span class="ok">5000 + 150(20) = 8000 and 5000 + 150(30) = 9500. 5000(1.03)<sup>20</sup> ≈ 9030.56 and 5000(1.03)<sup>30</sup> ≈ 12,136.31.</span>':`<span class="no">${!(a&&b)?'Simple: substitute the years into 5000 + 150x. ':''}${!(c&&d)?'Compound: 5000(1.03)<sup>t</sup>, rounded to the nearest cent.':''}</span>`; };
+$('q2c').onclick=()=>{ const a=checkIn($('p0'),5000), b=checkIn($('rr'),0.03,.0001)||(num($('rr').value)===3&&(checkIn($('rr'),3),true));
+ $('q2f').innerHTML=a&&b?'<span class="ok">P<sub>0</sub> = 5000 and r = 0.03 (3%).</span>':'<span class="no">Match y₅ = 5000(1 + 0.03)<sup>x</sup> to B = P<sub>0</sub>(1 + r)<sup>t</sup>.</span>'; };
+$('q5c').onclick=()=>{ $('q5f').innerHTML=checkIn($('q5'),4860,.01)?'<span class="ok">I = Prt = (9000)(0.03)(18) = 4860. The interest earned is $4860.00.</span>':'<span class="no">Use I = Prt with P = 9000, r = 0.03 and t = 18.</span>'; };
+const T6=[[424.36,12.73,437.09],[437.09,13.11,450.20]];
+$('q6c').onclick=()=>{ const ids=[['t3p','t3i','t3b'],['t4p','t4i','t4b']]; let ok=true; ids.forEach((r,i)=>r.forEach((id,j)=>{ if($(id).value!=='') ok=checkIn($(id),T6[i][j],.011)&&ok; else ok=false; }));
+ $('q6f').innerHTML=ok?'<span class="ok">The balance after 4 years is $450.20. The principal keeps changing because each year’s interest is added to it.</span>':'<span class="no">The principal for each year is the balance from the year before. Then I = (principal)(0.03)(1).</span>'; };
+let r6=0; $('q6s').onclick=()=>{ const ids=[['t3p','t3i','t3b'],['t4p','t4i','t4b']]; if(r6>1)return; ids[r6].forEach((id,j)=>{ $(id).value=T6[r6][j].toFixed(2); checkIn($(id),T6[r6][j],.011); }); r6++; };
+$('q7k').onclick=()=>{ const a=checkIn($('q7a'),45000,.01), b=checkIn($('q7b'),71363.12,.02), c=checkIn($('q7c'),26363.12,.02);
+ $('q7f').innerHTML=a&&b&&c?'<span class="ok">Simple: I = (50,000)(0.03)(30) = 45,000. Compound: B = 50,000(1.03)<sup>30</sup> = 121,363.12, so the interest is 121,363.12 − 50,000 = 71,363.12. The compound account earns $26,363.12 more.</span>':`<span class="no">${!a?'Simple interest: I = Prt. ':''}${!b?'Compound: find B = 50,000(1.03)<sup>30</sup>, then subtract the $50,000 principal to get only the interest. ':''}${a&&b&&!c?'Subtract the two interest amounts.':''}</span>`; };
+/* ---------- Talk the Talk ---------- */
+const TT=[['Simple interest on $10,000 at 5% interest for 3 years','d','I = (10,000)(0.05)(3) = 1500, so 10,000 + 1500 = 11,500.'],['Compound interest on $10,000 at 5% interest for 3 years','a','B = 10,000(1.05)<sup>3</sup> = 11,576.25'],['Simple interest on $10,300 at 3% interest for 4 years','e','I = (10,300)(0.03)(4) = 1236, so 10,300 + 1236 = 11,536.'],['Simple interest on $10,000 at 3% interest for 5 years','d','I = (10,000)(0.03)(5) = 1500, so 11,500. The same answer as Question 1.'],['Compound interest on $10,000 at 3% interest for 5 years','c','B = 10,000(1.03)<sup>5</sup> = 11,592.74'],['Compound interest on $10,300 at 3% interest for 4 years','c','B = 10,300(1.03)<sup>4</sup> = 11,592.74. The same answer as Question 5.']];
+$('ttT').innerHTML='<tr><th>#</th><th>Investment</th><th>Response</th><th></th></tr>'+TT.map((t,i)=>`<tr><td>${i+1}</td><td style="text-align:left">${t[0]}</td><td><select class="sel" id="tt${i}"><option value="">–</option>${'abcdef'.split('').map(c=>`<option>${c}</option>`).join('')}</select></td><td id="tw${i}" style="text-align:left;font-size:14.5px"></td></tr>`).join('');
+$('ttC').onclick=()=>{ let n=0; TT.forEach((t,i)=>{ const v=$('tt'+i).value, ok=v===t[1]; if(ok)n++; $('tt'+i).style.borderColor=v?(ok?'#0B7A4B':'#B42318'):''; $('tw'+i).innerHTML=v&&!ok?'<span class="no">Which formula? Then compute the total value.</span>':ok?`<span class="ok">${t[2]}</span>`:''; });
+ $('ttF').innerHTML=n===6?'<span class="ok">All 6 correct. Response b and f are never used.</span>':`<span class="hint">${n} of 6 correct.</span>`; };
+</script></body></html>

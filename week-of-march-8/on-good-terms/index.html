@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>On Good Terms · Interactive</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,800&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#1A9C8F;--teal-d:#0E7A70;--tl:#E3F3F1;--ink:#1B2433;--mute:#5B6778;--line:#D5DEE8;--navy:#13213C;--gold:#F2B233;--coral:#E8574F;--bg:#F5F8FA}
+*{box-sizing:border-box}body{margin:0;font-family:'DM Sans',Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#fff;border-bottom:4px solid var(--teal);padding:12px 22px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.lnum{background:var(--teal);color:#fff;font-family:'Archivo Black';font-size:30px;width:54px;height:54px;border-radius:10px;display:grid;place-items:center}
+header h1{margin:0;font-size:22px;color:var(--navy)}header p{margin:0;color:var(--mute);font-size:15.5px}
+.src{margin-left:auto;font-size:14px;color:var(--mute);text-align:right}
+nav{display:flex;gap:6px;padding:12px 22px 0;flex-wrap:wrap}
+nav button{all:unset;cursor:pointer;padding:12px 18px;border-radius:10px 10px 0 0;background:#E6ECF2;font-weight:800;color:var(--mute);font-size:16.5px}
+nav button[aria-selected=true]{background:#fff;color:var(--teal-d);box-shadow:0 -3px 0 var(--teal) inset}
+nav button:focus-visible{outline:2px solid var(--teal)}
+main{padding:0 22px 26px}
+.panel{background:#fff;border:1.5px solid var(--line);border-radius:0 14px 14px 14px;padding:16px 18px}
+.acthead{display:flex;align-items:stretch;margin-bottom:12px}
+.acthead .n{background:var(--navy);color:#fff;padding:6px 10px;font-size:12px;font-weight:800;letter-spacing:.1em;text-align:center;line-height:1.1}
+.acthead .n b{display:block;font-family:'Archivo Black';font-size:24px;letter-spacing:0;font-weight:400}
+.acthead .t{background:var(--teal);color:#fff;font-weight:800;font-size:19px;padding:8px 16px;display:flex;align-items:center;border-radius:0 10px 10px 0;letter-spacing:.02em}
+.grid{display:grid;grid-template-columns:1fr 330px;gap:16px}@media(max-width:980px){.grid{grid-template-columns:1fr}}
+.rules{background:var(--tl);border-radius:12px;padding:10px 14px;font-size:17px;line-height:1.45}
+.rules ol{margin:4px 0 0 18px;padding:0}.rules li{margin:3px 0}
+.stage{position:relative;background:linear-gradient(#FBFDFE,#F2F6F9);border:1.5px solid var(--line);border-radius:14px;overflow:hidden;margin-top:12px}
+.stage svg{display:block;width:100%;height:auto}
+.prob{font-family:'Archivo Black';font-size:30px;color:var(--navy)}
+.ctrls{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+.btn{all:unset;cursor:pointer;background:var(--teal);color:#fff;font-weight:800;padding:12px 18px;border-radius:10px;font-size:17px;box-shadow:0 3px 0 var(--teal-d)}
+.btn.alt{background:#fff;color:var(--ink);border:2px solid var(--line);box-shadow:none;padding:8px 12px}
+.btn.gold{background:var(--gold);color:var(--navy);box-shadow:0 3px 0 #C58B00}
+.btn:disabled,.btn[disabled]{opacity:.4;cursor:not-allowed}
+.btn:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+.msg{min-height:26px;margin-top:10px;font-weight:700;font-size:15px}.ok{color:#0B7A4B}.no{color:#B42318}.hint{color:var(--mute)}
+table.q{width:100%;border-collapse:collapse;font-size:16.5px;margin-top:6px}
+table.q th{background:var(--tl);color:var(--teal-d);font-size:14px;padding:7px 6px;border:1.5px solid #BFE0DC}
+table.q td{border:1.5px solid var(--line);padding:7px 6px;text-align:center;height:38px}
+table.q td:first-child{font-weight:800;font-size:16px;cursor:pointer}
+table.q tr.cur td{background:#FFF8E5}
+table.q tr:hover td:first-child{color:var(--teal-d)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{all:unset;cursor:pointer;border:2px solid var(--line);border-radius:10px;padding:8px 13px;font-weight:800;font-size:17px;background:#fff}
+.chip.cur{border-color:var(--teal);background:var(--tl)}.chip.done{border-color:#9ED7B4;background:#F1FAF4}
+.chip:focus-visible{outline:2px solid var(--teal)}
+.side h3{margin:12px 0 4px;font-size:15.5px;letter-spacing:.08em;color:var(--mute)}
+.mode{display:inline-flex;border:2px solid var(--line);border-radius:10px;overflow:hidden}
+.mode button{all:unset;cursor:pointer;padding:6px 10px;font-weight:800;font-size:15.5px;color:var(--mute)}
+.mode button[aria-pressed=true]{background:var(--navy);color:#fff}
+.wex{border:2px solid var(--teal);border-radius:4px;padding:0;margin-top:4px}
+.wex .lab{display:inline-block;background:var(--teal);color:#fff;font-weight:800;font-size:14px;letter-spacing:.06em;padding:3px 10px}
+.wex .body{padding:10px 14px}
+.cap{font-size:15px;line-height:1.45;min-height:44px}
+input.ans{width:80px;font-size:20px;padding:6px 8px;border:2px solid var(--line);border-radius:8px;font-family:inherit;font-weight:700}
+.foot{margin-top:14px;font-size:14px;color:var(--mute)}
+#walker{transition:transform .5s linear}
+.leg{transform-origin:50% 4px}
+.walking .legA{animation:swingA .5s linear infinite}.walking .legB{animation:swingB .5s linear infinite}
+.walking .armA{animation:swingB .5s linear infinite}.walking .armB{animation:swingA .5s linear infinite}
+@keyframes swingA{0%,100%{transform:rotate(16deg)}50%{transform:rotate(-16deg)}}
+@keyframes swingB{0%,100%{transform:rotate(-16deg)}50%{transform:rotate(16deg)}}
+@media (prefers-reduced-motion:reduce){#walker{transition:none}.walking .legA,.walking .legB,.walking .armA,.walking .armB{animation:none}}
+
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-size:.78em;line-height:1;margin:0 2px}
+.fr span:first-child{border-bottom:2px solid currentColor;padding:0 3px 1px}.fr span:last-child{padding-top:1px}
+.q{border-top:1px solid #EEF2F6;padding:8px 0;font-size:17px;line-height:1.45}.q b.n{color:var(--teal-d);margin-right:4px}
+.q .row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:6px}
+.opt{border:2px solid var(--line);background:#fff;border-radius:9px;padding:8px 14px;font:700 16.5px 'DM Sans';cursor:pointer;color:var(--ink)}
+.opt.right{border-color:#9ED7B4;background:#F1FAF4;color:#0B7A4B}.opt.wrong{border-color:#F3B4AE;background:#FFF6F5}
+.fb{font-size:16px;font-weight:700;margin-top:4px}
+.tbl{width:100%;border-collapse:collapse;font-size:16.5px;margin-top:6px}.tbl td,.tbl th{border:1px solid #E3E8EF;padding:5px 7px;text-align:center}.tbl th{background:var(--tl);color:var(--teal-d)}
+input.sm{width:70px;font-size:15px;padding:4px 6px}
+select.sel{font:700 16.5px 'DM Sans';padding:5px 6px;border:2px solid var(--line);border-radius:8px;background:#fff}
+.sec{font-weight:800;color:var(--navy);margin:16px 0 2px;font-size:17px}
+.cardgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:8px}
+.card{border:2px dashed #B9C4D0;border-radius:10px;background:#fff;padding:6px;cursor:pointer;text-align:center;min-height:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800}
+.card.sel{border:2.5px solid var(--teal);background:var(--tl)}.card.done{border:2px solid #9ED7B4;background:#F4FBF7;cursor:default}.card.bad{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+
+.split2{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:900px){.split2{grid-template-columns:1fr}}
+.loan{border:2px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;font-size:16.5px}.loan h4{margin:0 0 4px;color:var(--navy);font-size:17.5px}
+.loan ul{margin:0 0 0 18px;padding:0;line-height:1.55}.loan.a{border-left:8px solid #1A9C8F}.loan.b{border-left:8px solid #B7841D}
+.term{display:inline-block;border:2px solid var(--line);border-radius:10px;padding:7px 12px;margin:4px;background:#fff;font:700 16.5px 'DM Sans';cursor:pointer}
+.term.on{border-color:var(--teal);background:var(--tl)}.term.ok{border-color:#9ED7B4;background:#F1FAF4}.term.bad{border-color:#F3B4AE;background:#FFF6F5}
+.stmt{display:flex;gap:8px;align-items:center;flex-wrap:wrap;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;margin:6px 0;background:#fff;font-size:16.5px}
+.stmt .txt{flex:1 1 320px}
+.quote{border-left:5px solid var(--gold);background:#FFFBF2;border-radius:8px;padding:10px 12px;margin:8px 0;font-size:17.5px;line-height:1.7}
+.quote input,.quote select{font:700 16.5px 'DM Sans'}
+</style></head><body>
+<header><div class="lnum">2</div><div><h1>On Good Terms · Terms of a Loan</h1><p>Interactive whole-group lesson · Getting Started, Activities 2.1 and 2.2, and Talk the Talk</p></div>
+<div class="src">Adapted from Carnegie Learning, Grade 7 Accelerated<br>Module 5 · Topic 4 · Lesson 2 (Grade 8: M5 · T3 · L2)<br><a href="../" style="color:var(--teal-d);font-weight:800">← Week of March 8</a></div></header>
+<nav role="tablist"><button role="tab" aria-selected="true" data-p="gs">Getting Started · Coming to Terms with it All</button><button role="tab" aria-selected="false" data-p="a1">Activity 2.1 · Comparing Loans</button><button role="tab" aria-selected="false" data-p="a2">Activity 2.2 · Loan Deferment</button><button role="tab" aria-selected="false" data-p="tt">Talk the Talk · Mr. &amp; Mrs. Smith</button></nav>
+<main>
+<section class="panel" id="gs">
+ <div class="acthead"><div class="n">GETTING<b>GS</b></div><div class="t">Coming to Terms with it All</div></div>
+ <div class="q"><b class="n">1.</b> What items are included in the terms of a loan? Tap every item that belongs.
+  <div id="terms" style="margin-top:6px"></div><div class="ctrls"><button class="btn" id="t1c">Check</button></div><div class="fb" id="t1f"></div></div>
+ <div class="q"><b class="n">2.</b> How do the terms of a loan relate to the simple interest and compound interest formulas? Match each term to where it appears.
+  <table class="tbl" style="max-width:760px"><tr><th>Term of the loan</th><th>I = Prt</th><th>B = P<sub>0</sub>(1 + r)<sup>t</sup></th></tr>
+  <tr><td>Amount borrowed (principal)</td><td><select class="sel" id="m1"><option value="">–</option><option>P</option><option>r</option><option>t</option></select></td><td><select class="sel" id="m1b"><option value="">–</option><option>P₀</option><option>r</option><option>t</option></select></td></tr>
+  <tr><td>Interest rate</td><td><select class="sel" id="m2"><option value="">–</option><option>P</option><option>r</option><option>t</option></select></td><td><select class="sel" id="m2b"><option value="">–</option><option>P₀</option><option>r</option><option>t</option></select></td></tr>
+  <tr><td>Length of the loan in years</td><td><select class="sel" id="m3"><option value="">–</option><option>P</option><option>r</option><option>t</option></select></td><td><select class="sel" id="m3b"><option value="">–</option><option>P₀</option><option>r</option><option>t</option></select></td></tr></table>
+  <div class="ctrls"><button class="btn" id="t2c">Check</button></div><div class="fb" id="t2f"></div></div>
+ <div class="q"><b class="n">3.</b> If two customers go to the same bank to take a loan out for the same amount of money for the same length of time, will they automatically be charged the same interest rate?<div class="row" data-q="g3" data-yes="Right. The terms of the loans may vary. A customer with a better credit rating may be charged a lower interest rate than a customer with a poorer credit rating."><button class="opt" data-why="What would a bank want to know about someone’s financial history before lending them money?">Yes</button><button class="opt" data-ok="1">No</button></div><div class="fb"></div></div>
+</section>
+
+<section class="panel" id="a1" hidden>
+ <div class="acthead"><div class="n">ACTIVITY<b>2.1</b></div><div class="t">Comparing Loans</div></div>
+ <div class="rules">The interest rate and length of the loan determine the amount of money that you pay for a loan. Even a slight difference in loan terms can add up to a lot of money.</div>
+ <div class="sec">1. Lyle and Tom are each buying houses just outside of Austin. Lyle has excellent credit, earning him the lowest possible interest rate. Tom has a lower credit score, enough to prevent him from qualifying for the best loan terms.</div>
+ <div class="split2"><div class="loan a"><h4>Lyle’s Loan</h4><ul><li>Loan Amount: $175,000</li><li>Interest Rate: 4%</li><li>Time: 30 years</li><li>Payment: $835.48 per month</li></ul></div><div class="loan b"><h4>Tom’s Loan</h4><ul><li>Loan Amount: $175,000</li><li>Interest Rate: 5%</li><li>Time: 30 years</li><li>Payment: $939.44 per month</li></ul></div></div>
+ <div class="q"><b class="n">a.</b> Describe the similarities and differences in their loans.<div class="row" data-q="1a" data-yes="Yes. The loan amount and time are the same, but Tom’s interest rate is higher, leading to higher monthly payments."><button class="opt" data-ok="1">Same amount and time; Tom’s rate and payment are higher</button><button class="opt" data-why="Check the Time line on each card.">Same rate; different times</button><button class="opt" data-why="Compare the loan amounts.">Tom borrowed more money</button></div><div class="fb"></div></div>
+ <div class="q"><b class="n">b–d.</b> How much more money will Tom pay…
+  <div class="row">b. per month? $ <input class="sm" id="b1" style="width:110px"></div>
+  <div class="row">c. over the course of a year? $ <input class="sm" id="c1" style="width:110px"></div>
+  <div class="row">d. over 30 years because of the higher interest rate? $ <input class="sm" id="d1" style="width:120px"><button class="btn alt" id="q1c">Check</button></div><div class="fb" id="q1f"></div></div>
+ <div class="sec">2. Maya is buying a new car. She is considering two different loan options.</div>
+ <div class="split2"><div class="loan a"><h4>Longhorn Bank</h4><ul><li>Loan Amount: $20,000</li><li>Interest Rate: 3% interest</li><li>Time: 3 years</li><li>Monthly Payment: $581.62</li></ul></div><div class="loan b"><h4>EZ Cash</h4><ul><li>Loan Amount: $20,000</li><li>Interest Rate: 3% interest</li><li>Time: 6 years</li><li>Monthly Payment: $303.87</li></ul></div></div>
+ <div class="stage"><svg id="race" viewBox="0 0 900 260"></svg></div>
+ <div class="ctrls"><label style="font-weight:800">Months paid: <input type="range" id="mo" min="0" max="72" value="0" style="vertical-align:middle;width:260px"> <span id="moOut">0</span></label><button class="btn alt" id="moPlay">Play the payments</button></div>
+ <div class="cap" id="raceCap"></div>
+ <div class="q"><b class="n">a.</b> Describe the similarities and differences in the loans.<div class="row" data-q="2a" data-yes="Yes. The loan amount and rate are the same, but the time to pay off the loan and the monthly payments are different."><button class="opt" data-ok="1">Same amount and rate; different time and monthly payment</button><button class="opt" data-why="Both cards say 3% interest.">Different interest rates</button></div><div class="fb"></div></div>
+ <div class="q"><div class="row"><b class="n">b.</b> How much more money will Maya pay per month for the Longhorn Bank loan? $ <input class="sm" id="b2" style="width:110px"></div>
+  <div class="row"><b class="n">c.</b> Determine the total amount Maya will pay if she chooses the Longhorn Bank loan. $ <input class="sm" id="c2" style="width:120px"></div>
+  <div class="row"><b class="n">d.</b> Determine the total amount Maya will pay if she chooses the EZ Cash loan. $ <input class="sm" id="d2" style="width:120px"></div>
+  <div class="row"><b class="n">e.</b> How much money will Maya save by choosing the loan with the shortest time? $ <input class="sm" id="e2" style="width:110px"><button class="btn alt" id="q2c">Check</button></div><div class="fb" id="q2f"></div></div>
+ <div class="sec">3. Gabby considers two different loan options when buying a home in Houston.</div>
+ <div class="split2"><div class="loan a"><h4>Lending Shrub</h4><ul><li>Loan Amount: $135,000</li><li>Interest Rate: 4%</li><li>Time: 15 years</li><li>Monthly Payment: $998.58</li></ul></div><div class="loan b"><h4>Texas Regional Bank</h4><ul><li>Loan Amount: $135,000</li><li>Interest Rate: 5%</li><li>Time: 30 years</li><li>Monthly Payment: $724.71</li></ul></div></div>
+ <div class="q"><b class="n">a.</b> Gabby claims: “I’m going to save so much money with the Texas Regional Bank loan!” Is she correct?
+  <div class="row">Lending Shrub total: $ <input class="sm" id="g1" style="width:120px"> Texas Regional total: $ <input class="sm" id="g2" style="width:120px"><button class="btn alt" id="q3c">Check</button></div><div class="fb" id="q3f"></div>
+  <div class="row" data-q="3a" data-yes="Right. She would pay close to $275 extra each month with Lending Shrub, but the house would be paid off in 15 years. Over the course of the loan, she would pay over $80,000 more with Texas Regional Bank."><button class="opt" data-why="Compare the totals, not the monthly payments.">Yes, she is correct</button><button class="opt" data-ok="1">No, she is not correct</button></div><div class="fb"></div></div>
+ <div class="q"><b class="n">b.</b> Identify the advantages and disadvantages of each loan offer. Sort each statement.
+  <div id="adv"></div><div class="ctrls"><button class="btn" id="advC">Check</button></div><div class="fb" id="advF"></div></div>
+ <div class="q"><b class="n">4.</b> An automobile dealership claims that you can ride home in their best car for only $299.99 per month. In order to make a good financial decision, what questions should you ask a salesperson? Tap every useful question.
+  <div id="asks" style="margin-top:6px"></div><div class="ctrls"><button class="btn" id="askC">Check</button></div><div class="fb" id="askF"></div></div>
+</section>
+
+<section class="panel" id="a2" hidden>
+ <div class="acthead"><div class="n">ACTIVITY<b>2.2</b></div><div class="t">Loan Deferment</div></div>
+ <div class="rules">Education is an investment. The average college graduate can have over $20,000 in student loans. A <b>deferment</b> is a period of time, usually up to two years, in which students delay paying the principal and interest on their loan. The compound interest formula is <b>B = P<sub>0</sub>(1 + r)<sup>t</sup></b>.</div>
+ <div class="grid">
+  <div><div class="stage"><svg id="def" viewBox="0 0 640 260"></svg></div>
+   <div class="ctrls"><button class="btn alt" data-who="m">Martin · $35,000 at 6%</button><button class="btn alt" data-who="l">Lola · $51,500 at 7%</button><button class="btn" id="defGo">Defer 1 year</button><button class="btn alt" id="defR">Start over</button></div><div class="cap">Navy: the original loan. Red: interest added while payments are deferred.</div><div class="msg" id="defMsg"></div></div>
+  <div class="side">
+   <h3>QUESTION 1</h3><div style="font-size:16.5px">Martin graduated with $35,000 in student loans at a compound interest rate of 6%. He deferred payments for two years while looking for work. Determine the new balance of the loan after two years.</div>
+   <div class="row" style="margin-top:6px">B = $ <input class="sm" id="m2y" style="width:120px"><button class="btn alt" id="mC">Check</button></div><div class="fb" id="mF"></div>
+  </div>
+ </div>
+ <div class="sec">2. Lola has $51,500 in student loans at a 7% compound interest rate. She has the money to begin paying her loans, but considers spending money in her first two years of work on a car and furniture.</div>
+ <div class="q"><b class="n">a.</b> Determine the additional interest added to her loan after a two-year deferment.<div class="row">$ <input class="sm" id="lo" style="width:120px"><button class="btn alt" id="lC">Check</button></div><div class="fb" id="lF"></div></div>
+ <div class="q"><b class="n">b.</b> Identify the advantages and disadvantages of Lola’s deferred payments versus making payments immediately. Sort each statement.<div id="lad"></div><div class="ctrls"><button class="btn" id="ladC">Check</button></div><div class="fb" id="ladF"></div></div>
+</section>
+
+<section class="panel" id="tt" hidden>
+ <div class="acthead"><div class="n">TALK THE<b>TT</b></div><div class="t">Mr. &amp; Mrs. Smith</div></div>
+ <div class="split2"><div class="loan a"><h4>Option 1</h4><ul><li>Loan Amount: $150,000</li><li>Interest Rate: 6%</li><li>Time: 25 years</li><li>Monthly Payments: $932.67</li></ul></div><div class="loan b"><h4>Option 2</h4><ul><li>Loan Amount: $150,000</li><li>Interest Rate: 4%</li><li>Time: 15 years</li><li>Monthly Payments: $1211.40</li></ul></div></div>
+ <div class="rules" style="margin-top:10px">Mr. and Mrs. Smith disagree over which option to take. Mr. Smith wants to take Option 1, and his wife wants to take Option 2. Complete the missing blanks in each statement.</div>
+ <div class="quote"><select class="sel" id="w1"><option value="">choose</option><option>Mr. Smith</option><option>Mrs. Smith</option></select> said, “But honey, if our monthly payment is that high, we won’t have any extra money in case we have an unexpected expense such as a home repair or if we want to go on vacation.”</div>
+ <div class="quote"><select class="sel" id="w2"><option value="">choose</option><option>Mr. Smith</option><option>Mrs. Smith</option></select> said, “But dear, we want to have the house paid off before our kids are in college.”</div>
+ <div class="quote">Mrs. Smith said, “With the option I want, by the time we pay our mortgage off, we will be paying $ <input class="sm" id="s1" style="width:110px"> for our home. With the option you want, we will end up paying $ <input class="sm" id="s2" style="width:110px">. That means we would be paying $ <input class="sm" id="s3" style="width:100px"> more for our house if we choose your way instead of mine!”</div>
+ <div class="ctrls"><button class="btn" id="ttC">Check</button></div><div class="fb" id="ttF"></div>
+</section>
+</main>
+<script>const $=id=>document.getElementById(id);
+const sv=(n,a,p)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',n);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+const tx=(p,x,y,t,o)=>{const e=sv('text',Object.assign({x,y,'text-anchor':'middle','font-size':15,'font-weight':700,fill:'#13213C'},o||{}),p);e.textContent=t;return e};
+const anim=(ms,f,done)=>{const t0=performance.now();const st=t=>{const k=Math.min(1,(t-t0)/ms),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;f(e);k<1?requestAnimationFrame(st):done&&done()};requestAnimationFrame(st)};
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const say=(id,t,c)=>{$(id).innerHTML=t?`<span class="${c||'hint'}">${t}</span>`:''};
+const frac=(n,d)=>`<span class="fr"><span>${n}</span><span>${d}</span></span>`;
+const near=(a,b)=>Math.abs(a-b)<1e-6;
+function num(v){v=String(v).trim().replace(/[$,\s]/g,'').replace('−','-');if(/^-?\d+\/\d+$/.test(v)){const[a,b]=v.split('/').map(Number);return b?a/b:NaN}return v===''?NaN:Number(v)}
+function tabs(){const bs=[...document.querySelectorAll('nav button')];bs.forEach(b=>b.onclick=()=>{bs.forEach(x=>x.setAttribute('aria-selected',x===b));bs.forEach(x=>$(x.dataset.p).hidden=x!==b);window.scrollTo(0,0)})}
+function opts(){document.querySelectorAll('[data-q]').forEach(r=>r.querySelectorAll('.opt').forEach(o=>o.onclick=()=>{r.querySelectorAll('.opt').forEach(x=>x.classList.remove('right','wrong'));o.classList.add(o.dataset.ok?'right':'wrong');const fb=r.parentElement.querySelector('.fb');if(fb)fb.innerHTML=o.dataset.ok?`<span class="ok">${r.dataset.yes||'Yes.'}</span>`:`<span class="no">${o.dataset.why||r.dataset.no||'Not quite. Look again.'}</span>`}))}
+function checkIn(inp,want,tol){const v=num(inp.value),ok=!isNaN(v)&&Math.abs(v-want)<=(tol??1e-6);inp.style.borderColor=ok?'#0B7A4B':'#B42318';inp.style.background=ok?'#F1FAF4':'#FFF6F5';return ok}
+
+addEventListener('load',()=>{const m=location.hash.match(/tab=(\d+)/);if(m){const b=document.querySelectorAll('nav button')[+m[1]];if(b)b.click()}});
+
+const money=v=>v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+tabs(); opts();
+const fbSet=(id,ok,y,n)=>$(id).innerHTML=ok?`<span class="ok">${y}</span>`:`<span class="no">${n}</span>`;
+/* toggle-pick lists */
+function pickList(host,items){ $(host).innerHTML=items.map((t,i)=>`<button class="term" data-i="${i}">${t[0]}</button>`).join(''); $(host).querySelectorAll('.term').forEach(b=>b.onclick=()=>{b.classList.toggle('on');b.classList.remove('ok','bad')}); }
+function pickCheck(host,items){ let miss=0,extra=0; $(host).querySelectorAll('.term').forEach(b=>{const i=+b.dataset.i,on=b.classList.contains('on'),want=items[i][1]; b.classList.remove('ok','bad'); if(on&&want)b.classList.add('ok'); else if(on&&!want){b.classList.add('bad');extra++} else if(!on&&want)miss++; }); return [miss,extra]; }
+const TERMS=[['Amount of money borrowed (principal)',1],['Interest rate',1],['Length of time of the loan',1],['Simple or compound interest',1],['The color of the car or house',0],['The name of the bank’s manager',0],['Your favorite store',0]];
+pickList('terms',TERMS);
+$('t1c').onclick=()=>{ const [m,e]=pickCheck('terms',TERMS); fbSet('t1f',!m&&!e,'Yes. The terms of a loan are like the terms of an investment: the principal, the interest rate, the length of time, and whether the interest is simple or compound.',`${m?'You are missing '+m+' term'+(m>1?'s':'')+'. ':''}${e?'Some items you chose are not part of the loan agreement.':''}`); };
+$('t2c').onclick=()=>{ const w=[['m1','P'],['m2','r'],['m3','t'],['m1b','P₀'],['m2b','r'],['m3b','t']]; let ok=true; w.forEach(([id,v])=>{const g=$(id).value===v; $(id).style.borderColor=$(id).value?(g?'#0B7A4B':'#B42318'):''; ok=ok&&g;});
+ fbSet('t2f',ok,'Yes. The variables P (principal), r (rate) and t (time in years) in the interest formulas are all terms of a loan. Another term is whether the interest is calculated using the simple or compound interest formula.','Match each term to the variable it stands for.'); };
+/* Activity 2.1 */
+$('q1c').onclick=()=>{ const a=checkIn($('b1'),103.96,.01),b=checkIn($('c1'),1247.52,.01),c=checkIn($('d1'),37425.60,.02);
+ fbSet('q1f',a&&b&&c,'939.44 − 835.48 = 103.96 per month. (103.96)(12) = 1247.52 per year. (1247.52)(30) = 37,425.60 over 30 years.',`${!a?'b. Subtract the monthly payments. ':''}${a&&!b?'c. There are 12 payments in a year. ':''}${a&&b&&!c?'d. Multiply the yearly difference by 30 years.':''}`); };
+function race(){ const M=+$('mo').value; $('moOut').textContent=M; const s=$('race'); s.innerHTML='';
+ const L=80,R=860,T=20,B=215, X=m=>L+(R-L)*m/72, Y=v=>B-(B-T)*v/22000;
+ for(let v=0;v<=22000;v+=5000){ sv('line',{x1:L,y1:Y(v),x2:R,y2:Y(v),stroke:'#E3E8EF'},s); tx(s,L-8,Y(v)+5,'$'+v.toLocaleString(),{'text-anchor':'end','font-size':12,'font-weight':500}); }
+ for(let m=0;m<=72;m+=12){ tx(s,X(m),B+18,m+' mo',{'font-size':12,'font-weight':500}); }
+ sv('line',{x1:L,y1:B,x2:R,y2:B,stroke:'#13213C','stroke-width':2},s);
+ const lh=m=>581.62*Math.min(m,36), ez=m=>303.87*Math.min(m,72);
+ sv('path',{d:`M${X(0)} ${Y(0)} L${X(Math.min(M,36))} ${Y(lh(Math.min(M,36)))}`+(M>36?` L${X(M)} ${Y(lh(36))}`:''),fill:'none',stroke:'#1A9C8F','stroke-width':4},s);
+ sv('path',{d:`M${X(0)} ${Y(0)} L${X(M)} ${Y(ez(M))}`,fill:'none',stroke:'#B7841D','stroke-width':4},s);
+ if(M>=36){ sv('circle',{cx:X(36),cy:Y(lh(36)),r:6,fill:'#1A9C8F'},s); tx(s,X(36),Y(lh(36))-12,'Longhorn paid off',{'font-size':13,fill:'#0E7A70'}); }
+ if(M>=72){ sv('circle',{cx:X(72),cy:Y(ez(72)),r:6,fill:'#B7841D'},s); tx(s,X(72)-60,Y(ez(72))-12,'EZ Cash paid off',{'font-size':13,fill:'#8A5E00'}); }
+ tx(s,L+10,T+8,'— Longhorn Bank',{'text-anchor':'start',fill:'#0E7A70','font-size':14}); tx(s,L+170,T+8,'— EZ Cash',{'text-anchor':'start',fill:'#8A5E00','font-size':14});
+ $('raceCap').innerHTML=`After <b>${M}</b> months: Longhorn Bank paid <b>$${money(lh(M))}</b> · EZ Cash paid <b>$${money(ez(M))}</b>`; }
+$('mo').oninput=race; race();
+let rp=false; $('moPlay').onclick=async()=>{ if(rp)return; rp=true; for(let m=0;m<=72;m+=2){ $('mo').value=m; race(); await sleep(70);} rp=false; };
+$('q2c').onclick=()=>{ const a=checkIn($('b2'),277.75,.01),b=checkIn($('c2'),20938.32,.02),c=checkIn($('d2'),21878.64,.02),d=checkIn($('e2'),940.32,.02);
+ fbSet('q2f',a&&b&&c&&d,'581.62 − 303.87 = 277.75 more per month. Longhorn: (581.62)(12)(3) = 20,938.32. EZ Cash: (303.87)(12)(6) = 21,878.64. Maya saves 21,878.64 − 20,938.32 = $940.32.',`${!a?'b. Subtract the monthly payments. ':''}${!b||!c?'Total = monthly payment × 12 months × number of years. ':''}${a&&b&&c&&!d?'e. Subtract the two totals.':''}`); };
+$('q3c').onclick=()=>{ const a=checkIn($('g1'),179744.40,.02),b=checkIn($('g2'),260895.60,.02);
+ fbSet('q3f',a&&b,'Lending Shrub: (998.58)(12)(15) = 179,744.40. Texas Regional Bank: (724.71)(12)(30) = 260,895.60. That is $81,151.20 more.','Total = monthly payment × 12 × number of years.'); };
+const ADV=[['Lower interest rate','LS','A'],['Shorter time: paid off in 15 years','LS','A'],['Monthly payments are greater','LS','D'],['Significantly lower monthly payments','TR','A'],['She will pay for twice as long','TR','D'],['She will pay over $80,000 more in total','TR','D']];
+const sortRows=(host,rows,cols)=>{ $(host).innerHTML=rows.map((r,i)=>`<div class="stmt"><span class="txt">${r[0]}</span>${cols.map(c=>`<button class="opt" data-r="${i}" data-v="${c[0]}">${c[1]}</button>`).join('')}</div>`).join(''); $(host).querySelectorAll('.opt').forEach(b=>b.onclick=()=>{ $(host).querySelectorAll(`.opt[data-r="${b.dataset.r}"]`).forEach(x=>x.classList.remove('right','wrong','sel')); b.classList.add('sel'); b.style.outline='3px solid #F2B233'; $(host).querySelectorAll(`.opt[data-r="${b.dataset.r}"]`).forEach(x=>{if(x!==b)x.style.outline=''}); }); };
+const sortCheck=(host,rows,key)=>{ let n=0; rows.forEach((r,i)=>{ const pick=$(host).querySelector(`.opt[data-r="${i}"].sel`); $(host).querySelectorAll(`.opt[data-r="${i}"]`).forEach(x=>{x.classList.remove('right','wrong');x.style.outline=''}); if(pick){ const ok=pick.dataset.v===key(r); pick.classList.add(ok?'right':'wrong'); if(ok)n++; } }); return n; };
+sortRows('adv',ADV,[['LS-A','Lending Shrub advantage'],['LS-D','Lending Shrub disadvantage'],['TR-A','Texas Regional advantage'],['TR-D','Texas Regional disadvantage']]);
+$('advC').onclick=()=>{ const n=sortCheck('adv',ADV,r=>r[1]+'-'+r[2]); fbSet('advF',n===ADV.length,'Lending Shrub has a lower rate and a shorter time, but greater monthly payments. Texas Regional Bank has much lower payments, but she will pay for twice as long and pay more money in the end.',`${n} of ${ADV.length} sorted correctly.`); };
+const ASKS=[['What is the sale price of the car?',1],['What is the interest rate of the loan?',1],['Over how many months will I pay?',1],['What is the total amount I will pay after interest is included?',1],['Is it a simple interest loan or a compound interest loan?',1],['What colors does the car come in?',0],['Can I listen to the radio on the test drive?',0]];
+pickList('asks',ASKS);
+$('askC').onclick=()=>{ const [m,e]=pickCheck('asks',ASKS); fbSet('askF',!m&&!e,'Yes. Ask about the terms of the loan: the price, the interest rate, the number of months, the total amount paid with interest, and whether the interest is simple or compound. $299.99 per month tells you nothing about the total cost.',`${m?m+' useful question'+(m>1?'s are':' is')+' still missing. ':''}${e?'Some questions you chose do not help you understand the cost.':''}`); };
+/* Activity 2.2 */
+let who='m', yr=0; const P={m:[35000,.06,'Martin'],l:[51500,.07,'Lola']};
+function def(){ const s=$('def'); s.innerHTML=''; const [p0,r,n]=P[who]; const vals=[0,1,2].map(t=>p0*Math.pow(1+r,t));
+ const L=40,B=220,H=170, mx=60000;
+ [0,1,2].forEach(t=>{ const x=L+t*190, on=t<=yr, h=H*vals[t]/mx; const hp=H*p0/mx; sv('rect',{x:x,y:B-hp,width:120,height:hp,rx:8,fill:on?'#2E4A7D':'#E6ECF2'},s); if(on&&t){ sv('rect',{x:x,y:B-h,width:120,height:h-hp+4,rx:6,fill:'#E8574F'},s); tx(s,x+60,B-hp/2+6,'+$'+money(vals[t]-p0),{'font-size':15,fill:'#fff'}); tx(s,x+60,B-hp/2+24,'interest',{'font-size':12,fill:'#fff','font-weight':500}); }
+  tx(s,x+60,B+20,t===0?'At graduation':'After '+t+' year'+(t>1?'s':''),{'font-size':14}); if(on) tx(s,x+60,B-h-10,'$'+money(vals[t]),{'font-size':15}); });
+ $('defMsg').innerHTML=yr===0?`${n} owes <b>$${money(p0)}</b>. Press Defer to wait a year without paying.`:`After ${yr} year${yr>1?'s':''} of deferment: B = ${p0.toLocaleString()}(1 + ${r})<sup>${yr}</sup> = <b>$${money(vals[yr])}</b> · interest added: <b>$${money(vals[yr]-p0)}</b>`; }
+document.querySelectorAll('[data-who]').forEach(b=>b.onclick=()=>{who=b.dataset.who;yr=0;def()});
+$('defGo').onclick=()=>{yr=Math.min(2,yr+1);def()}; $('defR').onclick=()=>{yr=0;def()}; def();
+$('mC').onclick=()=>fbSet('mF',checkIn($('m2y'),39326,.01),'B = 35,000(1 + 0.06)<sup>2</sup> = 35,000(1.06)<sup>2</sup> = 39,326. Martin owes $4326 more without spending a cent.','Use B = P<sub>0</sub>(1 + r)<sup>t</sup> with P<sub>0</sub> = 35,000, r = 0.06 and t = 2.');
+$('lC').onclick=()=>fbSet('lF',checkIn($('lo'),7462.35,.02),'B = 51,500(1.07)<sup>2</sup> = 58,962.35. The additional interest is 58,962.35 − 51,500.00 = $7462.35.','Find the new balance with B = P<sub>0</sub>(1 + r)<sup>t</sup>, then subtract the original $51,500 to get only the interest.');
+const LAD=[['She can spend more of her income on purchases now','A'],['Her loan keeps accruing interest for two years','D'],['She will eventually have to pay back the extra interest','D'],['Paying now leaves less money for other items, but avoids the extra interest','P']];
+sortRows('lad',LAD,[['A','Advantage of deferring'],['D','Disadvantage of deferring'],['P','About paying immediately']]);
+$('ladC').onclick=()=>{ const n=sortCheck('lad',LAD,r=>r[1]); fbSet('ladF',n===LAD.length,'Deferment lets Lola spend more now, but her loan keeps growing during the two years and she pays that interest back later. Paying immediately leaves less to spend, but avoids the additional interest.',`${n} of ${LAD.length} sorted correctly.`); };
+/* Talk the Talk */
+$('ttC').onclick=()=>{ const w1=$('w1').value==='Mr. Smith', w2=$('w2').value==='Mrs. Smith'; ['w1','w2'].forEach((id,i)=>$(id).style.borderColor=$(id).value?([w1,w2][i]?'#0B7A4B':'#B42318'):'');
+ const a=checkIn($('s1'),218052,.5),b=checkIn($('s2'),279801,.5),c=checkIn($('s3'),61749,.5);
+ fbSet('ttF',w1&&w2&&a&&b&&c,'Mr. Smith worries about the high payment of Option 2. Mrs. Smith wants the house paid off sooner. Option 2: (1211.40)(12)(15) = $218,052. Option 1: (932.67)(12)(25) = $279,801. Difference: $61,749.',`${!w1||!w2?'Who wants which option? Who would worry about a high monthly payment? ':''}${!a||!b?'Total = monthly payment × 12 × years. Mrs. Smith wants Option 2. ':''}${a&&b&&!c?'Subtract the two totals.':''}`); };
+</script></body></html>
