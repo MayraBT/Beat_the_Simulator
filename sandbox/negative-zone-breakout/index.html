@@ -53,11 +53,11 @@ svg text{font-family:inherit}
 </div>
 
 <section class="card" id="lab">
- <h2>Counter Lab</h2><p class="sub">Build the first number, then add or take away counters for the second. Positives, negatives and zero pairs each have their own row. Tap a counter to take it away.</p>
+ <h2>Counter Lab</h2><p class="sub">Build the first number, then add or take away counters for the second. Positives, negatives and zero pairs each have their own row. Tap a counter to take it away. Press <b>Match zero pairs</b> to pair up positives with negatives, then <b>Remove zero pairs</b> to clear them and read what is left.</p>
  <div class="task" id="labTask"></div>
  <div class="row">
   <button class="btn alt" onclick="addC('p')">+ positive</button><button class="btn alt" onclick="addC('n')">+ negative</button>
-  <button class="btn alt" onclick="addZ()">+ zero pair</button><button class="btn alt" onclick="clearMat()">Clear</button>
+  <button class="btn alt" onclick="addZ()">+ zero pair</button><button class="btn alt" onclick="clearMat()">Clear</button><button class="btn" id="matchZ" onclick="matchZ()">Match zero pairs</button><button class="btn alt" id="clearZ" onclick="clearZ()">Remove zero pairs</button>
  </div>
  <div class="mat" id="mat" style="display:block"></div>
  <div class="row" style="margin-top:10px"><label>My answer <input id="labAns" style="width:90px;font-size:18px;padding:6px;border:2px solid #C9D3DF;border-radius:8px" inputmode="numeric"></label>
@@ -114,7 +114,12 @@ function addC(c){ if(cP+cN+2*cZ.length>=40) return; if(c==='p')cP++; else cN++; 
 function addZ(){ if(cP+cN+2*cZ.length>=40) return; cZ.push({p:true,n:true}); renderMat() }
 function rmP(){ cP=Math.max(0,cP-1); renderMat() } function rmN(){ cN=Math.max(0,cN-1); renderMat() }
 function rmZ(i,c){ cZ[i][c]=false; if(!cZ[i].p&&!cZ[i].n) cZ.splice(i,1); renderMat() }
-function clearMat(){ cP=0;cN=0;cZ=[];renderMat() }
+function clearMat(){ cP=0;cN=0;cZ=[];renderMat();zMsg('') }
+function zMsg(t){ let m=$("zMsg"); if(!m){ m=document.createElement('div'); m.id='zMsg'; m.style.cssText='font-weight:700;color:#0E7A70;margin:6px 2px;min-height:22px'; $("mat").after(m); } m.textContent=t; }
+function matchZ(){ const k=Math.min(cP,cN); if(!k){ zMsg(cP||cN?'No zero pairs to match: there are only '+(cP?'positives':'negatives')+' left.':'Build the problem on the mat first.'); return; }
+ cP-=k; cN-=k; for(let i=0;i<k;i++) cZ.push({p:true,n:true}); renderMat(); zMsg('Matched '+k+' zero pair'+(k>1?'s':'')+'. Each zero pair is worth 0.'); }
+function clearZ(){ const full=cZ.filter(z=>z.p&&z.n).length; if(!full){ zMsg('There are no zero pairs to remove.'); return; }
+ cZ=cZ.filter(z=>!(z.p&&z.n)); renderMat(); const v=cP-cN; zMsg('Removed '+full+' zero pair'+(full>1?'s':'')+'. What is left: '+(cP?cP+' positive'+(cP>1?'s':''):cN?cN+' negative'+(cN>1?'s':''):'nothing')+'.'); }
 function newLab(){ const a=R(-8,8)||3, b=R(-8,8)||-4, op=Math.random()<.5?'+':'−';
  lab={a,b,op,ans: op==='+'?a+b:a-b}; $("labTask").innerHTML=neg(a)+' '+op+' '+par(b)+' = ?'; $("labAns").value=""; $("labFb").textContent=""; clearMat(); }
 function checkLab(){ const v=parseInt(($("labAns").value||"").replace("−","-")); const ok=v===lab.ans;
