@@ -82,6 +82,7 @@ table.loc{border-collapse:collapse;width:100%;font-size:16.5px}table.loc td,tabl
 table.loc td:first-child{font-weight:800;cursor:pointer;color:var(--teal-d)}table.loc tr.cur td{background:#FFF8E5}
 table.loc input{width:74px;font:700 16.5px 'DM Sans';padding:3px 5px;border:2px solid var(--line);border-radius:6px;text-align:center}
 .region{display:grid;grid-template-columns:90px 1fr;gap:4px 8px;align-items:center;font-size:16.5px}
+.howto{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;border:2px solid var(--gold);background:#FFF8E5;border-radius:10px;padding:8px 12px;margin-top:10px;font-size:15.5px}.howto>b{width:100%;font-size:13px;letter-spacing:.08em;color:var(--navy)}.howto i{font-style:normal;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--navy);color:#fff;font-weight:800;font-size:13px;margin-right:6px}
 </style></head><body>
 <header><div class="lnum">4</div><div><h1>Four Is Better Than One · Extending the Coordinate Plane</h1><p>Interactive whole-group lesson · Getting Started and Activity 4.1</p></div>
 <div class="src">Adapted from Carnegie Learning, Grade 6 Accelerated<br>Module 3 · Topic 1 · Lesson 4 · Beat the Simulator Mission 3B<br><a href="../" style="color:var(--teal-d);font-weight:800">← All Tier 1 lessons</a></div></header>
@@ -104,7 +105,8 @@ table.loc input{width:74px;font:700 16.5px 'DM Sans';padding:3px 5px;border:2px 
 
 <section class="panel" id="a1" hidden>
  <div class="acthead"><div class="n">ACTIVITY<b>4.1</b></div><div class="t">Human Coordinate Plane</div></div>
- <div class="rules">Your teacher is going to direct students to stand at certain locations on the human coordinate plane. <b>1.</b> For each student, plot and label the point where the student is standing. Then record the coordinates of that point in the table. <span class="hint">Click a student’s letter to send them out.</span></div>
+ <div class="rules">Your teacher is going to direct students to stand at certain locations on the human coordinate plane. <b>1.</b> For each student, plot and label the point where the student is standing. Then record the coordinates of that point in the table.</div>
+ <div class="howto"><b>HOW TO PLAY</b><span><i>1</i>Tap a student’s letter in the Question 1 table.</span><span><i>2</i>Watch the student walk from the origin: left or right first, then up or down.</span><span><i>3</i>Type the coordinates in that student’s Location box.</span></div>
  <div class="grid">
   <div><div class="stage"><svg id="hsv" viewBox="0 0 900 600"></svg></div>
    <div class="ctrls"><span class="mode" id="hmode"><button aria-pressed="true" data-m="dir">Teacher directs (Q1)</button><button aria-pressed="false" data-m="cond">Students choose (Q4)</button></span><button class="btn alt" id="hClear">Clear the plane</button></div>
@@ -223,7 +225,7 @@ nav button .ck{color:#0B7A4B;font-weight:800;margin-left:6px}`;document.head.app
   const fbs=[...panel.querySelectorAll('.fb'),...[...panel.querySelectorAll('[data-q]')].filter(r=>!(r.nextElementSibling&&r.nextElementSibling.classList.contains('fb'))&&!r.parentElement.querySelector('.fb')),...panel.querySelectorAll('[data-task-ok],[data-task-text],[data-task-chips]')];
   if(!fbs.length) return;
   const isDone=f=>{ if(f.hasAttribute('data-q')) return !!f.querySelector('.opt.right'); if(f.hasAttribute('data-task-text')) return f.textContent.includes(f.dataset.taskText);
-   if(f.hasAttribute('data-task-chips')){ const c=f.querySelectorAll('.chip'); return c.length>0&&[...c].every(x=>x.classList.contains('done')); } return !!f.querySelector('.ok'); };
+   if(f.hasAttribute('data-task-chips')){ const c=f.querySelectorAll(f.dataset.taskChips||'.chip'); return c.length>0&&[...c].every(x=>x.classList.contains('done')); } return !!f.querySelector('.ok'); };
   const tab=tabs.find(b=>b.dataset.p===panel.id), ti=tabs.indexOf(tab), next=tabs[ti+1];
   let name=(tab?tab.textContent:'this activity').split(' · ')[0].trim(); if(/^\d/.test(name)) name='Activity '+name;
   const bar=document.createElement('div');bar.className='donebar';bar.setAttribute('role','status');bar.setAttribute('aria-live','polite');

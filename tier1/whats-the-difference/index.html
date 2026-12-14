@@ -42,7 +42,7 @@ table.q tr.cur td{background:#FFF8E5}
 table.q tr:hover td:first-child{color:var(--teal-d)}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .chip{all:unset;cursor:pointer;border:2px solid var(--line);border-radius:10px;padding:8px 13px;font-weight:800;font-size:17px;background:#fff}
-.chip.cur{border-color:var(--teal);background:var(--tl)}.chip.done{border-color:#9ED7B4;background:#F1FAF4}
+.chip.cur{border-color:var(--teal);background:var(--tl)}.chip.done{border-color:#9ED7B4;background:#F1FAF4} table.q tr.qrow td:first-child{cursor:pointer;color:var(--teal-d);text-decoration:underline;text-underline-offset:3px;white-space:nowrap} table.q tr.qrow td:first-child::before{content:"▶ ";font-size:.8em;display:inline-block} table.q tr.done td{background:#F1FAF4} table.q tr.done td:first-child::before{content:"✓ ";color:#0B7A4B} #bNext[hidden]{display:none} .tip{font-size:14px;color:var(--mute);margin:-2px 0 4px} .howto{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;border:2px solid var(--gold);background:#FFF8E5;border-radius:10px;padding:8px 12px;margin-top:10px;font-size:15.5px}.howto>b{width:100%;font-size:13px;letter-spacing:.08em;color:var(--navy)}.howto i{font-style:normal;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--navy);color:#fff;font-weight:800;font-size:13px;margin-right:6px}
 .chip:focus-visible{outline:2px solid var(--teal)}
 .side h3{margin:12px 0 4px;font-size:15.5px;letter-spacing:.08em;color:var(--mute)}
 .mode{display:inline-flex;border:2px solid var(--line);border-radius:10px;overflow:hidden}
@@ -75,6 +75,7 @@ input.ans{width:80px;font-size:20px;padding:6px 8px;border:2px solid var(--line)
     <li>Start at zero and walk to the value of the first term.</li>
     <li>To show subtraction, turn to face down the number line, toward the lesser negative numbers.</li>
     <li>Walk <b>forward</b> if subtracting a positive number, or walk <b>backward</b> if subtracting a negative number.</li></ol></div>
+   <div class="howto"><b>HOW TO PLAY</b><span><i>1</i>Pick a problem from Question 1 or Question 4 (it starts on 1 − 3).</span><span><i>2</i>Press the numbered buttons under the number line in order to move the walker.</span><span><i>3</i>Press <b>Final location</b>. The table fills in, then press <b>Next problem</b>.</span></div>
    <div style="display:flex;align-items:center;gap:12px;margin-top:12px;flex-wrap:wrap"><span class="prob" id="wProb">1 − 3</span>
     <span class="mode" role="group" aria-label="Who drives"><button aria-pressed="true" id="mStudent">Class drives</button><button aria-pressed="false" id="mDemo">Teacher demo</button></span></div>
    <div class="stage"><svg id="wsvg" viewBox="0 0 1000 315" aria-label="Number line with a walker"></svg></div>
@@ -84,13 +85,13 @@ input.ans{width:80px;font-size:20px;padding:6px 8px;border:2px solid var(--line)
     <button class="btn alt" id="bFwd" disabled>3 · Step forward</button>
     <button class="btn alt" id="bBack" disabled>3 · Step backward</button>
     <button class="btn gold" id="bLand" disabled>Final location</button>
-    <button class="btn alt" id="bReset">Start over</button>
+    <button class="btn alt" id="bReset">Start over</button><button class="btn gold" id="bNext" hidden>Next problem →</button>
    </div>
    <div class="msg" id="wMsg" aria-live="polite"></div>
   </div>
   <div class="side">
    <h3>QUESTION 1 · COMPLETE THE TABLE</h3>
-   <table class="q" id="q1"><tr><th>Problem</th><th>Where you start</th><th>Direction you face</th><th>Walk backward or forward</th><th>Final location</th></tr></table>
+   <div class="tip">Tap a problem to walk it.</div><table class="q" id="q1" data-task-chips="tr.qrow"><tr><th>Problem</th><th>Where you start</th><th>Direction you face</th><th>Walk backward or forward</th><th>Final location</th></tr></table>
    <h3>QUESTION 4 · COMPLETE EACH NUMBER SENTENCE</h3>
    <div class="chips" id="q4" data-task-chips></div>
    <h3>MAKE UP YOUR OWN</h3>
@@ -165,7 +166,7 @@ async function move(units,dir){ // dir: +1 forward, -1 backward (relative to fac
  const w=$('walker'); w.classList.add('walking'); for(let i=0;i<units;i++){ const from=W.pos; W.pos+=W.face*dir; placeWalker(); trail(); await sleep(520);} w.classList.remove('walking'); }
 function setBtns(){ $('bStart').disabled=W.stage!==0||busy; $('bTurn').disabled=W.stage!==1||busy; $('bFwd').disabled=$('bBack').disabled=W.stage!==2||busy; $('bLand').disabled=W.stage!==2||W.steps===0||busy; }
 function msg(t,c){ $('wMsg').innerHTML=t?`<span class="${c||'hint'}">${t}</span>`:''; }
-function load(a,b,ref){ W={a,b,pos:0,face:1,stage:0,steps:0,dir:0,ref}; $('wProb').textContent=`${f(a)} − ${p(b)}`; drawW(); msg('Step 1: start at zero. Walk to the first number, '+f(a)+'.'); setBtns();
+function load(a,b,ref){ W={a,b,pos:0,face:1,stage:0,steps:0,dir:0,ref}; if($('bNext')) $('bNext').hidden=true; $('wProb').textContent=`${f(a)} − ${p(b)}`; drawW(); msg('Step 1: start at zero. Walk to the first number, '+f(a)+'.'); setBtns();
  document.querySelectorAll('#q1 tr,.chip').forEach(x=>x.classList.remove('cur')); if(ref) ref.classList.add('cur'); if(demo) runDemo(); }
 async function stepStart(){ busy=true; setBtns(); const a=W.a; if(a!==0){ W.face=a>0?1:-1; placeWalker(); await sleep(250); await move(Math.abs(a),1); }
  W.stage=1; trail(); fill(0,f(a)); busy=false; setBtns(); msg('Step 2: we are subtracting. Turn to face down the number line, toward the negative numbers.'); }
@@ -178,14 +179,17 @@ function land(){ const want=W.b>0?1:-1, need=Math.abs(W.b), end=W.a-W.b;
  if(W.dir!==want){ msg(`Check the rule: walk ${want>0?'forward':'backward'} when subtracting a ${want>0?'positive':'negative'} number. Start over and try again.`,'no'); return; }
  if(W.steps!==need){ msg(`Right direction. How many units does ${p(W.b)} tell you to walk? You walked ${W.steps}.`,'no'); return; }
  fill(2,want>0?'forward':'backward'); fill(3,f(end)); W.stage=3; setBtns(); msg(`${f(W.a)} − ${p(W.b)} = ${f(end)}. The walker ended at ${f(end)}.`,'ok');
- if(W.ref&&W.ref.classList.contains('chip')){ W.ref.classList.add('done'); W.ref.textContent=`${f(W.a)} − ${p(W.b)} = ${f(end)}`; } }
+ if(W.ref&&W.ref.classList.contains('chip')){ W.ref.classList.add('done'); W.ref.textContent=`${f(W.a)} − ${p(W.b)} = ${f(end)}`; }
+ if(W.ref&&W.ref.tagName==='TR') W.ref.classList.add('done'); showNext(); }
+function nextTarget(){ return [...document.querySelectorAll('#q1 tr.qrow'),...document.querySelectorAll('#q4 .chip')].find(x=>!x.classList.contains('done')&&x!==W.ref); }
+function showNext(){ const n=nextTarget(), b=$('bNext'); if(!n){ b.hidden=true; msg('Every problem in Questions 1 and 4 is done. Try making up your own!','ok'); return; } b.hidden=false; b.textContent='Next problem: '+(n.tagName==='TR'?n.children[0].textContent:n.textContent.replace(' = ?','').replace(/^[a-h]\. /,''))+' →'; b.onclick=()=>{ if(n.tagName==='TR') n.children[0].click(); else n.click(); }; }
 function fill(col,val){ if(!W.ref||W.ref.tagName!=='TR') return; W.ref.children[col+1].textContent=val; }
 async function runDemo(){ await sleep(400); await stepStart(); await sleep(500); await stepTurn(); await sleep(500); const d=W.b>0?1:-1; for(let i=0;i<Math.abs(W.b);i++) await step(d); await sleep(300); land(); }
 $('bStart').onclick=stepStart; $('bTurn').onclick=stepTurn; $('bFwd').onclick=()=>step(1); $('bBack').onclick=()=>step(-1); $('bLand').onclick=land;
 $('bReset').onclick=()=>{ const r=W.ref; if(r&&r.tagName==='TR') [1,2,3,4].forEach(i=>r.children[i].textContent=''); load(W.a,W.b,r); };
 $('mStudent').onclick=()=>{demo=false;$('mStudent').setAttribute('aria-pressed',true);$('mDemo').setAttribute('aria-pressed',false)};
 $('mDemo').onclick=()=>{demo=true;$('mDemo').setAttribute('aria-pressed',true);$('mStudent').setAttribute('aria-pressed',false); if(W.stage===0) runDemo()};
-Q1.forEach(([a,b])=>{ const tr=document.createElement('tr'); tr.innerHTML=`<td tabindex="0">${f(a)} − ${p(b)}</td><td></td><td></td><td></td><td></td>`; tr.children[0].onclick=()=>load(a,b,tr); tr.children[0].onkeydown=e=>{if(e.key==='Enter')load(a,b,tr)}; $('q1').appendChild(tr); });
+Q1.forEach(([a,b])=>{ const tr=document.createElement('tr'); tr.className='qrow'; tr.innerHTML=`<td tabindex="0">${f(a)} − ${p(b)}</td><td></td><td></td><td></td><td></td>`; tr.children[0].onclick=()=>load(a,b,tr); tr.children[0].onkeydown=e=>{if(e.key==='Enter')load(a,b,tr)}; $('q1').appendChild(tr); });
 Q4.forEach(([a,b],i)=>{ const c=document.createElement('button'); c.className='chip'; c.textContent=`${'abcdefgh'[i]}. ${f(a)} − ${p(b)} = ?`; c.onclick=()=>load(a,b,c); $('q4').appendChild(c); });
 $('ownGo').onclick=()=>{ const a=parseInt($('ownA').value.replace('−','-')), b=parseInt($('ownB').value.replace('−','-')); if(isNaN(a)||isNaN(b)||Math.abs(a)>10||Math.abs(a-b)>10||b===0){ msg('Pick numbers so the walk stays between −10 and 10.','no'); return;} load(a,b,null); };
 load(1,3,$('q1').children[1]);
@@ -264,7 +268,7 @@ nav button .ck{color:#0B7A4B;font-weight:800;margin-left:6px}`;document.head.app
   const fbs=[...panel.querySelectorAll('.fb'),...[...panel.querySelectorAll('[data-q]')].filter(r=>!(r.nextElementSibling&&r.nextElementSibling.classList.contains('fb'))&&!r.parentElement.querySelector('.fb')),...panel.querySelectorAll('[data-task-ok],[data-task-text],[data-task-chips]')];
   if(!fbs.length) return;
   const isDone=f=>{ if(f.hasAttribute('data-q')) return !!f.querySelector('.opt.right'); if(f.hasAttribute('data-task-text')) return f.textContent.includes(f.dataset.taskText);
-   if(f.hasAttribute('data-task-chips')){ const c=f.querySelectorAll('.chip'); return c.length>0&&[...c].every(x=>x.classList.contains('done')); } return !!f.querySelector('.ok'); };
+   if(f.hasAttribute('data-task-chips')){ const c=f.querySelectorAll(f.dataset.taskChips||'.chip'); return c.length>0&&[...c].every(x=>x.classList.contains('done')); } return !!f.querySelector('.ok'); };
   const tab=tabs.find(b=>b.dataset.p===panel.id), ti=tabs.indexOf(tab), next=tabs[ti+1];
   let name=(tab?tab.textContent:'this activity').split(' · ')[0].trim(); if(/^\d/.test(name)) name='Activity '+name;
   const bar=document.createElement('div');bar.className='donebar';bar.setAttribute('role','status');bar.setAttribute('aria-live','polite');
