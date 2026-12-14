@@ -39,6 +39,7 @@ table.tt{border-collapse:collapse;margin:8px 0}table.tt th,table.tt td{border:1p
 .p-g{background:#D6F0E6;color:#0B7A4B}.p-n{background:#FCEBC5;color:#7a5600}
 .seg{display:flex;gap:6px;flex-wrap:wrap}.seg button{flex:1;min-width:84px;border:2px solid #C9D3DF;border-radius:10px;background:#fff;padding:8px;font-family:inherit;font-size:14px;cursor:pointer}
 .seg button.sel{border-color:var(--navy);background:var(--mist);font-weight:800}
+.today{font-weight:900;font-size:30px;color:var(--navy);line-height:1.1}.basein{display:flex;align-items:center;gap:6px;font-weight:800;font-size:18px}.basein input{width:84px;font-weight:800;font-size:20px;font-family:inherit;padding:6px 8px;border:2px solid #C9D3DF;border-radius:10px;text-align:center}.basein input:focus{border-color:var(--navy);outline:none}.nb{border:0;background:none;color:#5B6778;text-decoration:underline;cursor:pointer;font-family:inherit;font-size:13px;padding:0;margin-top:4px}.goalline{margin-top:6px;background:#FFF5DC;border:2px solid var(--gold);border-radius:10px;padding:8px 12px;font-weight:800;color:var(--navy)}
 .big{font-size:44px;font-weight:900;color:var(--navy)}.center{text-align:center}
 .exitbtn{all:unset;cursor:pointer;color:#fff;font-weight:700;font-size:14px;border:2px solid #ffffff40;border-radius:10px;padding:6px 12px}.exitbtn:hover,.exitbtn:focus-visible{background:#ffffff1a;border-color:#ffffff80}
 .back{all:unset;cursor:pointer;color:#0E7A70;font-weight:700;font-size:14px;margin-bottom:8px;display:inline-block}.back:hover,.back:focus-visible{text-decoration:underline}
@@ -96,8 +97,8 @@ table.pct{width:100%;border-collapse:collapse;background:#fff;font-size:14px}tab
 </section>
 
 <section id="s3" class="card hide">
- <h2>Record your growth</h2>
- <p class="sub">Look at your Player Card. For each SE, tap how you did on that SE on the simulator. You earn 10 XP for every SE where today beats the simulator.</p>
+ <h2>Did you beat your base score?</h2>
+ <p class="sub">Turn your Player Card over to your Growth Tracker. For each SE, type your base score: your simulator percent in the <b>My base score</b> column. Beat it today and you earn 10 XP for you and your squad.</p>
  <div id="grow"></div>
  <div style="margin-top:16px"><button class="btn gold" id="submit" disabled>Turn in and record growth</button></div>
 </section>
@@ -135,7 +136,7 @@ $("start").onclick=()=>{
  try{localStorage.setItem("ss_pid",$("pid").value.trim())}catch(e){}
  $("s1").classList.add("hide");$("s2").classList.remove("hide");$("exitBtn").classList.remove("hide");window.scrollTo(0,0);
  const maxPts=T.items.reduce((a,q)=>a+(q.pts||1),0);
- $("mtitle").textContent=T.title;$("mmeta").textContent=T.date+" · "+[...new Set(T.items.map(i=>i.se))].join(", ")+" · "+maxPts+" points";
+ $("mtitle").textContent=T.title;$("mmeta").innerHTML=T.date+" · "+[...new Set(T.items.map(i=>i.se))].join(", ")+" · "+maxPts+" points"+'<div class="goalline">🎯 Your mission: beat your base score on '+[...new Set(T.items.map(i=>i.se))].join(", ")+'. Your base score is your simulator percent for each SE, on the back of your Player Card.</div>';
  answers=T.items.map(q=>blank(q));
  $("qs").innerHTML=T.items.map((q,i)=>'<div class="q" id="q'+i+'"><div><span class="qn">'+(i+1)+'</span><span class="se">'+q.se+'</span><span class="ptag">'+(q.pts||1)+' point'+((q.pts||1)>1?'s':'')+'</span><span class="ttype">'+TYPE[q.type]+'</span></div><div class="stem">'+stemHTML(q,i)+'</div>'+body(q,i)+'<div class="fb" id="fb'+i+'"></div></div>').join("");
  T.items.forEach((q,i)=>wire(q,i));
@@ -233,18 +234,20 @@ $("check").onclick=()=>{
  T.items.forEach((q,i)=>{const o=perSE[q.se]||(perSE[q.se]={pts:0,max:0,miss:[]});o.pts+=results[i];o.max+=(q.pts||1);if(results[i]<(q.pts||1))o.miss.push(i+1);});
  const ses=Object.keys(perSE);
  $("grow").innerHTML=ses.map(se=>{const o=perSE[se];const pct=Math.round(100*o.pts/o.max);
-  return '<div class="growrow" data-se="'+se+'" data-today="'+pct+'"><div><b>'+se+'</b><br><span class="note">Today: '+o.pts+' of '+o.max+' points</span></div><div><div class="note" style="margin-bottom:4px">My simulator result on '+se+'</div><div class="seg">'+
-  [["Missed it",0],["Partly",50],["Got it",100]].map(o=>'<button data-v="'+o[1]+'">'+o[0]+'</button>').join("")+'</div></div><div class="gstat note">Choose your simulator result</div></div>'}).join("");
+  return '<div class="growrow" data-se="'+se+'" data-today="'+pct+'"><div><b>'+se+'</b><div class="today">'+pct+'%</div><span class="note">today · '+o.pts+' of '+o.max+' point'+(o.max>1?'s':'')+'</span></div><div><div class="note" style="margin-bottom:4px">My base score on '+se+'</div><label class="basein"><input inputmode="numeric" maxlength="3" aria-label="My base score on '+se+'"> %</label><button class="nb" type="button">My card has no percent for this SE</button></div><div class="gstat note">Type your base score</div></div>'}).join("");
  sim={};
- document.querySelectorAll(".growrow").forEach(row=>row.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{
-  row.querySelectorAll(".seg button").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");
-  const se=row.dataset.se, today=+row.dataset.today, v=+b.dataset.v; sim[se]=v;
-  row.querySelector(".gstat").innerHTML= today>v?'<span class="pill p-g">Gain! +10 XP</span>':(today===100&&v===100?'<span class="pill p-g">Held mastery</span>':'<span class="pill p-n">Not yet: keep going</span>');
-  $("submit").disabled=Object.keys(sim).length<ses.length; updXP();
- }));
+ document.querySelectorAll(".growrow").forEach(row=>{ const inp=row.querySelector("input"), st=row.querySelector(".gstat"), se=row.dataset.se, today=+row.dataset.today;
+  const show=()=>{ const raw=inp.value.replace(/[^0-9]/g,""); if(inp.value!==raw) inp.value=raw;
+   if(raw===""){ delete sim[se]; st.innerHTML="Type your base score"; }
+   else { const v=Math.min(100,+raw); sim[se]=v; const d=today-v;
+    st.innerHTML= d>0?'<span class="pill p-g">★ You beat your base score: '+today+'% beats '+v+'%! +10 XP</span>':(today===100&&v===100?'<span class="pill p-g">Held 100%: mastery stays</span>':v===100?'<span class="pill p-n">Not yet: get back to 100% next time</span>':d===0?'<span class="pill p-n">Tied your base score of '+v+'%. Go higher next time!</span>':'<span class="pill p-n">Not yet: score higher than '+v+'% to beat it</span>'); }
+   $("submit").disabled=Object.keys(sim).length<ses.length; updXP(); };
+  inp.oninput=show;
+  row.querySelector(".nb").onclick=()=>{ inp.value=""; sim[se]=null; st.innerHTML='<span class="pill p-n">No base score yet. Ask your teacher for it. Today counts as your base score.</span>'; $("submit").disabled=Object.keys(sim).length<ses.length; updXP(); };
+ });
  $("s3").classList.remove("hide"); updXP(); $("s3").scrollIntoView({behavior:"smooth"});
 };
-function calc(){ const points=results.reduce((a,b)=>a+b,0); const grown=Object.entries(sim).filter(([se,v])=>{const r=document.querySelector('.growrow[data-se="'+se+'"]');return +r.dataset.today>v}).map(x=>x[0]);
+function calc(){ const points=results.reduce((a,b)=>a+b,0); const grown=Object.entries(sim).filter(([se,v])=>{const r=document.querySelector('.growrow[data-se="'+se+'"]');return v!=null&&+r.dataset.today>v}).map(x=>x[0]);
  return {points, grown, xp: points*10+5+grown.length*10}; }
 function updXP(){ $("xpBadge").textContent="XP "+calc().xp; }
 $("submit").onclick=async()=>{
@@ -256,13 +259,14 @@ $("submit").onclick=async()=>{
  $("s2").classList.add("hide");$("s3").classList.add("hide");$("s4").classList.remove("hide");window.scrollTo(0,0);
  $("finalXP").textContent="+"+c.xp+" XP";
  const pct=Math.round(100*c.points/maxPts);
- $("finalLine").innerHTML=c.points+" of "+maxPts+" points"+(isBoss?" · "+pct+"%":"")+" · gains on "+c.grown.length+" SE"+(c.grown.length===1?"":"s");
- const rows=Object.entries(per).map(([se,o])=>{const gain=o.today>o.sim, miss=perSE[se].miss;
-  return '<tr><td><b>'+se+'</b></td><td class="c">'+o.pts+' / '+o.max+'</td><td class="c">'+(gain?'<span class="pill p-g">★ Gain</span>':o.today===100?'<span class="pill p-g">Held</span>':'<span class="pill p-n">Miss</span>')+'</td><td>'+(miss.length?'Redo item'+(miss.length>1?'s ':' ')+miss.join(', ')+': '+fr(first(whyFor(T.items[miss[0]-1],answers[miss[0]-1]))||'see the review below'):'All points earned')+'</td></tr>'}).join("");
+ $("finalLine").innerHTML="<b>"+pct+"%</b> · "+c.points+" of "+maxPts+" points · "+(c.grown.length?"beat your base score on "+c.grown.length+" SE"+(c.grown.length===1?"":"s"):"base scores still to beat");
+ const rows=Object.entries(per).map(([se,o])=>{const has=o.sim!=null, gain=has&&o.today>o.sim, miss=perSE[se].miss;
+  return '<tr><td><b>'+se+'</b></td><td class="c"><b style="font-size:17px">'+o.today+'%</b><br><span class="note">'+o.pts+' / '+o.max+' pts</span></td><td class="c">'+(has?o.sim+'%':'—')+'</td><td class="c">'+(gain?'<span class="pill p-g">★ Beat it</span>':has&&o.today===100&&o.sim===100?'<span class="pill p-g">Held 100%</span>':!has?'<span class="pill p-n">New base</span>':'<span class="pill p-n">Not yet</span>')+'</td><td>'+(miss.length?'Redo item'+(miss.length>1?'s ':' ')+miss.join(', ')+': '+fr(first(whyFor(T.items[miss[0]-1],answers[miss[0]-1]))||'see the review below'):'All points earned')+'</td></tr>'}).join("");
  $("finalGrowth").innerHTML='<div class="pcard"><div class="pch">✏️ WRITE THIS ON YOUR PLAYER CARD</div>'+
-  '<div class="pcf"><div><span class="note">Front · Quest Log</span><b>'+(isBoss?'My score: '+pct+'%':'Exit ticket: '+c.points+' / '+maxPts)+'</b></div><div><span class="note">XP</span><b>+'+c.xp+'</b></div><div><span class="note">SEs I grew</span><b>'+(c.grown.length?c.grown.join(', '):'none yet')+'</b></div></div>'+
-  '<div class="note" style="margin:8px 0 4px">Back · Growth Tracker: write the points in the '+(isBoss?'Boss Battle':'Exit Ticket')+' column. Star ★ every gain.</div>'+
-  '<table class="pct"><tr><th>SE</th><th>Points</th><th>Gain or miss</th><th>What to fix</th></tr>'+rows+'</table></div>';
+  '<div class="pcf"><div><span class="note">Front · Quest Log</span><b>'+(isBoss?'Boss Battle: ':'Exit ticket: ')+pct+'%</b></div><div><span class="note">XP</span><b>+'+c.xp+'</b></div><div><span class="note">SEs where I beat my base score</span><b>'+(c.grown.length?c.grown.join(', '):'none yet')+'</b></div></div>'+
+  '<div class="note" style="margin:8px 0 4px">Growth Tracker: write today\'s percent in the '+(isBoss?'Boss Battle':'Exit Ticket')+' column. Star ★ every SE where you beat your base score.</div>'+
+  '<table class="pct"><tr><th>SE</th><th>Today</th><th>Base score</th><th>Did I beat it?</th><th>What to fix</th></tr>'+rows+'</table>'+
+  (c.grown.length<Object.keys(per).length?'<div class="goalline">🎯 Every SE still below its base score is your target for the next mission.</div>':'<div class="goalline">🏆 You beat your base score on every SE today. New goal: beat today.</div>')+'</div>';
  // keep the item review visible below the card
  $("s2").classList.remove("hide");$("s2").querySelector('#check').classList.add('hide');$("s2").querySelectorAll('[data-home]').forEach(b=>b.classList.add('hide'));$("mtitle").textContent="Review: "+T.title;
  $("s4").after($("s2"));
