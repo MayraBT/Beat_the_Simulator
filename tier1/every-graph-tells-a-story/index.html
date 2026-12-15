@@ -76,6 +76,7 @@ select.sel{font:700 16.5px 'DM Sans';padding:5px 6px;border:2px solid var(--line
 .card{border:2px dashed #B9C4D0;border-radius:10px;background:#fff;padding:6px;cursor:pointer;text-align:center;min-height:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800}
 .card.sel{border:2.5px solid var(--teal);background:var(--tl)}.card.done{border:2px solid #9ED7B4;background:#F4FBF7;cursor:default}.card.bad{animation:shake .35s}
 @keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.howto{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;border:2px solid var(--gold);background:#FFF8E5;border-radius:10px;padding:8px 12px;margin-top:10px;font-size:15.5px}.howto>b{width:100%;font-size:13px;letter-spacing:.08em;color:var(--navy)}.howto i{font-style:normal;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--navy);color:#fff;font-weight:800;font-size:13px;margin-right:6px}
 
 .gcards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}@media(max-width:900px){.gcards{grid-template-columns:repeat(2,1fr)}}
 .gcard{border:2px dashed #B9C4D0;border-radius:10px;background:#fff;padding:4px 6px;cursor:pointer;position:relative}
@@ -96,6 +97,7 @@ select.sel{font:700 16.5px 'DM Sans';padding:5px 6px;border:2px solid var(--line
 <section class="panel" id="a1">
  <div class="acthead"><div class="n">ACTIVITY<b>1.1</b></div><div class="t">Match and Analyze</div></div>
  <div class="rules">In this activity, you will match a specific graph to a real-world problem situation. <b>1.</b> Match each graph with the appropriate scenario. Then label the axes with appropriate quantities and units. Even though only certain points make sense in the situation, you can draw a line to represent the shape of discrete data.</div>
+ <div class="howto"><b>HOW TO PLAY</b><span><i>1</i>Tap a scenario on the right.</span><span><i>2</i>Tap the graph that tells that story.</span><span><i>3</i>Match all six. Each graph gets its labels when you match it.</span></div>
  <div class="grid" style="margin-top:10px">
   <div><div class="gcards" id="gcards"></div><div class="msg" id="mMsg"></div></div>
   <div class="side"><h3>SCENARIOS</h3><div class="scards" id="scards"></div>

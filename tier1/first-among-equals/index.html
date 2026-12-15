@@ -77,6 +77,7 @@ select.sel{font:700 16.5px 'DM Sans';padding:5px 6px;border:2px solid var(--line
 .card{border:2px dashed #B9C4D0;border-radius:10px;background:#fff;padding:6px;cursor:pointer;text-align:center;min-height:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800}
 .card.sel{border:2.5px solid var(--teal);background:var(--tl)}.card.done{border:2px solid #9ED7B4;background:#F4FBF7;cursor:default}.card.bad{animation:shake .35s}
 @keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.howto{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;border:2px solid var(--gold);background:#FFF8E5;border-radius:10px;padding:8px 12px;margin-top:10px;font-size:15.5px}.howto>b{width:100%;font-size:13px;letter-spacing:.08em;color:var(--navy)}.howto i{font-style:normal;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--navy);color:#fff;font-weight:800;font-size:13px;margin-right:6px}
 
 .cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}@media(max-width:900px){.cards3{grid-template-columns:1fr}}
 .sw{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;font-size:17px;line-height:1.45}
@@ -102,6 +103,7 @@ select.sel{font:700 16.5px 'DM Sans';padding:5px 6px;border:2px solid var(--line
 <section class="panel" id="a1">
  <div class="acthead"><div class="n">ACTIVITY<b>1.1</b></div><div class="t">Using Substitution to Understand Equality</div></div>
  <div class="rules">An <b>equation</b> is a statement of equality between two expressions. One way to determine an unknown number is to rewrite the expressions on both sides of the equals sign until they match. <b>Reflexive Property of Equality:</b> when both sides look exactly the same, their values are equal.</div>
+ <div class="howto"><b>HOW TO PLAY</b><span><i>1</i>Read the three students’ work and tap whose reasoning has an error.</span><span><i>2</i>Pick Question 1, 4 or 5 on the right.</span><span><i>3</i>Use the <b>Move</b> buttons to shift value from one addend to the other until both sides match. Then read the unknown number.</span></div>
  <div class="eqbig" style="margin-top:12px">8 + 4 = ☐ + 5</div>
  <div class="cards3">
   <div class="sw" id="swR"><h4>Rylee</h4>The equals sign tells me to perform the operation on the left.<div class="eq">8 + 4 = 12 + 5</div><div class="eq">12 + 5 = 17</div>The unknown number is 17.</div>
@@ -127,6 +129,7 @@ select.sel{font:700 16.5px 'DM Sans';padding:5px 6px;border:2px solid var(--line
 
 <section class="panel" id="a3" hidden>
  <div class="acthead"><div class="n">ACTIVITY<b>1.3</b></div><div class="t">Using Properties of Equality</div></div>
+ <div class="howto"><b>HOW TO PLAY</b><span><i>1</i>Pick a starting equation (Q1 to Q4).</span><span><i>2</i>Type a number for c, then tap an operation to do the same thing to both sides. The balance stays level.</span><span><i>3</i>Make the equations the counters ask for, then press <b>Check by substitution</b>.</span></div>
  <div class="grid">
   <div>
    <div class="prop"><div><span>Properties of Equality</span><span>For all numbers a, b and c</span></div>
