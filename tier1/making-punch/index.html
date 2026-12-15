@@ -78,8 +78,15 @@ select.sel{font:700 16.5px 'DM Sans';padding:5px 6px;border:2px solid var(--line
 @keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
 
 .peek{display:inline-block;background:var(--gold);color:var(--navy);font-weight:800;font-size:13px;letter-spacing:.08em;border-radius:6px;padding:2px 8px;margin-left:8px;vertical-align:middle}
-.ing{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.ing span{border:2px solid var(--line);border-radius:9px;padding:5px 9px;font-weight:700;font-size:16.5px;cursor:pointer;background:#fff}
-.ing span.p{border-color:#E0A24B;background:#FFF2DE}.ing span.n{border-color:#9AB6D3;background:#EEF4FA}
+.ing{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px;margin-top:6px}
+.ingc{border:2px solid var(--line);border-radius:12px;padding:8px 10px;background:#fff}
+.ingc .nm{font-weight:800;font-size:16.5px;min-height:44px}
+.ingc .bt{display:flex;gap:6px;margin-top:6px}
+.ingc .bt button{flex:1;white-space:nowrap;font:700 13.5px 'DM Sans',sans-serif;border:2px solid var(--line);border-radius:8px;background:#fff;padding:6px 4px;cursor:pointer;color:inherit}
+.ingc .bt button.on.p{border-color:#E0A24B;background:#FFF2DE}
+.ingc .bt button.on.n{border-color:#9AB6D3;background:#EEF4FA}
+.ingc.right{border-color:#9ED7B4;background:#F1FAF4}.ingc.wrong{border-color:#F3B4AE;background:#FFF6F5}
+
 .wrk{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}@media(max-width:900px){.wrk{grid-template-columns:1fr}}
 .wrk>div{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;font-size:17px;line-height:1.6}
 .rt{border-collapse:collapse;font-size:16.5px}.rt td,.rt th{border:1px solid #D5DEE8;padding:3px 6px;text-align:center;min-width:54px}.rt th{background:var(--tl);color:var(--teal-d);font-size:14px}
@@ -93,12 +100,16 @@ select.sel{font:700 16.5px 'DM Sans';padding:5px 6px;border:2px solid var(--line
 <main>
 <section class="panel" id="gs">
  <div class="acthead"><div class="n">GETTING<b>GS</b></div><div class="t">The Pumpkin-iest!</div></div>
- <div class="rules">Paige loves everything pumpkin: pumpkin waffles, pumpkin hand soap, pumpkin chili … Now she’s trying to make the perfect pumpkin smoothie. Click each ingredient to sort it: <b>pumpkin-y</b> or <b>not pumpkin-y</b>.</div>
+ <div class="rules">Paige loves everything pumpkin: pumpkin waffles, pumpkin hand soap, pumpkin chili … Now she’s trying to make the perfect pumpkin smoothie. Which ingredients give the smoothie its pumpkin taste?<ol style="margin:6px 0 0 20px;padding:0"><li>For each ingredient, tap <b>🎃 Pumpkin-y</b> or <b>Not pumpkin-y</b>.</li><li>Press <b>Check my sort</b>.</li><li>Use your sort to answer Questions 1 and 2.</li></ol></div>
  <div class="grid"><div>
   <div class="sec">Pumpkin Smoothie Recipe</div><div class="ing" id="ing"></div>
-  <div class="q"><b class="n">1.</b>What ingredients can Paige <b>increase</b> to make the smoothie more pumpkin-y? Less pumpkin-y?<div class="fb" id="g1"></div></div>
-  <div class="q"><b class="n">2.</b>What ingredients can Paige <b>decrease</b> to make the smoothie more pumpkin-y? Less pumpkin-y?<div class="fb" id="g2"></div></div>
-  <div class="ctrls"><button class="btn alt" id="gShow">Check my sort</button></div>
+  <div class="ctrls"><button class="btn" id="gShow">Check my sort</button></div><div class="fb" id="g0"></div>
+  <div id="gQs" hidden>
+  <div class="q"><b class="n">1.</b>Paige can <b>increase</b> an ingredient.<br>To make the smoothie <b>more</b> pumpkin-y, she should increase…<div class="row" data-q="i1" data-yes="Yes. More pumpkin pie spice or pumpkin puree adds more pumpkin flavor."><button class="opt" data-ok="1">the pumpkin pie spice or pumpkin puree</button><button class="opt" data-why="Adding more banana, milk or ice adds more of a flavor that is not pumpkin.">the banana, milk, ice or other not-pumpkin-y ingredients</button></div><div class="fb"></div>
+  To make it <b>less</b> pumpkin-y, she should increase…<div class="row" data-q="i2" data-yes="Yes. More of the not-pumpkin-y ingredients spreads out the pumpkin taste."><button class="opt" data-why="That would add more pumpkin flavor.">the pumpkin pie spice or pumpkin puree</button><button class="opt" data-ok="1">the banana, milk, ice or other not-pumpkin-y ingredients</button></div><div class="fb"></div></div>
+  <div class="q"><b class="n">2.</b>Paige can <b>decrease</b> an ingredient.<br>To make the smoothie <b>more</b> pumpkin-y, she should decrease…<div class="row" data-q="d1" data-yes="Yes. Using less of the other ingredients leaves the pumpkin taste stronger."><button class="opt" data-why="Less pumpkin means less pumpkin flavor.">the pumpkin pie spice or pumpkin puree</button><button class="opt" data-ok="1">the banana, milk, ice or other not-pumpkin-y ingredients</button></div><div class="fb"></div>
+  To make it <b>less</b> pumpkin-y, she should decrease…<div class="row" data-q="d2" data-yes="Yes. Less spice or puree means less pumpkin flavor."><button class="opt" data-ok="1">the pumpkin pie spice or pumpkin puree</button><button class="opt" data-why="Less of the other ingredients leaves the pumpkin flavor stronger.">the banana, milk, ice or other not-pumpkin-y ingredients</button></div><div class="fb"></div></div>
+  </div>
  </div><div class="side"><h3>ASK</h3><p class="foot" style="font-size:15.5px">Which ingredients contribute to the pumpkin taste? How would decreasing an ingredient make the smoothie more pumpkin-y? How could a unit rate measure “pumpkininess”?</p></div></div>
 </section>
 
@@ -141,10 +152,14 @@ addEventListener('load',()=>{const m=location.hash.match(/tab=(\d+)/);if(m){cons
 tabs(); opts();
 const ING=[['1 banana (¾ cup)',0],['¼ teaspoon pumpkin pie spice',1],['¼ teaspoon cinnamon',0],['1 cup ice',0],['2 tablespoons maple syrup',0],['⅔ cup pumpkin puree',1],['½ cup milk',0],['½ cup vanilla yogurt',0]];
 const st=ING.map(()=>null);
-$('ing').innerHTML=ING.map((x,i)=>`<span data-i="${i}">${x[0].replace('¾',frac(3,4)).replace('¼',frac(1,4)).replace('⅔',frac(2,3)).replace('½',frac(1,2))}</span>`).join('');
-document.querySelectorAll('#ing span').forEach(s=>s.onclick=()=>{ const i=+s.dataset.i; st[i]=st[i]==='p'?'n':'p'; s.className=st[i]; });
-$('gShow').onclick=()=>{ const ok=ING.every((x,i)=>(st[i]==='p')===!!x[1]&&st[i]); if(!ok){ $('g1').innerHTML='<span class="no">Orange = pumpkin-y, blue = not. Sort all eight ingredients.</span>'; return; }
- $('g1').innerHTML='<span class="ok">More pumpkin-y: increase the pumpkin pie spice or pumpkin puree. Less pumpkin-y: increase anything else.</span>'; $('g2').innerHTML='<span class="ok">More pumpkin-y: decrease the banana, cinnamon, maple syrup, milk, ice or yogurt. Less pumpkin-y: decrease the pumpkin ingredients.</span>'; };
+const fx=t=>t.replace('¾',frac(3,4)).replace('¼',frac(1,4)).replace('⅔',frac(2,3)).replace('½',frac(1,2));
+$('ing').innerHTML=ING.map((x,i)=>`<div class="ingc" data-i="${i}"><div class="nm">${fx(x[0])}</div><div class="bt"><button type="button" class="p" data-v="p">🎃 Pumpkin-y</button><button type="button" class="n" data-v="n">Not pumpkin-y</button></div></div>`).join('');
+document.querySelectorAll('#ing .ingc').forEach(c=>c.querySelectorAll('.bt button').forEach(b=>b.onclick=()=>{ const i=+c.dataset.i; st[i]=b.dataset.v; c.classList.remove('right','wrong'); c.querySelectorAll('.bt button').forEach(x=>x.classList.toggle('on',x===b)); }));
+$('gShow').onclick=()=>{ const left=st.filter(v=>!v).length;
+ if(left){ $('g0').innerHTML='<span class="no">Sort all eight ingredients first. '+left+' still to go.</span>'; return; }
+ let wrong=0; document.querySelectorAll('#ing .ingc').forEach(c=>{ const i=+c.dataset.i, ok=(st[i]==='p')===!!ING[i][1]; c.classList.toggle('right',ok); c.classList.toggle('wrong',!ok); if(!ok) wrong++; });
+ if(wrong){ $('g0').innerHTML='<span class="no">'+wrong+' ingredient'+(wrong>1?'s are':' is')+' not sorted right (outlined in red). Which ones actually taste like pumpkin?</span>'; return; }
+ $('g0').innerHTML='<span class="ok">Yes! Only the pumpkin pie spice and the pumpkin puree are pumpkin-y. Now answer Questions 1 and 2.</span>'; $('gQs').hidden=false; };
 const R=[['Mason',4,8],['Tyler',3,5],['Carlos',2,3],['Zeb',1,4]]; let mixed=0;
 function pitchers(){ const s=$('pitch'); s.innerHTML=''; R.forEach(([n,c,w],k)=>{ const x=30+k*220;
   tx(s,x+90,28,`${n}’s Recipe`,{'font-size':16}); tx(s,x+90,48,`${c} cup${c>1?'s':''} lemon-lime concentrate`,{'font-size':12,'font-weight':600,fill:'#6B8E1F'}); tx(s,x+90,64,`${w} cups club soda`,{'font-size':12,'font-weight':600,fill:'#4A7BA6'});
