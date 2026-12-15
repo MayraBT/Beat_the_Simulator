@@ -40,7 +40,7 @@ main{padding:18px 22px 26px;max-width:1500px;margin:0 auto}
 .lesson .id{font-family:'Archivo Black';font-size:12.5px;color:var(--navy);letter-spacing:.02em}
 .lesson .t{font-weight:700;font-size:15.5px;line-height:1.25;margin:2px 0 1px}.lesson .s{font-size:12.5px;color:var(--mute);font-style:italic}
 .acts{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}.act{font-size:12px;font-weight:700;background:var(--navy);color:#fff;border-radius:7px;padding:3px 8px}
-.teks{display:flex;flex-wrap:wrap;gap:4px}.se{font-size:11.5px;border-radius:6px;padding:2px 6px;border:1.5px solid var(--line);color:var(--mute)}
+.teks{display:flex;flex-wrap:wrap;gap:4px}a.se{text-decoration:none}a.se:hover{border-color:currentColor;filter:brightness(.92)}a.sel{color:inherit;text-decoration:none;border-bottom:1px dotted currentColor}a.sel:hover{border-bottom-style:solid}.se{font-size:11.5px;border-radius:6px;padding:2px 6px;border:1.5px solid var(--line);color:var(--mute)}
 .se.r{font-weight:700;color:var(--ink)}.se.t{background:#D7F5E0;border-color:#5FCB86;color:#0D5E2C}
 .links{display:flex;gap:6px;flex-wrap:wrap}.lk{display:inline-flex;align-items:center;gap:5px;text-decoration:none;font-size:12.5px;font-weight:700;color:var(--teal-d);background:#E6F6F4;border:1.5px solid #BFE6E1;border-radius:9px;padding:5px 9px}
 .lk:hover,.lk:focus-visible{background:#D3EFEC}
@@ -73,7 +73,7 @@ main{padding:18px 22px 26px;max-width:1500px;margin:0 auto}
 <div class="actions"><a class="btn" id="pdf" target="_blank" rel="noopener">🖨️ Printable IPC version</a><a class="btn" href="../" target="_top">🏠 Hub</a></div></div>
 <nav class="tabs" role="tablist" id="tabs"></nav></header>
 <main><div class="wk" id="wk"></div><div class="grid" id="grid"></div>
-<div class="foot"><span class="se r">6.3D</span> Readiness SE <span class="se t">6.3C</span> SE the Carnegie lesson targets <span>· Lesson titles open the TIG (district sign-in) · Activity codes as on the IPC: GS Getting Started, A Activity, CB Concept Builder, MW Mastery Workspace</span></div>
+<div class="foot"><span class="se r">6.3D</span> Readiness SE <span class="se t">6.3C</span> SE the Carnegie lesson targets <span>· TEKS open in the TEKS Lookup · Lesson titles open the TIG (district sign-in) · Activity codes as on the IPC: GS Getting Started, A Activity, CB Concept Builder, MW Mastery Workspace</span></div>
 <div class="note"><div><b>Tier 1 stays Carnegie</b>Each mission day pairs with a high-leverage Carnegie lesson for that day’s SEs. Teach the listed activities whole group as the mini-lesson.</div>
 <div><b>Or take it to the teacher table</b>If the class is ready, run the mission whole group and use the Carnegie activity or the alternate lesson to reteach Tier 3.</div>
 <div><b>Everything else wraps around it</b>Math Booster, Simulator Replay, stations, the online exit ticket and the Player Card stay the same every mission day.</div></div></main>
@@ -83,7 +83,9 @@ let alt=true;try{alt=localStorage.getItem('t1alt')!=='0'}catch(e){}
 const today=new Date();const tiso=today.getFullYear()+'-'+String(today.getMonth()+1).padStart(2,'0')+'-'+String(today.getDate()).padStart(2,'0');
 function pickWeek(){let k=0;D.weeks.forEach((w,i)=>{if(w.days[0].iso<=tiso)k=i});const h=+(location.hash.slice(1)||NaN);return isNaN(h)?k:Math.min(Math.max(h,0),D.weeks.length-1)}
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-function teks(ses,tg){return '<div class="teks">'+ses.map(s=>`<span class="se${R.has(s)?' r':''}${tg.includes(s)?' t':''}" title="${R.has(s)?'Readiness':'Supporting'}${tg.includes(s)?' · targeted by the Carnegie lesson':''}">${s}</span>`).join('')+'</div>'}
+const LK='https://mayrabt.github.io/Carnegie_Teacher/#g6/';
+function teks(ses,tg){return '<div class="teks">'+ses.map(s=>`<a class="se${R.has(s)?' r':''}${tg.includes(s)?' t':''}" href="${LK}${s}" target="_blank" rel="noopener" title="${R.has(s)?'Readiness':'Supporting'}${tg.includes(s)?' · targeted by the Carnegie lesson':''} · open ${s} in the TEKS Lookup">${s}</a>`).join('')+'</div>'}
+function seLinks(t){return esc(t).replace(/\d\.\d+[A-Z]/g,m=>`<a class="sel" href="${LK}${m}" target="_blank" rel="noopener" title="Open ${m} in the TEKS Lookup">${m}</a>`)}
 function obj(o){if(!o)return'';return `<details class="obj" ${OPEN?'open':''}><summary style="cursor:pointer;font-weight:700;color:#33337F">LO and success criteria</summary><div style="margin-top:5px"><b>LO:</b> ${esc(o.lo)}<div class="lg"><b>Lang. Obj:</b> ${esc(o.lang)}</div><div style="margin-top:4px"><b>SC:</b></div><ul>${o.sc.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></details>`}
 const OPEN=window.innerWidth>640;
 const K='https://mayrabt.github.io/Beat_the_Simulator/kits/';
@@ -102,7 +104,7 @@ function card(d,j){const now=d.iso===tiso?'<span class="now">TODAY</span>':'';co
  <div><div class="k" style="margin-bottom:5px">STATIONS · <a href="https://mayrabt.github.io/Beat_the_Simulator/rotations/" target="_blank" rel="noopener" style="color:inherit">ROTATION MODELS ↗</a></div><div class="st">${chips(d.stations)}</div>${d.save?'<div class="save" style="margin-top:6px">💾 Save Point before spring break</div>':''}</div></div></article>`}
 function show(i){const w=D.weeks[i];document.documentElement.style.setProperty('--wc',w.color);
  [...$('tabs').children].forEach((t,k)=>t.setAttribute('aria-selected',k===i));
- $('wk').innerHTML=`<div><div class="meta">${w.label} · ${w.rng}</div><h2><span>${esc(w.name.split(':')[0])}</span>${w.name.includes(':')?':'+esc(w.name.split(':')[1]):''}</h2><div class="meta">SEs: <b>${esc(w.ses)}</b></div></div><div class="how"><span class="seg" role="group" aria-label="View"><button data-v="wg" aria-pressed="${view==='wg'}"><b>Whole group</b> mini-lesson</button><button data-v="tt" aria-pressed="${view==='tt'}">or <b>teacher table</b> reteach</button></span><label class="toggle"><input type="checkbox" id="alt" ${alt?'checked':''}> Show alternates</label></div>`;
+ $('wk').innerHTML=`<div><div class="meta">${w.label} · ${w.rng}</div><h2><span>${esc(w.name.split(':')[0])}</span>${w.name.includes(':')?':'+esc(w.name.split(':')[1]):''}</h2><div class="meta">SEs: <b>${seLinks(w.ses)}</b></div></div><div class="how"><span class="seg" role="group" aria-label="View"><button data-v="wg" aria-pressed="${view==='wg'}"><b>Whole group</b> mini-lesson</button><button data-v="tt" aria-pressed="${view==='tt'}">or <b>teacher table</b> reteach</button></span><label class="toggle"><input type="checkbox" id="alt" ${alt?'checked':''}> Show alternates</label></div>`;
  $('grid').className='grid'+(alt?'':' hide-alt')+(view==='tt'?' tt':'');$('grid').innerHTML=w.days.map(card).join('');
  $('alt').onchange=e=>{alt=e.target.checked;try{localStorage.setItem('t1alt',alt?'1':'0')}catch(_){}$('grid').classList.toggle('hide-alt',!alt)};
  document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{view=b.dataset.v;try{localStorage.setItem('t1view',view)}catch(_){}document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('grid').classList.toggle('tt',view==='tt')});
